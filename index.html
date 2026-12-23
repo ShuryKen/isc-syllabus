@@ -429,6 +429,49 @@
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     margin-bottom: 7px;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+  }
+  .order-item.dragging {
+    opacity: 0.96;
+    background: var(--surface);
+    border-color: var(--text);
+    box-shadow: 0 10px 26px rgba(0,0,0,0.34);
+    transform: scale(1.02);
+    z-index: 25;
+    position: relative;
+  }
+  .order-item.drag-placeholder {
+    opacity: 0.35;
+    border-style: dashed;
+  }
+  .drag-handle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-subtle);
+    font-size: 15px;
+    line-height: 1;
+    padding: 4px 2px;
+    flex-shrink: 0;
+    cursor: grab;
+    touch-action: none;
+  }
+  .drag-ghost {
+    position: fixed;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    z-index: 90;
+    margin: 0 !important;
+    opacity: 0.95;
+    background: var(--surface);
+    border: 1.5px solid var(--text);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.36);
+    transform: scale(1.02);
+    will-change: transform;
   }
   .order-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
   .order-num {
@@ -821,7 +864,7 @@
           <span id="settingsOrderTitle">Chapter Order</span>
           <button class="btn btn-secondary btn-sm" id="resetOrderBtn">Reset Default</button>
         </div>
-        <p class="subtle" style="margin:0 0 10px;">Defaults to official 2027 ISC syllabus sequence. Changes update your plan automatically.</p>
+        <p class="subtle" style="margin:0 0 10px;">Long-press & drag a chapter (or use ↑/↓) to reorder. Changes update your plan automatically.</p>
         <div id="settingsOrderList"></div>
       </div>
 
@@ -1502,9 +1545,10 @@ document.getElementById("authSubmitBtn").onclick = async () => {
 
 /* ==================== DYNAMIC ONBOARDING ==================== */
 function buildObSteps() {
-  const steps = ["subjects", "appearance", "dates"];
-  for (const s of userData.enabledSubjects) steps.push("order_" + s);
+  const steps = ["appearance", "subjects"];
   for (const s of userData.enabledSubjects) steps.push("base_" + s);
+  steps.push("dates");
+  for (const s of userData.enabledSubjects) steps.push("order_" + s);
   return steps;
 }
 
@@ -1613,7 +1657,7 @@ function renderObStep() {
     const s = stepKey.replace("order_", "");
     box.innerHTML = `
       <h2 style="margin:0 0 6px; font-size:19px;">${SUBJECT_META[s].name} Order</h2>
-      <p class="muted" style="margin:0 0 12px;">Default is the official 2027 ISC syllabus sequence. Move chapters up/down to match your plan.</p>
+      <p class="muted" style="margin:0 0 12px;">Default is the official 2027 ISC syllabus sequence. Long-press & drag a chapter (or use ↑/↓) to reorder.</p>
       <div id="obOrderList"></div>
     `;
     renderOrderList(box.querySelector("#obOrderList"), s, () => renderObStep());
@@ -1676,8 +1720,9 @@ function renderOrderList(container, subj, onChange) {
   container.innerHTML = st.chapterOrder.map((id, idx) => {
     const ch = getChapterById(subj, id);
     return `
-      <div class="order-item">
+      <div class="order-item" data-ch-id="${id}">
         <div class="order-left">
+          <div class="drag-handle" aria-hidden="true">⋮⋮</div>
           <div class="order-num">${idx + 1}</div>
           <div style="min-width:0;">
             <div style="font-size:13.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(ch.title)}</div>
@@ -1692,6 +1737,7 @@ function renderOrderList(container, subj, onChange) {
     `;
   }).join("");
 
+  // Keep existing arrow button behavior
   container.querySelectorAll(".arrow-btn").forEach(btn => {
     btn.onclick = () => {
       const idx = Number(btn.dataset.idx);
@@ -1702,6 +1748,166 @@ function renderOrderList(container, subj, onChange) {
       onChange();
     };
   });
+
+  // Long-press drag-and-drop (works smoothly on mobile touch & desktop mouse)
+  let dragItem = null;
+  let ghost = null;
+  let holdTimer = null;
+  let startX = 0, startY = 0;
+  let offsetY = 0, itemLeft = 0, itemWidth = 0;
+  let isDragging = false;
+  let autoScrollRAF = null;
+  let lastClientY = 0;
+
+  function updateOrderNumbers() {
+    container.querySelectorAll(".order-item").forEach((el, i) => {
+      const num = el.querySelector(".order-num");
+      if (num) num.textContent = i + 1;
+    });
+  }
+
+  function autoScroll() {
+    if (!isDragging) return;
+    const edge = 70;
+    const vh = window.innerHeight;
+    if (lastClientY < edge) {
+      window.scrollBy(0, -Math.max(4, (edge - lastClientY) * 0.22));
+    } else if (lastClientY > vh - edge) {
+      window.scrollBy(0, Math.max(4, (lastClientY - (vh - edge)) * 0.22));
+    }
+    reorderAtY(lastClientY);
+    autoScrollRAF = requestAnimationFrame(autoScroll);
+  }
+
+  function reorderAtY(clientY) {
+    if (!dragItem) return;
+    const siblings = Array.from(container.querySelectorAll(".order-item"));
+    for (const el of siblings) {
+      if (el === dragItem) continue;
+      const r = el.getBoundingClientRect();
+      const mid = r.top + r.height / 2;
+      if (clientY < mid && el.compareDocumentPosition(dragItem) & Node.DOCUMENT_POSITION_FOLLOWING) {
+        container.insertBefore(dragItem, el);
+        updateOrderNumbers();
+        break;
+      } else if (clientY > mid && el.compareDocumentPosition(dragItem) & Node.DOCUMENT_POSITION_PRECEDING) {
+        container.insertBefore(dragItem, el.nextSibling);
+        updateOrderNumbers();
+        break;
+      }
+    }
+  }
+
+  function startDrag(item, clientY) {
+    isDragging = true;
+    dragItem = item;
+    const rect = item.getBoundingClientRect();
+    offsetY = clientY - rect.top;
+    itemLeft = rect.left;
+    itemWidth = rect.width;
+    lastClientY = clientY;
+
+    if (navigator.vibrate) {
+      try { navigator.vibrate(25); } catch (e) {}
+    }
+
+    ghost = item.cloneNode(true);
+    ghost.classList.add("drag-ghost");
+    ghost.style.width = itemWidth + "px";
+    ghost.style.left = itemLeft + "px";
+    ghost.style.top = (clientY - offsetY) + "px";
+    document.body.appendChild(ghost);
+
+    item.classList.add("drag-placeholder");
+    document.body.style.overflow = "hidden";
+    autoScrollRAF = requestAnimationFrame(autoScroll);
+  }
+
+  function endDrag() {
+    clearTimeout(holdTimer);
+    holdTimer = null;
+    if (!isDragging) return;
+    isDragging = false;
+    cancelAnimationFrame(autoScrollRAF);
+
+    if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost);
+    ghost = null;
+    if (dragItem) dragItem.classList.remove("drag-placeholder");
+    dragItem = null;
+    document.body.style.overflow = "";
+
+    const newOrder = Array.from(container.querySelectorAll(".order-item")).map(el => el.dataset.chId);
+    const changed = newOrder.some((id, i) => id !== st.chapterOrder[i]);
+    if (changed) {
+      st.chapterOrder = newOrder;
+      scheduleSave();
+      onChange();
+    }
+  }
+
+  container.querySelectorAll(".order-item").forEach(item => {
+    item.addEventListener("pointerdown", e => {
+      if (e.target.closest(".arrow-btn")) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+
+      startX = e.clientX;
+      startY = e.clientY;
+      lastClientY = e.clientY;
+
+      const isHandle = !!e.target.closest(".drag-handle");
+      const delay = isHandle ? 80 : 280;
+
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(() => {
+        startDrag(item, lastClientY);
+      }, delay);
+    });
+
+    item.addEventListener("contextmenu", e => {
+      if (e.target.closest(".arrow-btn")) return;
+      e.preventDefault();
+    });
+  });
+
+  // Clean up old document listeners if re-rendered
+  if (renderOrderList._cleanup) renderOrderList._cleanup();
+
+  const onMove = e => {
+    if (holdTimer && !isDragging) {
+      const dx = Math.abs(e.clientX - startX);
+      const dy = Math.abs(e.clientY - startY);
+      if (dx > 8 || dy > 8) {
+        clearTimeout(holdTimer);
+        holdTimer = null;
+      }
+      return;
+    }
+    if (!isDragging || !ghost) return;
+    if (e.cancelable) e.preventDefault();
+    lastClientY = e.clientY;
+    ghost.style.top = (e.clientY - offsetY) + "px";
+    reorderAtY(e.clientY);
+  };
+
+  const onUp = () => endDrag();
+
+  const onTouchMove = e => {
+    if (isDragging && e.cancelable) e.preventDefault();
+  };
+
+  document.addEventListener("pointermove", onMove, { passive: false });
+  document.addEventListener("pointerup", onUp);
+  document.addEventListener("pointercancel", onUp);
+  document.addEventListener("touchmove", onTouchMove, { passive: false });
+
+  renderOrderList._cleanup = () => {
+    document.removeEventListener("pointermove", onMove);
+    document.removeEventListener("pointerup", onUp);
+    document.removeEventListener("pointercancel", onUp);
+    document.removeEventListener("touchmove", onTouchMove);
+    clearTimeout(holdTimer);
+    cancelAnimationFrame(autoScrollRAF);
+  };
 }
 
 /* ==================== MAIN APP & NAV ==================== */
