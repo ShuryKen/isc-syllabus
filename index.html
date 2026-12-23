@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#141619" />
+<title>ISC 2027 Core Maths Tracker</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --surface-2: #eef0f4;
+    --border: #e2e6ec;
+    --text: #111827;
+    --text-muted: #5b6472;
+    --text-subtle: #7b8494;
+    --accent: #1f2937;
+    --accent-text: #ffffff;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+
+    /* Status colors strictly reserved */
+    --untouched: #6b7280;
+    --untouched-bg: rgba(107,114,128,0.12);
+    --weak: #dc2626;
+    --weak-bg: rgba(220,38,38,0.12);
+    --okay: #d97706;
+    --okay-bg: rgba(217,119,6,0.14);
+    --strong: #16a34a;
+    --strong-bg: rgba(22,163,74,0.13);
+
+    --radius: 14px;
+    --radius-sm: 10px;
+    --nav-h: 64px;
+  }
+
+  html[data-theme="dark"] {
+    --bg: #121417;
+    --surface: #1b1e23;
+    --surface-2: #242830;
+    --border: #2e3440;
+    --text: #f3f4f6;
+    --text-muted: #a1a9b8;
+    --text-subtle: #7c8596;
+    --accent: #f3f4f6;
+    --accent-text: #121417;
+    --shadow: 0 2px 6px rgba(0,0,0,0.28);
+
+    --untouched: #9ca3af;
+    --untouched-bg: rgba(156,163,175,0.14);
+    --weak: #f87171;
+    --weak-bg: rgba(248,113,113,0.14);
+    --okay: #fbbf24;
+    --okay-bg: rgba(251,191,36,0.14);
+    --strong: #4ade80;
+    --strong-bg: rgba(74,222,128,0.14);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.42;
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+    font-size: 15px;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    transition: transform 0.08s ease, opacity 0.15s ease, background 0.15s ease;
+  }
+  button:active { transform: scale(0.97); }
+
+  .hidden { display: none !important; }
+
+  .app-shell {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 14px 14px calc(var(--nav-h) + 28px);
+  }
+
+  /* Header */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 2px 14px;
+    gap: 10px;
+  }
+  .brand {
+    display: flex;
+    flex-direction: column;
+  }
+  .brand h1 {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .brand span {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .sync-pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .sync-pill.online { color: var(--strong); border-color: rgba(22,163,74,0.35); }
+  .sync-pill.syncing { color: var(--okay); }
+  .sync-pill.offline { color: var(--weak); }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    animation: fadeIn 0.2s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .muted { color: var(--text-muted); font-size: 13px; }
+  .subtle { color: var(--text-subtle); font-size: 12px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 11px 16px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 14px;
+    min-height: 44px;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-text);
+  }
+  .btn-secondary {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-danger {
+    background: var(--weak-bg);
+    color: var(--weak);
+    border: 1px solid rgba(220,38,38,0.28);
+  }
+  .btn-sm {
+    padding: 7px 11px;
+    font-size: 12.5px;
+    min-height: 34px;
+    border-radius: 8px;
+  }
+  .btn-block { width: 100%; }
+
+  /* Inputs */
+  .field { margin-bottom: 12px; }
+  .field label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+  }
+  input[type="text"], input[type="password"], input[type="number"], input[type="date"], select, textarea {
+    width: 100%;
+    padding: 11px 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    outline: none;
+    min-height: 44px;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--text-muted);
+  }
+  textarea { min-height: 78px; resize: vertical; }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .badge-untouched { background: var(--untouched-bg); color: var(--untouched); }
+  .badge-weak { background: var(--weak-bg); color: var(--weak); }
+  .badge-okay { background: var(--okay-bg); color: var(--okay); }
+  .badge-strong { background: var(--strong-bg); color: var(--strong); }
+  .badge-neutral { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
+
+  /* Progress bar */
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.35s ease, background 0.25s ease;
+  }
+
+  /* Grid stats */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .stat-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px;
+    box-shadow: var(--shadow);
+  }
+  .stat-label {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .stat-value {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .stat-sub {
+    font-size: 11.5px;
+    color: var(--text-subtle);
+    margin-top: 4px;
+  }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    height: var(--nav-h);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0 4px env(safe-area-inset-bottom);
+    z-index: 40;
+  }
+  .nav-btn {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: var(--text-subtle);
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .nav-btn svg { width: 21px; height: 21px; }
+  .nav-btn.active { color: var(--text); }
+
+  /* Chapter Accordion */
+  .chapter-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 11px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .chapter-head {
+    width: 100%;
+    text-align: left;
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .chapter-row-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .chapter-name {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .chapter-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+  .chapter-score-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .chapter-pct {
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .subtopic-list {
+    border-top: 1px solid var(--border);
+    padding: 8px 12px 12px;
+    background: var(--bg);
+  }
+  .subtopic-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 11px;
+    margin-top: 8px;
+  }
+  .subtopic-item.cfq {
+    border-style: dashed;
+    border-width: 1.5px;
+  }
+  .subtopic-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+  .subtopic-title {
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .subtopic-detail {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 4px 0 9px;
+    line-height: 1.4;
+  }
+  .rating-group {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .rate-btn {
+    padding: 7px 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--text-muted);
+    border: 1px solid transparent;
+    min-height: 36px;
+  }
+  .rate-btn.active-untouched { background: var(--untouched-bg); color: var(--untouched); border-color: var(--untouched); }
+  .rate-btn.active-weak { background: var(--weak-bg); color: var(--weak); border-color: var(--weak); }
+  .rate-btn.active-okay { background: var(--okay-bg); color: var(--okay); border-color: var(--okay); }
+  .rate-btn.active-strong { background: var(--strong-bg); color: var(--strong); border-color: var(--strong); }
+
+  .subtopic-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+    padding-top: 7px;
+    border-top: 1px dashed var(--border);
+    font-size: 11.5px;
+    color: var(--text-subtle);
+  }
+
+  /* Schedule / Daily Plan */
+  .day-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 11px 12px;
+    margin-bottom: 9px;
+  }
+  .day-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 7px;
+  }
+  .day-date { font-size: 13.5px; font-weight: 700; }
+  .day-hrs { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+  .plan-task {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px 0;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .plan-task:first-of-type { border-top: none; padding-top: 2px; }
+
+  /* Reorder List */
+  .order-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 7px;
+  }
+  .order-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+  .order-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .order-arrows {
+    display: flex;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .arrow-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .arrow-btn:disabled { opacity: 0.35; }
+
+  /* Auth & Onboarding Overlay */
+  .center-screen {
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 28px 16px 40px;
+  }
+  .auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: var(--surface-2);
+    padding: 4px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 16px;
+  }
+  .auth-tab {
+    padding: 9px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--text-muted);
+  }
+  .auth-tab.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow);
+  }
+
+  .step-dots {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .step-dot {
+    height: 5px;
+    flex: 1;
+    border-radius: 999px;
+    background: var(--surface-2);
+  }
+  .step-dot.active { background: var(--text); }
+
+  /* Log & Mistake items */
+  .entry-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-top: 1px solid var(--border);
+  }
+  .entry-row:first-child { border-top: none; padding-top: 2px; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 60;
+    padding: 12px;
+  }
+  .modal-sheet {
+    width: 100%;
+    max-width: 560px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+    animation: fadeIn 0.16s ease;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: calc(var(--nav-h) + 14px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: var(--accent-text);
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 80;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.28);
+    animation: fadeIn 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .chip-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .chip-row::-webkit-scrollbar { display: none; }
+  .chip {
+    padding: 7px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .chip.active {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+  }
+  .divider { height: 1px; background: var(--border); margin: 12px 0; }
+  .note-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== AUTH SCREEN ==================== -->
+<div id="authScreen" class="center-screen">
+  <div style="text-align:center; margin-bottom:20px;">
+    <h1 style="margin:0 0 4px; font-size:24px; letter-spacing:-0.02em;">ISC 2027 Maths</h1>
+    <p class="muted" style="margin:0;">Core Mathematics (860) Syllabus Tracker & Planner</p>
+  </div>
+
+  <div class="card">
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabLogin">Log In</button>
+      <button class="auth-tab" id="tabSignup">Sign Up</button>
+    </div>
+
+    <div class="field">
+      <label for="authUser">Username</label>
+      <input type="text" id="authUser" placeholder="e.g., aarav" autocomplete="username" />
+    </div>
+    <div class="field">
+      <label for="authPass">Password</label>
+      <input type="password" id="authPass" placeholder="Enter password" autocomplete="current-password" />
+    </div>
+
+    <div id="authError" class="muted" style="color:var(--weak); margin-bottom:10px; min-height:18px; font-size:12.5px;"></div>
+
+    <button class="btn btn-primary btn-block" id="authSubmitBtn">Log In</button>
+    <p class="subtle" style="text-align:center; margin:12px 0 0;">
+      No email required. Synced via Firebase Firestore with offline local cache.
+    </p>
+  </div>
+</div>
+
+<!-- ==================== ONBOARDING SCREEN ==================== -->
+<div id="onboardingScreen" class="center-screen hidden">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+    <span class="subtle" id="obStepLabel" style="font-weight:700;">STEP 1 OF 4</span>
+    <button class="btn btn-secondary btn-sm" id="obSkipBtn">Skip</button>
+  </div>
+  <div class="step-dots" id="obDots"></div>
+  <div class="card" id="obContent"></div>
+  <div style="display:flex; gap:10px; margin-top:12px;">
+    <button class="btn btn-secondary" id="obBackBtn" style="flex:1;">Back</button>
+    <button class="btn btn-primary" id="obNextBtn" style="flex:2;">Continue</button>
+  </div>
+</div>
+
+<!-- ==================== MAIN APP ==================== -->
+<div id="mainApp" class="hidden">
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1 id="appGreeting">ISC Maths 2027</h1>
+        <span>Paper I (80 Marks) · Subject Code 860</span>
+      </div>
+      <div class="sync-pill" id="syncPill">Local</div>
+    </header>
+
+    <!-- HOME / PLAN VIEW -->
+    <section id="view-home" class="view-section">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Board Exam</div>
+          <div class="stat-value" id="cdBoardDays">--</div>
+          <div class="stat-sub">days to 10 Feb 2027</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Syllabus Target</div>
+          <div class="stat-value" id="cdTargetDays">--</div>
+          <div class="stat-sub" id="cdTargetDateLabel">Set target date</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Overall Readiness</span>
+          <span id="overallBadge" class="badge badge-untouched">Untouched</span>
+        </div>
+        <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:7px;">
+          <span style="font-size:28px; font-weight:800; letter-spacing:-0.02em;" id="overallPct">0.0%</span>
+          <span class="muted" id="overallMarksEq">0.0 / 80 marks</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="overallFill" style="width:0%; background:var(--untouched);"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Deadline Projections</span>
+          <span id="feasibilityBadge" class="badge badge-okay">--</span>
+        </div>
+        <div class="stats-grid" style="margin-bottom:10px;">
+          <div style="background:var(--surface-2); padding:10px; border-radius:10px;">
+            <div class="stat-label">Remaining Effort</div>
+            <div style="font-size:19px; font-weight:800;" id="projRemHrs">--</div>
+            <div class="subtle" id="projSubCount">-- subtopics left</div>
+          </div>
+          <div style="background:var(--surface-2); padding:10px; border-radius:10px;">
+            <div class="stat-label">Daily Hrs Needed</div>
+            <div style="font-size:19px; font-weight:800;" id="projDailyHrs">--</div>
+            <div class="subtle" id="projDailySums">~-- sums/day</div>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:12.5px; color:var(--text-muted); margin-bottom:6px;">
+          <span>Revision / Mock Buffer</span>
+          <strong style="color:var(--text);" id="projBuffer">--</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">
+          <span>Projected Finish (at 6 hrs/day)</span>
+          <strong style="color:var(--text);" id="projFinishDate">--</strong>
+        </div>
+        <div style="display:flex; gap:8px; align-items:flex-end;">
+          <div style="flex:1;">
+            <label for="quickTargetDate" style="display:block; font-size:11.5px; color:var(--text-muted); font-weight:600; margin-bottom:4px;">Target Syllabus Date</label>
+            <input type="date" id="quickTargetDate" max="2027-02-09" />
+          </div>
+          <button class="btn btn-primary" id="rebalanceBtn" style="white-space:nowrap;">Rebalance Plan</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Personalized Daily Plan</span>
+          <span class="subtle" id="planMetaLabel"></span>
+        </div>
+        <div id="dailyPlanContainer"></div>
+      </div>
+
+      <div class="note-box">
+        <strong>2027 Paper Pattern (80 Marks, 3 Hrs, All Units Compulsory):</strong>
+        Section A: 20m (17 MCQs incl. Statement/A-R + 3 VSA) · Section B: 14m (7×2) · Section C: 21m (7×3) · Section D: 25m (5×5). Official unit totals are strictly fixed by CISCE; exact section splits (A/B/C/D) can shift slightly in the board paper.
+      </div>
+    </section>
+
+    <!-- SYLLABUS VIEW -->
+    <section id="view-syllabus" class="view-section hidden">
+      <div class="chip-row" id="syllabusFilterRow" style="margin-bottom:10px;">
+        <button class="chip active" data-filter="all">All (13)</button>
+        <button class="chip" data-filter="weak">Weak</button>
+        <button class="chip" data-filter="okay">Okay</button>
+        <button class="chip" data-filter="strong">Strong</button>
+        <button class="chip" data-filter="untouched">Untouched</button>
+      </div>
+      <div id="syllabusContainer"></div>
+    </section>
+
+    <!-- LOGS VIEW -->
+    <section id="view-logs" class="view-section hidden">
+      <div class="card">
+        <div class="card-title">Log Daily Sums</div>
+        <div class="field">
+          <label for="logChapter">Chapter *</label>
+          <select id="logChapter"></select>
+        </div>
+        <div class="field">
+          <label for="logSubtopic">Subtopic (optional)</label>
+          <select id="logSubtopic"><option value="">General / Full chapter</option></select>
+        </div>
+        <div class="stats-grid" style="margin-bottom:10px;">
+          <div class="field" style="margin-bottom:0;">
+            <label for="logCount">Sums Solved *</label>
+            <input type="number" id="logCount" min="1" placeholder="e.g., 15" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="logDate">Date</label>
+            <input type="date" id="logDate" />
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" id="addLogBtn">Save Sum Log</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Today's Total</div>
+          <div class="stat-value" id="logTodayTotal">0</div>
+          <div class="stat-sub">sums logged today</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">All-Time Total</div>
+          <div class="stat-value" id="logAllTotal">0</div>
+          <div class="stat-sub">sums solved</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Sums per Chapter</span>
+        </div>
+        <div id="chapterSumBreakdown"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>History</span>
+          <button class="btn btn-danger btn-sm" id="resetLogsBtn">Reset All</button>
+        </div>
+        <div id="logHistoryList"></div>
+      </div>
+    </section>
+
+    <!-- MISTAKES VIEW -->
+    <section id="view-mistakes" class="view-section hidden">
+      <div class="card">
+        <div class="card-title">Add Mistake</div>
+        <div class="field">
+          <label for="mkChapter">Chapter *</label>
+          <select id="mkChapter"></select>
+        </div>
+        <div class="field">
+          <label for="mkSubtopic">Subtopic *</label>
+          <select id="mkSubtopic"></select>
+        </div>
+        <div class="field">
+          <label for="mkText">What went wrong? (free text) *</label>
+          <textarea id="mkText" placeholder="e.g., Forgot ± sign when taking square root of slope..."></textarea>
+        </div>
+        <button class="btn btn-primary btn-block" id="addMistakeBtn">Save Mistake</button>
+      </div>
+
+      <div class="field">
+        <label for="mkFilterChapter">Filter by Chapter</label>
+        <select id="mkFilterChapter"></select>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Logged Mistakes</span>
+          <span class="subtle" id="mkCountLabel">0 entries</span>
+        </div>
+        <div id="mistakeList"></div>
+      </div>
+    </section>
+
+    <!-- SETTINGS VIEW -->
+    <section id="view-settings" class="view-section hidden">
+      <div class="card">
+        <div class="card-title">Account & Appearance</div>
+        <div class="field">
+          <label for="setDisplayName">Display Name</label>
+          <input type="text" id="setDisplayName" placeholder="Optional display name" />
+        </div>
+        <div style="display:flex; gap:8px; margin-bottom:10px;">
+          <button class="btn btn-secondary" id="setLightBtn" style="flex:1;">Light Mode</button>
+          <button class="btn btn-secondary" id="setDarkBtn" style="flex:1;">Dark Mode</button>
+        </div>
+        <button class="btn btn-primary btn-block btn-sm" id="saveProfileBtn">Save Profile</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Custom Chapter Order</span>
+          <button class="btn btn-secondary btn-sm" id="resetOrderBtn">Reset Default</button>
+        </div>
+        <p class="subtle" style="margin:0 0 10px;">Defaults to exact 2027 ISC syllabus sequence. Reorder anytime and rebalance your plan.</p>
+        <div id="settingsOrderList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Session</div>
+        <p class="muted" style="margin:0 0 10px;">Signed in as <strong id="settingsUsername">--</strong></p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-secondary btn-sm" id="rerunOnboardingBtn" style="flex:1;">Re-run Setup</button>
+          <button class="btn btn-danger btn-sm" id="logoutBtn" style="flex:1;">Log Out</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-view="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Plan</span>
+    </button>
+    <button class="nav-btn" data-view="syllabus">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+      <span>Syllabus</span>
+    </button>
+    <button class="nav-btn" data-view="logs">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-6"/></svg>
+      <span>Logs</span>
+    </button>
+    <button class="nav-btn" data-view="mistakes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+      <span>Mistakes</span>
+    </button>
+    <button class="nav-btn" data-view="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Settings</span>
+    </button>
+  </nav>
+</div>
+
+<!-- Quick Mistake Modal (from syllabus) -->
+<div id="mistakeModal" class="modal-backdrop hidden">
+  <div class="modal-sheet">
+    <div class="card-title" style="margin-bottom:6px;">
+      <span id="modalTitle">Add Mistake</span>
+      <button class="btn btn-secondary btn-sm" id="modalCloseBtn">Close</button>
+    </div>
+    <p class="subtle" id="modalSubLabel" style="margin:0 0 10px;"></p>
+    <div class="field">
+      <textarea id="modalMistakeText" placeholder="Type the exact mistake you made..."></textarea>
+    </div>
+    <button class="btn btn-primary btn-block" id="modalSaveBtn">Save</button>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCc-a21Hllds02K7mhkOmWZI9pcDM9j7MI",
+  authDomain: "isc-syllabus-tracker.firebaseapp.com",
+  projectId: "isc-syllabus-tracker",
+  storageBucket: "isc-syllabus-tracker.firebasestorage.app",
+  messagingSenderId: "824386625881",
+  appId: "1:824386625881:web:b3886e60bfe8105b386c48"
+};
+
+let db = null;
+try {
+  const fbApp = initializeApp(firebaseConfig);
+  db = getFirestore(fbApp);
+} catch (e) {
+  console.warn("Firebase init fallback to local:", e);
+}
+
+/* ==================== OFFICIAL 2027 ISC SYLLABUS DATA ==================== */
+const SYLLABUS = [
+  {
+    id: "rf",
+    title: "Relations & Functions",
+    unit: "Relations & Functions",
+    marks: 6,
+    unitMarks: 10,
+    split: "Unit A:3 · B:2 · C:0 · D:5",
+    priority: "High",
+    subtopics: [
+      { id: "rf_rel", title: "Types of Relations", detail: "Relation on a set A; identity, empty, universal relations; reflexive, symmetric, transitive, and equivalence relations.", weight: 2.0, hours: 2.5 },
+      { id: "rf_fun", title: "Types of Functions & Real-Valued Functions", detail: "Functions as special relations (y = f(x)); one-one, many-one, into, onto; real-valued functions; domain and range of a function.", weight: 1.5, hours: 2.5 },
+      { id: "rf_comp", title: "Composite & Invertible Functions", detail: "Conditions of invertibility; composite functions; invertible functions (algebraic functions only); sketching the graph of a function and its inverse.", weight: 1.5, hours: 2.5 },
+      { id: "rf_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Mixed application, graph-based invertibility, statement/assertion-reason, and cross-topic problems.", weight: 1.0, hours: 2.0, isCFQ: true }
+    ]
+  },
+  {
+    id: "itf",
+    title: "Inverse Trigonometric Functions",
+    unit: "Relations & Functions",
+    marks: 4,
+    unitMarks: 10,
+    split: "Unit A:3 · B:2 · C:0 · D:5",
+    priority: "High",
+    subtopics: [
+      { id: "itf_dom", title: "Definition, Domain, Range, Principal Value Branch & Graphs", detail: "Principal values of sin⁻¹(x), cos⁻¹(x), tan⁻¹(x), etc.; domain, range, principal value branch; graphs of inverse trigonometric functions.", weight: 1.2, hours: 2.5 },
+      { id: "itf_prop", title: "Elementary Properties & Standard Identities", detail: "Interconversion relations (sin⁻¹x = cos⁻¹√(1-x²) = tan⁻¹(x/√(1-x²))); reciprocal (sin⁻¹x = cosec⁻¹(1/x)); complementary (sin⁻¹x + cos⁻¹x = π/2, etc.); sum/difference (sin⁻¹x ± sin⁻¹y, cos⁻¹x ± cos⁻¹y, tan⁻¹x + tan⁻¹y for xy < 1, tan⁻¹x - tan⁻¹y for xy > -1); multiple angle (2sin⁻¹x, 2cos⁻¹x, 2tan⁻¹x, 3tan⁻¹x, etc.) and applications.", weight: 1.8, hours: 3.5 },
+      { id: "itf_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Domain-restricted identities, equation-solving, and cross-topic problems (e.g., quadratic/geometry + ITF).", weight: 1.0, hours: 2.0, isCFQ: true }
+    ]
+  },
+  {
+    id: "mat",
+    title: "Matrices",
+    unit: "Algebra",
+    marks: 4,
+    unitMarks: 10,
+    split: "Unit A:2 · B:0 · C:3 · D:5",
+    priority: "High",
+    subtopics: [
+      { id: "mat_types", title: "Concept, Notation, Order & Types of Matrices", detail: "Matrices of order m×n (m, n ≤ 3); equality; zero, identity, diagonal, scalar, and triangular matrices; transpose; symmetric and skew-symmetric matrices and their properties; singular and non-singular matrices.", weight: 1.2, hours: 1.5 },
+      { id: "mat_ops", title: "Matrix Operations & Algebraic Properties", detail: "Addition, subtraction, scalar multiplication, matrix multiplication and compatibility; properties; non-commutativity (AB ≠ BA); existence of non-zero matrices whose product is zero (square matrices up to order 3).", weight: 1.2, hours: 1.5 },
+      { id: "mat_inv", title: "Invertible Matrices & Uniqueness of Inverse", detail: "Concept of invertible matrices (real entries) and proof of uniqueness of inverse if it exists.", weight: 0.8, hours: 1.5 },
+      { id: "mat_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Matrix modeling word problems, property-based reasoning, and assertion-reason questions.", weight: 0.8, hours: 1.5, isCFQ: true }
+    ]
+  },
+  {
+    id: "det",
+    title: "Determinants",
+    unit: "Algebra",
+    marks: 6,
+    unitMarks: 10,
+    split: "Unit A:2 · B:0 · C:3 · D:5",
+    priority: "High",
+    subtopics: [
+      { id: "det_min", title: "Determinants, Minors, Cofactors & Geometric Applications", detail: "Order and determinant of a square matrix (up to 3×3); minors, cofactors, and expansion; applications in finding area of a triangle and collinearity of points.", weight: 1.3, hours: 2.0 },
+      { id: "det_prop", title: "Properties of Determinants", detail: "Standard properties of determinants; proof and simplification problems based on determinant properties.", weight: 1.8, hours: 3.5 },
+      { id: "det_sys", title: "Adjoint, Inverse & Solving Linear Systems", detail: "Adjoint and inverse of 2×2 and 3×3 matrices (A⁻¹ = Adj(A)/|A|); properties of adjoint and inverse; consistency, inconsistency, and number of solutions of linear equations in 2 and 3 variables using matrices; solving unique-solution systems using Martin's Rule (AX = B ⇒ X = A⁻¹B).", weight: 1.9, hours: 3.0 },
+      { id: "det_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Real-life system modeling (e.g., physics/cost equations), consistency checks, and mixed matrix-determinant problems.", weight: 1.0, hours: 2.0, isCFQ: true }
+    ]
+  },
+  {
+    id: "cnd",
+    title: "Continuity, Differentiability & Differentiation",
+    unit: "Calculus",
+    marks: 8,
+    unitMarks: 35,
+    split: "Unit A:9 · B:4 · C:12 · D:10",
+    priority: "Critical",
+    subtopics: [
+      { id: "cnd_cont", title: "Continuity & Removable Discontinuity", detail: "Continuity at a point x = a and in an interval; algebra of continuous functions; removable discontinuity and types of removable discontinuity.", weight: 1.6, hours: 3.0 },
+      { id: "cnd_diff", title: "Differentiability & Special Functions", detail: "Concept of continuity and differentiability of |x|, [x], etc.; LHD/RHD conditions.", weight: 1.4, hours: 2.5 },
+      { id: "cnd_core", title: "Core Differentiation Rules & Function Types", detail: "Derivatives of composite functions (chain rule), trigonometric, exponential, logarithmic, inverse trigonometric functions (including substitution), and implicit functions.", weight: 2.0, hours: 4.0 },
+      { id: "cnd_adv", title: "Logarithmic, Parametric, Relative & Higher-Order Differentiation", detail: "Logarithmic differentiation (e.g., y = x^(x^x)); parametric forms; differentiation of one function w.r.t. another (e.g., sin(x³) w.r.t. x³); successive differentiation up to 2nd order.", weight: 1.8, hours: 3.5 },
+      { id: "cnd_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Graph-reading discontinuity/non-differentiability, finding unknown constants (p, q), and cross-topic calculus proofs.", weight: 1.2, hours: 2.5, isCFQ: true }
+    ]
+  },
+  {
+    id: "aod",
+    title: "Applications of Derivatives",
+    unit: "Calculus",
+    marks: 9,
+    unitMarks: 35,
+    split: "Unit A:9 · B:4 · C:12 · D:10",
+    priority: "Critical",
+    subtopics: [
+      { id: "aod_rate", title: "Rate Measure (Rate of Change of Bodies)", detail: "Related rates and real-life rate of change problems.", weight: 1.5, hours: 2.5 },
+      { id: "aod_tan", title: "Tangents, Normals & Angle Between Curves", detail: "Equations of tangent and normal to a curve; orthogonal/intersecting curves and angle between two curves.", weight: 1.8, hours: 3.5 },
+      { id: "aod_inc", title: "Increasing & Decreasing Functions", detail: "Strict/monotonic intervals using the sign of the first derivative.", weight: 1.5, hours: 2.5 },
+      { id: "aod_max", title: "Maxima, Minima & Optimization Problems", detail: "Critical, stationary/turning, and extreme points; local and absolute maxima/minima; first derivative test (geometric motivation) and second derivative test (provable tool); real-life application/optimization problems.", weight: 2.7, hours: 5.5 },
+      { id: "aod_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Multi-part case studies combining increasing/decreasing, tangents/normals, rates, and maxima/minima.", weight: 1.5, hours: 3.5, isCFQ: true }
+    ]
+  },
+  {
+    id: "int",
+    title: "Integrals",
+    unit: "Calculus",
+    marks: 10,
+    unitMarks: 35,
+    split: "Unit A:9 · B:4 · C:12 · D:10",
+    priority: "Critical",
+    subtopics: [
+      { id: "int_bas", title: "Indefinite Integrals: Basics & Substitution", detail: "Integration as anti-derivative; polynomials and (ax+b)ⁿ; sin x, cos x, sec²x, cosec²x, 1/x, eˣ; sin²/³/⁴(x), cos²/³/⁴(x); substitution including f'(x)[f(x)]ⁿ and f'(x)/f(x); integration of tan x, cot x, sec x, cosec x.", weight: 1.8, hours: 4.5 },
+      { id: "int_byp", title: "Integration by Parts", detail: "Standard product integration and logarithmic/inverse trig forms.", weight: 1.5, hours: 3.5 },
+      { id: "int_pf", title: "Partial Fractions", detail: "Proper fractions (deg f < deg g) for linear distinct, repeated linear, and irreducible quadratic factors; improper fractions (deg f ≥ deg g) using polynomial division first.", weight: 1.5, hours: 3.5 },
+      { id: "int_spec", title: "Special Algebraic & Trigonometric Standard Forms", detail: "dx/(x²±a²), dx/√(x²±a²), (px+q)/(ax²+bx+c), (px+q)/√(ax²+bx+c), √(a²±x²), √(x²-a²), √(ax²+bx+c), (px+q)√(ax²+bx+c), and reducible forms; dx/(a cos x + b sin x), dx/(a + b cos x), dx/(a + b sin x), dx/(a cos x + b sin x + c), (a cos x + b sin x)/(c cos x + d sin x), dx/(a cos²x + b sin²x + c); (1±x²)/(1+x⁴), 1/(1+x⁴), √(tan x), √(cot x), etc.", weight: 2.0, hours: 5.5 },
+      { id: "int_def", title: "Definite Integrals & Properties", detail: "Fundamental Theorem of Calculus (without proof); standard properties: dummy variable change, swapping limits, splitting [a,c]+[c,b], f(a+b-x), f(a-x) on [0,a], [0,2a] symmetry rule, and even/odd functions on [-a,a].", weight: 2.0, hours: 4.0 },
+      { id: "int_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Error-spotting anti-differentiation steps, equivalent-form comparisons, and multi-part 'hence evaluate' problems.", weight: 1.2, hours: 3.0, isCFQ: true }
+    ]
+  },
+  {
+    id: "aoi",
+    title: "Application of Integrals",
+    unit: "Calculus",
+    marks: 4,
+    unitMarks: 35,
+    split: "Unit A:9 · B:4 · C:12 · D:10",
+    priority: "Critical",
+    subtopics: [
+      { id: "aoi_simple", title: "Area Under Simple Curves & Coordinate Axes", detail: "Area bounded by coordinate axes and lines, circles, parabolas, ellipses, modulus, polynomial, exponential, and logarithmic curves.", weight: 1.5, hours: 3.0 },
+      { id: "aoi_two", title: "Area Enclosed Between Two Curves", detail: "Intersection points and area bounded between pairs of curves/lines.", weight: 1.5, hours: 3.0 },
+      { id: "aoi_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Graph-reading integral expressions, tangent + curve area problems, and mixed coordinate geometry + integration.", weight: 1.0, hours: 2.0, isCFQ: true }
+    ]
+  },
+  {
+    id: "de",
+    title: "Differential Equations",
+    unit: "Calculus",
+    marks: 4,
+    unitMarks: 35,
+    split: "Unit A:9 · B:4 · C:12 · D:10",
+    priority: "Critical",
+    subtopics: [
+      { id: "de_ord", title: "Order, Degree, General/Particular Solutions & Formation", detail: "Definition of order and degree; general and particular solutions; formation of differential equations by eliminating arbitrary constant(s). (2nd order DE excluded.)", weight: 0.8, hours: 2.0 },
+      { id: "de_vs", title: "Variable Separable (and Reducible Forms)", detail: "Direct separation of variables and equations reducible to variable separable type.", weight: 0.8, hours: 2.5 },
+      { id: "de_hom", title: "Homogeneous Differential Equations", detail: "First order, first degree homogeneous equations (dy/dx = f(y/x) and dx/dy = f(x/y)).", weight: 0.8, hours: 3.0 },
+      { id: "de_lin", title: "Linear Differential Equations", detail: "First order linear forms dy/dx + Py = Q (P, Q functions of x or constants) and dx/dy + Px = Q (P, Q functions of y or constants).", weight: 0.9, hours: 3.5 },
+      { id: "de_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Curve-family identification (e.g., circle/conic parameters from DE), geometric applications, and mixed calculus problems.", weight: 0.7, hours: 2.5, isCFQ: true }
+    ]
+  },
+  {
+    id: "vec",
+    title: "Vector Algebra",
+    unit: "Vector Algebra",
+    marks: 5,
+    unitMarks: 5,
+    split: "Unit A:1 · B:4 · C:0 · D:0",
+    priority: "Medium",
+    subtopics: [
+      { id: "vec_fund", title: "Fundamentals, Components & Section Formula", detail: "Vectors vs. scalars, magnitude and direction, direction cosines/ratios; equal, unit, zero, parallel, collinear, and negative vectors; position vector; 2D/3D components (i, j, k); addition, subtraction, scalar multiplication; section formula. (Proofs of geometrical theorems excluded.)", weight: 1.2, hours: 2.5 },
+      { id: "vec_dot", title: "Scalar (Dot) Product & Projections", detail: "Definition, geometrical interpretation, properties; scalar component and vector projection of one vector on another.", weight: 1.4, hours: 3.0 },
+      { id: "vec_cross", title: "Vector (Cross) Product & Geometric Applications", detail: "Definition, geometrical interpretation, properties; area of triangle, area of parallelogram, and collinearity of vectors.", weight: 1.4, hours: 3.5 },
+      { id: "vec_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Real-world displacement/navigation/closest-point problems combining section formula, dot, and cross products.", weight: 1.0, hours: 2.5, isCFQ: true }
+    ]
+  },
+  {
+    id: "geo3d",
+    title: "Three-Dimensional Geometry",
+    unit: "Three-Dimensional Geometry",
+    marks: 6,
+    unitMarks: 6,
+    split: "Unit A:1 · B:2 · C:3 · D:0",
+    priority: "Medium",
+    subtopics: [
+      { id: "3d_dc", title: "Axes, Coordinate Planes, Direction Cosines & Ratios", detail: "Equations of x/y/z axes and lines parallel to them; equations of xy/yz/zx planes; direction cosines and direction ratios of a line joining two points; angle between two lines; parallel and perpendicular conditions.", weight: 1.2, hours: 2.0 },
+      { id: "3d_line", title: "Equations of Lines & Shortest Distance", detail: "Cartesian and vector equations of a line through one and two points; coplanar and skew lines; conditions for intersection of two lines; distance of a point from a line; shortest distance between two lines.", weight: 1.8, hours: 3.5 },
+      { id: "3d_plane", title: "Equations of Planes & Line-Plane Interactions", detail: "Cartesian and vector equations of a plane; direction ratios of normal to plane; one-point, normal, and intercept forms; distance of a point from a plane; intersection of a line and a plane; angle between two planes and between a line and a plane.", weight: 2.0, hours: 4.0 },
+      { id: "3d_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Parametric/independence proofs, line-plane intersection coordinates, and multi-concept 3D geometry problems.", weight: 1.0, hours: 2.5, isCFQ: true }
+    ]
+  },
+  {
+    id: "lpp",
+    title: "Linear Programming",
+    unit: "Linear Programming",
+    marks: 5,
+    unitMarks: 5,
+    split: "Unit A:2 · B:0 · C:3 · D:0",
+    priority: "High ROI",
+    subtopics: [
+      { id: "lpp_term", title: "Terminology, Theory & Mathematical Formulation", detail: "Introduction, constraints, objective function, optimization; advantages, limitations, and application areas of LPP; different types of LP problems; mathematical formulation of LPP.", weight: 1.5, hours: 2.0 },
+      { id: "lpp_graph", title: "Graphical Method & Feasible Regions", detail: "Graphical solution in two variables (up to three non-trivial constraints); feasible and infeasible regions (bounded and unbounded); feasible and infeasible solutions; optimal feasible solution (may or may not exist).", weight: 2.2, hours: 2.5 },
+      { id: "lpp_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Reverse-formulating constraints from a shaded graph, unbounded-region modification questions, and multiple-optimal-solution analysis.", weight: 1.3, hours: 1.5, isCFQ: true }
+    ]
+  },
+  {
+    id: "prob",
+    title: "Probability",
+    unit: "Probability",
+    marks: 9,
+    unitMarks: 9,
+    split: "Unit A:2 · B:2 · C:0 · D:5",
+    priority: "High",
+    subtopics: [
+      { id: "prob_cond", title: "Laws, Conditional Probability & Independent/Dependent Events", detail: "Addition theorem, multiplication theorem, conditional probability, independent and dependent events.", weight: 2.5, hours: 4.0 },
+      { id: "prob_bayes", title: "Theorem of Total Probability & Bayes' Theorem", detail: "Total probability theorem and Bayes' theorem word problems.", weight: 3.0, hours: 5.0 },
+      { id: "prob_rv", title: "Random Variable, Probability Distribution & Mean", detail: "Theoretical probability distribution, probability distribution function, and mean of a random variable.", weight: 2.0, hours: 3.5 },
+      { id: "prob_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Non-routine conditional logic/game-show/consecutive-event problems, algebraic probability parameters, and multi-part case studies.", weight: 1.5, hours: 3.0, isCFQ: true }
+    ]
+  }
+];
+
+const DEFAULT_ORDER = SYLLABUS.map(c => c.id);
+const BOARD_DATE = "2027-02-10";
+const SCORE_MAP = { untouched: 0.0, weak: 0.25, okay: 0.65, strong: 1.0 };
+const EFFORT_MULT = { untouched: 1.0, weak: 1.0, okay: 0.5, strong: 0.0 };
+
+/* ==================== STATE ==================== */
+let authMode = "login";
+let currentUser = null;
+let userData = null;
+let activeView = "home";
+let syllabusFilter = "all";
+let expandedChapters = new Set();
+let obStep = 0;
+let modalContext = null; // { subId, chId, editMistakeId? }
+let saveTimer = null;
+
+function todayISO() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function defaultTargetDate() {
+  const t = new Date();
+  t.setDate(t.getDate() + 30);
+  const maxD = new Date(BOARD_DATE + "T00:00:00");
+  if (t >= maxD) return "2027-01-25";
+  const y = t.getFullYear();
+  const m = String(t.getMonth() + 1).padStart(2, "0");
+  const day = String(t.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function makeDefaultUserData(username, passwordHash) {
+  return {
+    username,
+    passwordHash,
+    displayName: "",
+    theme: "dark",
+    targetDate: defaultTargetDate(),
+    chapterOrder: [...DEFAULT_ORDER],
+    ratings: {},       // subId -> 'untouched'|'weak'|'okay'|'strong'
+    sumLogs: [],       // { id, chapterId, subtopicId, count, date, createdAt }
+    mistakes: [],      // { id, chapterId, subtopicId, text, createdAt }
+    onboardingDone: false,
+    updatedAt: Date.now()
+  };
+}
+
+/* ==================== HELPERS ==================== */
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.remove("hidden");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.add("hidden"), 2000);
+}
+
+function setSyncStatus(mode, text) {
+  const pill = document.getElementById("syncPill");
+  pill.className = "sync-pill " + mode;
+  pill.textContent = text;
+}
+
+async function sha256(str) {
+  const buf = new TextEncoder().encode(str);
+  const hash = await crypto.subtle.digest("SHA-256", buf);
+  return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+function daysBetween(dateStrA, dateStrB) {
+  const a = new Date(dateStrA + "T00:00:00");
+  const b = new Date(dateStrB + "T00:00:00");
+  return Math.round((b - a) / (1000 * 60 * 60 * 24));
+}
+
+function formatShortDate(dateStr) {
+  const d = new Date(dateStr + "T00:00:00");
+  return d.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+}
+
+function addDaysISO(dateStr, n) {
+  const d = new Date(dateStr + "T00:00:00");
+  d.setDate(d.getDate() + n);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function getChapterById(id) {
+  return SYLLABUS.find(c => c.id === id);
+}
+
+function getSubtopicById(subId) {
+  for (const ch of SYLLABUS) {
+    const s = ch.subtopics.find(x => x.id === subId);
+    if (s) return { ch, s };
+  }
+  return null;
+}
+
+function getRating(subId) {
+  return userData?.ratings?.[subId] || "untouched";
+}
+
+function getChapterScore(ch) {
+  let num = 0, den = 0;
+  for (const s of ch.subtopics) {
+    const r = getRating(s.id);
+    num += SCORE_MAP[r] * s.weight;
+    den += s.weight;
+  }
+  const score = den > 0 ? num / den : 0;
+  let label = "Weak";
+  let key = "weak";
+  if (score >= 0.75) { label = "Strong"; key = "strong"; }
+  else if (score >= 0.45) { label = "Okay"; key = "okay"; }
+  else if (score === 0) { label = "Untouched"; key = "untouched"; }
+  return { score, pct: score * 100, label, key };
+}
+
+function getOverallScore() {
+  let weighted = 0;
+  for (const ch of SYLLABUS) {
+    weighted += getChapterScore(ch).score * ch.marks;
+  }
+  const score = weighted / 80;
+  let label = "Weak", key = "weak";
+  if (score >= 0.75) { label = "Strong"; key = "strong"; }
+  else if (score >= 0.45) { label = "Okay"; key = "okay"; }
+  else if (score === 0) { label = "Untouched"; key = "untouched"; }
+  return { score, pct: score * 100, marksEq: weighted, label, key };
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme === "light" ? "light" : "dark");
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = theme === "light" ? "#f6f7f9" : "#121417";
+}
+
+function cacheLocal() {
+  if (!currentUser || !userData) return;
+  localStorage.setItem("isc_maths_session", currentUser);
+  localStorage.setItem("isc_maths_data_" + currentUser, JSON.stringify(userData));
+}
+
+function scheduleSave(immediate = false) {
+  if (!currentUser || !userData) return;
+  userData.updatedAt = Date.now();
+  cacheLocal();
+  clearTimeout(saveTimer);
+  const run = async () => {
+    if (!db) { setSyncStatus("offline", "Local only"); return; }
+    setSyncStatus("syncing", "Syncing...");
+    try {
+      await setDoc(doc(db, "users", currentUser), userData);
+      setSyncStatus("online", "Synced");
+    } catch (e) {
+      console.warn("Firestore save error:", e);
+      setSyncStatus("offline", "Offline");
+    }
+  };
+  if (immediate) run();
+  else saveTimer = setTimeout(run, 450);
+}
+
+/* ==================== AUTH ==================== */
+document.getElementById("tabLogin").onclick = () => {
+  authMode = "login";
+  document.getElementById("tabLogin").classList.add("active");
+  document.getElementById("tabSignup").classList.remove("active");
+  document.getElementById("authSubmitBtn").textContent = "Log In";
+  document.getElementById("authError").textContent = "";
+};
+document.getElementById("tabSignup").onclick = () => {
+  authMode = "signup";
+  document.getElementById("tabSignup").classList.add("active");
+  document.getElementById("tabLogin").classList.remove("active");
+  document.getElementById("authSubmitBtn").textContent = "Create Account";
+  document.getElementById("authError").textContent = "";
+};
+
+document.getElementById("authSubmitBtn").onclick = async () => {
+  const errEl = document.getElementById("authError");
+  const rawUser = document.getElementById("authUser").value.trim().toLowerCase().replace(/[^a-z0-9._-]/g, "");
+  const pass = document.getElementById("authPass").value;
+  errEl.textContent = "";
+  if (rawUser.length < 2) { errEl.textContent = "Enter a valid username (min 2 letters/numbers)."; return; }
+  if (pass.length < 3) { errEl.textContent = "Password must be at least 3 characters."; return; }
+
+  const btn = document.getElementById("authSubmitBtn");
+  btn.disabled = true;
+  btn.textContent = authMode === "login" ? "Logging in..." : "Creating...";
+
+  try {
+    const passHash = await sha256(pass);
+    let remote = null;
+    if (db) {
+      const snap = await getDoc(doc(db, "users", rawUser));
+      if (snap.exists()) remote = snap.data();
+    }
+    const localRaw = localStorage.getItem("isc_maths_data_" + rawUser);
+    const local = localRaw ? JSON.parse(localRaw) : null;
+
+    if (authMode === "signup") {
+      if (remote || local) {
+        errEl.textContent = "That username already exists. Switch to Log In.";
+        return;
+      }
+      currentUser = rawUser;
+      userData = makeDefaultUserData(rawUser, passHash);
+      cacheLocal();
+      if (db) await setDoc(doc(db, "users", rawUser), userData);
+      openOnboarding();
+    } else {
+      const record = remote || local;
+      if (!record) {
+        errEl.textContent = "Account not found. Switch to Sign Up to create one.";
+        return;
+      }
+      if (record.passwordHash !== passHash) {
+        errEl.textContent = "Incorrect password.";
+        return;
+      }
+      currentUser = rawUser;
+      userData = normalizeData(record);
+      cacheLocal();
+      applyTheme(userData.theme);
+      if (userData.onboardingDone) openMainApp();
+      else openOnboarding();
+    }
+  } catch (e) {
+    console.error(e);
+    errEl.textContent = "Could not connect. Check internet or try again.";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = authMode === "login" ? "Log In" : "Create Account";
+  }
+};
+
+function normalizeData(d) {
+  const base = makeDefaultUserData(d.username, d.passwordHash);
+  const merged = { ...base, ...d };
+  const validIds = new Set(DEFAULT_ORDER);
+  let order = Array.isArray(merged.chapterOrder) ? merged.chapterOrder.filter(id => validIds.has(id)) : [];
+  for (const id of DEFAULT_ORDER) if (!order.includes(id)) order.push(id);
+  merged.chapterOrder = order;
+  merged.ratings = merged.ratings || {};
+  merged.sumLogs = Array.isArray(merged.sumLogs) ? merged.sumLogs : [];
+  merged.mistakes = Array.isArray(merged.mistakes) ? merged.mistakes : [];
+  return merged;
+}
+
+/* ==================== ONBOARDING ==================== */
+function openOnboarding() {
+  document.getElementById("authScreen").classList.add("hidden");
+  document.getElementById("mainApp").classList.add("hidden");
+  document.getElementById("onboardingScreen").classList.remove("hidden");
+  obStep = 0;
+  applyTheme(userData.theme);
+  renderOnboardingStep();
+}
+
+function renderOnboardingStep() {
+  const dots = document.getElementById("obDots");
+  dots.innerHTML = [0,1,2,3].map(i => `<div class="step-dot ${i <= obStep ? "active" : ""}"></div>`).join("");
+  document.getElementById("obStepLabel").textContent = `STEP ${obStep + 1} OF 4`;
+  document.getElementById("obBackBtn").style.visibility = obStep === 0 ? "hidden" : "visible";
+  document.getElementById("obNextBtn").textContent = obStep === 3 ? "Finish Setup" : "Continue";
+
+  const box = document.getElementById("obContent");
+  if (obStep === 0) {
+    box.innerHTML = `
+      <h2 style="margin:0 0 6px; font-size:19px;">Appearance & Basics</h2>
+      <p class="muted" style="margin:0 0 14px;">Pick your preferred look and optional display name.</p>
+      <div class="field">
+        <label>Theme</label>
+        <div style="display:flex; gap:8px;">
+          <button class="btn ${userData.theme === "light" ? "btn-primary" : "btn-secondary"}" id="obLight" style="flex:1;">Light Mode</button>
+          <button class="btn ${userData.theme === "dark" ? "btn-primary" : "btn-secondary"}" id="obDark" style="flex:1;">Dark Mode</button>
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:0;">
+        <label for="obName">Display Name (optional)</label>
+        <input type="text" id="obName" value="${escapeHtml(userData.displayName || "")}" placeholder="e.g., Arjun" />
+      </div>
+    `;
+    box.querySelector("#obLight").onclick = () => { userData.theme = "light"; applyTheme("light"); renderOnboardingStep(); };
+    box.querySelector("#obDark").onclick = () => { userData.theme = "dark"; applyTheme("dark"); renderOnboardingStep(); };
+    box.querySelector("#obName").oninput = e => { userData.displayName = e.target.value; };
+  } else if (obStep === 1) {
+    box.innerHTML = `
+      <h2 style="margin:0 0 6px; font-size:19px;">Target Syllabus Date</h2>
+      <p class="muted" style="margin:0 0 14px;">Board exam starts <strong>10 Feb 2027</strong>. Pick when you want to finish the syllabus to reserve revision buffer days.</p>
+      <div class="field" style="margin-bottom:0;">
+        <label for="obTarget">Finish Syllabus By</label>
+        <input type="date" id="obTarget" value="${userData.targetDate}" max="2027-02-09" />
+      </div>
+    `;
+    box.querySelector("#obTarget").onchange = e => { if (e.target.value) userData.targetDate = e.target.value; };
+  } else if (obStep === 2) {
+    box.innerHTML = `
+      <h2 style="margin:0 0 6px; font-size:19px;">Chapter Order</h2>
+      <p class="muted" style="margin:0 0 12px;">Default is the official 2027 ISC syllabus sequence. Move chapters up/down to match your study plan.</p>
+      <div id="obOrderList"></div>
+    `;
+    renderOrderList(box.querySelector("#obOrderList"), () => renderOnboardingStep());
+  } else {
+    box.innerHTML = `
+      <h2 style="margin:0 0 6px; font-size:19px;">Starting Baseline (Optional)</h2>
+      <p class="muted" style="margin:0 0 12px;">Tap any chapter you've already completed to mark all its subtopics <strong>Strong</strong> or <strong>Okay</strong> so the planner skips or reduces them.</p>
+      <div id="obBaseline"></div>
+    `;
+    const list = box.querySelector("#obBaseline");
+    list.innerHTML = userData.chapterOrder.map(id => {
+      const ch = getChapterById(id);
+      const cs = getChapterScore(ch);
+      return `
+        <div class="order-item">
+          <div style="min-width:0;">
+            <div style="font-size:13.5px; font-weight:700;">${escapeHtml(ch.title)}</div>
+            <div class="subtle">${cs.pct.toFixed(0)}% · ${cs.label}</div>
+          </div>
+          <div style="display:flex; gap:5px;">
+            <button class="btn btn-sm ${cs.key === "okay" ? "badge-okay" : "btn-secondary"}" data-ch="${ch.id}" data-r="okay">Okay</button>
+            <button class="btn btn-sm ${cs.key === "strong" ? "badge-strong" : "btn-secondary"}" data-ch="${ch.id}" data-r="strong">Strong</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+    list.querySelectorAll("button[data-ch]").forEach(b => {
+      b.onclick = () => {
+        const ch = getChapterById(b.dataset.ch);
+        const r = b.dataset.r;
+        const alreadyAll = ch.subtopics.every(s => getRating(s.id) === r);
+        ch.subtopics.forEach(s => { userData.ratings[s.id] = alreadyAll ? "untouched" : r; });
+        renderOnboardingStep();
+      };
+    });
+  }
+}
+
+document.getElementById("obBackBtn").onclick = () => { if (obStep > 0) { obStep--; renderOnboardingStep(); } };
+document.getElementById("obSkipBtn").onclick = () => finishOrAdvanceOnboarding();
+document.getElementById("obNextBtn").onclick = () => finishOrAdvanceOnboarding();
+
+function finishOrAdvanceOnboarding() {
+  if (obStep < 3) {
+    obStep++;
+    renderOnboardingStep();
+  } else {
+    userData.onboardingDone = true;
+    scheduleSave(true);
+    openMainApp();
+  }
+}
+
+function renderOrderList(container, onChange) {
+  container.innerHTML = userData.chapterOrder.map((id, idx) => {
+    const ch = getChapterById(id);
+    return `
+      <div class="order-item">
+        <div class="order-left">
+          <div class="order-num">${idx + 1}</div>
+          <div style="min-width:0;">
+            <div style="font-size:13.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(ch.title)}</div>
+            <div class="subtle">${ch.marks}m · ${ch.subtopics.reduce((a,s)=>a+s.hours,0).toFixed(1)} hrs</div>
+          </div>
+        </div>
+        <div class="order-arrows">
+          <button class="arrow-btn" data-dir="-1" data-idx="${idx}" ${idx === 0 ? "disabled" : ""}>↑</button>
+          <button class="arrow-btn" data-dir="1" data-idx="${idx}" ${idx === userData.chapterOrder.length - 1 ? "disabled" : ""}>↓</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  container.querySelectorAll(".arrow-btn").forEach(btn => {
+    btn.onclick = () => {
+      const idx = Number(btn.dataset.idx);
+      const dir = Number(btn.dataset.dir);
+      const target = idx + dir;
+      if (target < 0 || target >= userData.chapterOrder.length) return;
+      const arr = userData.chapterOrder;
+      [arr[idx], arr[target]] = [arr[target], arr[idx]];
+      scheduleSave();
+      onChange();
+    };
+  });
+}
+
+/* ==================== MAIN APP & NAVIGATION ==================== */
+function openMainApp() {
+  document.getElementById("authScreen").classList.add("hidden");
+  document.getElementById("onboardingScreen").classList.add("hidden");
+  document.getElementById("mainApp").classList.remove("hidden");
+  applyTheme(userData.theme);
+  const name = userData.displayName?.trim() || userData.username;
+  document.getElementById("appGreeting").textContent = `Hi, ${name}`;
+  document.getElementById("settingsUsername").textContent = userData.username;
+  document.getElementById("setDisplayName").value = userData.displayName || "";
+  document.getElementById("logDate").value = todayISO();
+  populateChapterSelects();
+  renderAll();
+  setSyncStatus(db ? "online" : "offline", db ? "Synced" : "Local");
+}
+
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.onclick = () => switchView(btn.dataset.view);
+});
+
+function switchView(view) {
+  activeView = view;
+  document.querySelectorAll(".view-section").forEach(sec => sec.classList.add("hidden"));
+  document.getElementById("view-" + view).classList.remove("hidden");
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === view));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  renderAll();
+}
+
+function renderAll() {
+  renderHome();
+  renderSyllabus();
+  renderLogs();
+  renderMistakes();
+  renderSettings();
+}
+
+/* ==================== HOME & REALISTIC DAILY PLAN ENGINE ==================== */
+function buildPlan() {
+  const today = todayISO();
+  const target = userData.targetDate || defaultTargetDate();
+  const boardDays = Math.max(0, daysBetween(today, BOARD_DATE));
+  const targetDays = Math.max(1, daysBetween(today, target));
+  const bufferDays = daysBetween(target, BOARD_DATE);
+
+  const queue = [];
+  let totalRemHrs = 0;
+  let remSubtopics = 0;
+
+  for (const chId of userData.chapterOrder) {
+    const ch = getChapterById(chId);
+    for (const s of ch.subtopics) {
+      const r = getRating(s.id);
+      const hrs = Number((s.hours * EFFORT_MULT[r]).toFixed(2));
+      if (hrs > 0) {
+        queue.push({ chTitle: ch.title, sTitle: s.title, isCFQ: !!s.isCFQ, remHrs: hrs, rating: r });
+        totalRemHrs += hrs;
+        remSubtopics++;
+      }
+    }
+  }
+
+  const dailyHrsNeeded = totalRemHrs > 0 ? totalRemHrs / targetDays : 0;
+  const estTotalSums = Math.round(totalRemHrs * 5.5);
+  const dailySums = targetDays > 0 ? Math.ceil(estTotalSums / targetDays) : 0;
+
+  // Feasibility thresholds calibrated for <2 month board crunch
+  let fLabel = "Comfortable", fClass = "badge-strong";
+  if (dailyHrsNeeded > 8.0) { fLabel = "Overloaded"; fClass = "badge-weak"; }
+  else if (dailyHrsNeeded > 6.0) { fLabel = "Slightly Overloaded"; fClass = "badge-okay"; }
+
+  const daysAt6 = Math.ceil(totalRemHrs / 6.0);
+  const projFinish = totalRemHrs > 0 ? addDaysISO(today, Math.max(0, daysAt6 - 1)) : today;
+
+  // Pack daily schedule cleanly without exceeding dailyBudget (splits heavy subtopics into Part 1, Part 2...)
+  const budget = Math.max(1.5, dailyHrsNeeded);
+  const schedule = [];
+  const partCounter = {};
+  let qi = 0;
+
+  for (let d = 0; d < targetDays && qi < queue.length; d++) {
+    let dayLeft = budget;
+    const tasks = [];
+    let dayUsed = 0;
+
+    while (qi < queue.length && dayLeft > 0.25) {
+      const item = queue[qi];
+      const take = Math.min(item.remHrs, dayLeft);
+      const roundedTake = Number(take.toFixed(1));
+      const key = item.chTitle + "|" + item.sTitle;
+      const isSplit = item.remHrs > take + 0.05 || partCounter[key];
+      partCounter[key] = (partCounter[key] || 0) + 1;
+
+      tasks.push({
+        chTitle: item.chTitle,
+        sTitle: isSplit ? `${item.sTitle} (Part ${partCounter[key]})` : item.sTitle,
+        isCFQ: item.isCFQ,
+        hrs: roundedTake
+      });
+
+      item.remHrs = Number((item.remHrs - take).toFixed(2));
+      dayLeft -= take;
+      dayUsed += roundedTake;
+
+      if (item.remHrs <= 0.05) qi++;
+    }
+
+    if (tasks.length > 0) {
+      schedule.push({ date: addDaysISO(today, d), hrs: Number(dayUsed.toFixed(1)), tasks });
+    }
+  }
+
+  return { boardDays, targetDays, bufferDays, totalRemHrs, remSubtopics, dailyHrsNeeded, dailySums, fLabel, fClass, projFinish, schedule };
+}
+
+function renderHome() {
+  const plan = buildPlan();
+  const overall = getOverallScore();
+
+  document.getElementById("cdBoardDays").textContent = plan.boardDays;
+  document.getElementById("cdTargetDays").textContent = daysBetween(todayISO(), userData.targetDate);
+  document.getElementById("cdTargetDateLabel").textContent = `by ${formatShortDate(userData.targetDate)}`;
+  document.getElementById("quickTargetDate").value = userData.targetDate;
+
+  document.getElementById("overallPct").textContent = overall.pct.toFixed(1) + "%";
+  document.getElementById("overallMarksEq").textContent = `${overall.marksEq.toFixed(1)} / 80 marks`;
+  const ob = document.getElementById("overallBadge");
+  ob.className = `badge badge-${overall.key}`;
+  ob.textContent = overall.label;
+
+  const fill = document.getElementById("overallFill");
+  fill.style.width = `${overall.pct}%`;
+  fill.style.background = `var(--${overall.key})`;
+
+  document.getElementById("projRemHrs").textContent = `${plan.totalRemHrs.toFixed(1)} hrs`;
+  document.getElementById("projSubCount").textContent = `${plan.remSubtopics} subtopics remaining`;
+  document.getElementById("projDailyHrs").textContent = `${plan.dailyHrsNeeded.toFixed(1)} hrs/d`;
+  document.getElementById("projDailySums").textContent = `~${plan.dailySums} sums/day est.`;
+
+  const fb = document.getElementById("feasibilityBadge");
+  fb.className = `badge ${plan.fClass}`;
+  fb.textContent = plan.fLabel;
+
+  const bufEl = document.getElementById("projBuffer");
+  bufEl.textContent = plan.bufferDays >= 0 ? `${plan.bufferDays} days for mocks/revision` : `${Math.abs(plan.bufferDays)} days past exam!`;
+  bufEl.style.color = plan.bufferDays >= 0 ? "var(--text)" : "var(--weak)";
+  document.getElementById("projFinishDate").textContent = formatShortDate(plan.projFinish);
+
+  const container = document.getElementById("dailyPlanContainer");
+  document.getElementById("planMetaLabel").textContent = `${plan.schedule.length} active days`;
+
+  if (plan.schedule.length === 0) {
+    container.innerHTML = `<div class="muted" style="text-align:center; padding:12px 0;">All subtopics marked Strong! Focus on full mock papers and your Mistake Log.</div>`;
+    return;
+  }
+
+  const previewDays = plan.schedule.slice(0, 14);
+  container.innerHTML = previewDays.map((day, idx) => `
+    <div class="day-card">
+      <div class="day-head">
+        <span class="day-date">${idx === 0 ? "Today · " : ""}${formatShortDate(day.date)}</span>
+        <span class="day-hrs">${day.hrs} hrs</span>
+      </div>
+      ${day.tasks.map(t => `
+        <div class="plan-task">
+          <div style="min-width:0;">
+            <div style="font-weight:600;">${escapeHtml(t.sTitle)} ${t.isCFQ ? '<span class="badge badge-neutral" style="margin-left:4px;">CFQ</span>' : ""}</div>
+            <div class="subtle">${escapeHtml(t.chTitle)}</div>
+          </div>
+          <span class="subtle" style="font-weight:700; white-space:nowrap;">${t.hrs}h</span>
+        </div>
+      `).join("")}
+    </div>
+  `).join("") + (plan.schedule.length > 14 ? `<p class="subtle" style="text-align:center; margin:4px 0 0;">Showing next 14 days of ${plan.schedule.length}. Mark topics Strong/Okay and tap Rebalance to update.</p>` : "");
+}
+
+document.getElementById("quickTargetDate").onchange = e => {
+  if (!e.target.value) return;
+  userData.targetDate = e.target.value;
+  scheduleSave();
+  renderHome();
+  showToast("Target date updated");
+};
+
+document.getElementById("rebalanceBtn").onclick = () => {
+  const newDate = document.getElementById("quickTargetDate").value;
+  if (newDate) userData.targetDate = newDate;
+  scheduleSave(true);
+  renderHome();
+  showToast("Daily plan rebalanced");
+};
+
+/* ==================== SYLLABUS ==================== */
+document.querySelectorAll("#syllabusFilterRow .chip").forEach(chip => {
+  chip.onclick = () => {
+    syllabusFilter = chip.dataset.filter;
+    document.querySelectorAll("#syllabusFilterRow .chip").forEach(c => c.classList.toggle("active", c === chip));
+    renderSyllabus();
+  };
+});
+
+function renderSyllabus() {
+  const container = document.getElementById("syllabusContainer");
+  const list = userData.chapterOrder.map(id => getChapterById(id));
+  const filtered = syllabusFilter === "all" ? list : list.filter(ch => getChapterScore(ch).key === syllabusFilter);
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="card muted" style="text-align:center;">No chapters match "${syllabusFilter}".</div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map(ch => {
+    const cs = getChapterScore(ch);
+    const isOpen = expandedChapters.has(ch.id);
+    const mkCount = userData.mistakes.filter(m => m.chapterId === ch.id).length;
+    const chHrs = ch.subtopics.reduce((a, s) => a + s.hours, 0);
+
+    return `
+      <div class="chapter-card">
+        <button class="chapter-head" data-toggle="${ch.id}">
+          <div class="chapter-row-top">
+            <div style="min-width:0;">
+              <div class="chapter-name">${escapeHtml(ch.title)}</div>
+              <div class="chapter-meta" style="margin-top:4px;">
+                <span class="badge badge-neutral">${escapeHtml(ch.priority)}</span>
+                <span>~${ch.marks}m (${escapeHtml(ch.unit)})</span>
+                <span>· ${chHrs.toFixed(1)}h</span>
+                ${mkCount ? `<span>· ${mkCount} mistake${mkCount > 1 ? "s" : ""}</span>` : ""}
+              </div>
+              <div class="subtle" style="margin-top:3px;">${escapeHtml(ch.split)}</div>
+            </div>
+            <div class="chapter-score-right">
+              <span class="chapter-pct">${cs.pct.toFixed(1)}%</span>
+              <span class="badge badge-${cs.key}">${cs.label}</span>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${cs.pct}%; background:var(--${cs.key});"></div>
+          </div>
+        </button>
+        ${isOpen ? `
+          <div class="subtopic-list">
+            ${ch.subtopics.map(s => {
+              const r = getRating(s.id);
+              const smk = userData.mistakes.filter(m => m.subtopicId === s.id).length;
+              return `
+                <div class="subtopic-item ${s.isCFQ ? "cfq" : ""}">
+                  <div class="subtopic-top">
+                    <div class="subtopic-title">${escapeHtml(s.title)}</div>
+                    <span class="subtle" style="white-space:nowrap;">wt ${s.weight} · ${s.hours}h</span>
+                  </div>
+                  <div class="subtopic-detail">${escapeHtml(s.detail)}</div>
+                  <div class="rating-group">
+                    ${["untouched","weak","okay","strong"].map(opt => `
+                      <button class="rate-btn ${r === opt ? "active-" + opt : ""}" data-sub="${s.id}" data-rate="${opt}">
+                        ${opt.charAt(0).toUpperCase() + opt.slice(1)}
+                      </button>
+                    `).join("")}
+                  </div>
+                  <div class="subtopic-actions">
+                    <span>${smk} mistake${smk === 1 ? "" : "s"} logged</span>
+                    <button class="btn btn-secondary btn-sm" data-addmk="${s.id}" data-mkch="${ch.id}">+ Log Mistake</button>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }).join("");
+
+  container.querySelectorAll("[data-toggle]").forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.toggle;
+      if (expandedChapters.has(id)) expandedChapters.delete(id);
+      else expandedChapters.add(id);
+      renderSyllabus();
+    };
+  });
+
+  container.querySelectorAll(".rate-btn").forEach(btn => {
+    btn.onclick = () => {
+      userData.ratings[btn.dataset.sub] = btn.dataset.rate;
+      scheduleSave();
+      renderSyllabus();
+      renderHome();
+    };
+  });
+
+  container.querySelectorAll("[data-addmk]").forEach(btn => {
+    btn.onclick = () => {
+      const found = getSubtopicById(btn.dataset.addmk);
+      openMistakeModal(btn.dataset.mkch, btn.dataset.addmk, null, found ? `${found.ch.title} → ${found.s.title}` : "");
+    };
+  });
+}
+
+/* ==================== LOGS ==================== */
+function populateChapterSelects() {
+  const opts = SYLLABUS.map(c => `<option value="${c.id}">${escapeHtml(c.title)}</option>`).join("");
+  document.getElementById("logChapter").innerHTML = opts;
+  document.getElementById("mkChapter").innerHTML = opts;
+  document.getElementById("mkFilterChapter").innerHTML = `<option value="all">All Chapters</option>` + opts;
+  updateSubtopicSelect("logChapter", "logSubtopic", true);
+  updateSubtopicSelect("mkChapter", "mkSubtopic", false);
+}
+
+function updateSubtopicSelect(chSelId, subSelId, includeBlank) {
+  const ch = getChapterById(document.getElementById(chSelId).value);
+  const sel = document.getElementById(subSelId);
+  if (!ch) { sel.innerHTML = ""; return; }
+  sel.innerHTML = (includeBlank ? `<option value="">General / Full chapter</option>` : "") +
+    ch.subtopics.map(s => `<option value="${s.id}">${escapeHtml(s.title)}</option>`).join("");
+}
+
+document.getElementById("logChapter").onchange = () => updateSubtopicSelect("logChapter", "logSubtopic", true);
+document.getElementById("mkChapter").onchange = () => updateSubtopicSelect("mkChapter", "mkSubtopic", false);
+
+document.getElementById("addLogBtn").onclick = () => {
+  const chapterId = document.getElementById("logChapter").value;
+  const subtopicId = document.getElementById("logSubtopic").value || "";
+  const count = parseInt(document.getElementById("logCount").value, 10);
+  const date = document.getElementById("logDate").value || todayISO();
+  if (!count || count < 1) { showToast("Enter number of sums"); return; }
+
+  userData.sumLogs.unshift({
+    id: "l_" + Date.now() + "_" + Math.random().toString(36).slice(2,6),
+    chapterId, subtopicId, count, date, createdAt: Date.now()
+  });
+  document.getElementById("logCount").value = "";
+  scheduleSave();
+  renderLogs();
+  showToast(`Logged ${count} sums`);
+};
+
+document.getElementById("resetLogsBtn").onclick = () => {
+  if (!userData.sumLogs.length) return;
+  if (confirm("Reset ALL sum logs? This cannot be undone.")) {
+    userData.sumLogs = [];
+    scheduleSave(true);
+    renderLogs();
+    showToast("Logs cleared");
+  }
+};
+
+function renderLogs() {
+  const today = todayISO();
+  const todayTotal = userData.sumLogs.filter(l => l.date === today).reduce((a, b) => a + b.count, 0);
+  const allTotal = userData.sumLogs.reduce((a, b) => a + b.count, 0);
+  document.getElementById("logTodayTotal").textContent = todayTotal;
+  document.getElementById("logAllTotal").textContent = allTotal;
+
+  const byCh = {};
+  for (const l of userData.sumLogs) byCh[l.chapterId] = (byCh[l.chapterId] || 0) + l.count;
+  const chEntries = SYLLABUS.filter(c => byCh[c.id]);
+  document.getElementById("chapterSumBreakdown").innerHTML = chEntries.length
+    ? chEntries.map(c => `
+        <div class="entry-row">
+          <span style="font-size:13.5px; font-weight:600;">${escapeHtml(c.title)}</span>
+          <span class="badge badge-neutral">${byCh[c.id]} sums</span>
+        </div>
+      `).join("")
+    : `<div class="muted">No sums logged yet.</div>`;
+
+  const hist = document.getElementById("logHistoryList");
+  hist.innerHTML = userData.sumLogs.length
+    ? userData.sumLogs.map(l => {
+        const ch = getChapterById(l.chapterId);
+        const sub = l.subtopicId ? getSubtopicById(l.subtopicId)?.s?.title : "";
+        return `
+          <div class="entry-row">
+            <div style="min-width:0;">
+              <div style="font-size:13.5px; font-weight:700;">${l.count} sums · ${escapeHtml(ch?.title || "Chapter")}</div>
+              <div class="subtle">${formatShortDate(l.date)}${sub ? " · " + escapeHtml(sub) : ""}</div>
+            </div>
+            <button class="btn btn-danger btn-sm" data-dellog="${l.id}">Delete</button>
+          </div>
+        `;
+      }).join("")
+    : `<div class="muted">Your log history will appear here.</div>`;
+
+  hist.querySelectorAll("[data-dellog]").forEach(btn => {
+    btn.onclick = () => {
+      userData.sumLogs = userData.sumLogs.filter(x => x.id !== btn.dataset.dellog);
+      scheduleSave();
+      renderLogs();
+    };
+  });
+}
+
+/* ==================== MISTAKES ==================== */
+document.getElementById("addMistakeBtn").onclick = () => {
+  const chapterId = document.getElementById("mkChapter").value;
+  const subtopicId = document.getElementById("mkSubtopic").value;
+  const text = document.getElementById("mkText").value.trim();
+  if (!text) { showToast("Write the mistake first"); return; }
+  userData.mistakes.unshift({
+    id: "m_" + Date.now() + "_" + Math.random().toString(36).slice(2,6),
+    chapterId, subtopicId, text, createdAt: Date.now()
+  });
+  document.getElementById("mkText").value = "";
+  scheduleSave();
+  renderMistakes();
+  renderSyllabus();
+  showToast("Mistake saved");
+};
+
+document.getElementById("mkFilterChapter").onchange = renderMistakes;
+
+function renderMistakes() {
+  const filter = document.getElementById("mkFilterChapter").value || "all";
+  const items = filter === "all" ? userData.mistakes : userData.mistakes.filter(m => m.chapterId === filter);
+  document.getElementById("mkCountLabel").textContent = `${items.length} entr${items.length === 1 ? "y" : "ies"}`;
+
+  const list = document.getElementById("mistakeList");
+  list.innerHTML = items.length
+    ? items.map(m => {
+        const found = getSubtopicById(m.subtopicId);
+        return `
+          <div class="entry-row" style="flex-direction:column; gap:6px;">
+            <div style="width:100%; display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div class="subtle" style="font-weight:700;">${escapeHtml(found?.ch?.title || "")} → ${escapeHtml(found?.s?.title || "")}</div>
+              <div style="display:flex; gap:6px; flex-shrink:0;">
+                <button class="btn btn-secondary btn-sm" data-editmk="${m.id}">Edit</button>
+                <button class="btn btn-danger btn-sm" data-delmk="${m.id}">Delete</button>
+              </div>
+            </div>
+            <div style="font-size:13.5px; white-space:pre-wrap;">${escapeHtml(m.text)}</div>
+          </div>
+        `;
+      }).join("")
+    : `<div class="muted">No mistakes logged here yet.</div>`;
+
+  list.querySelectorAll("[data-delmk]").forEach(b => {
+    b.onclick = () => {
+      userData.mistakes = userData.mistakes.filter(x => x.id !== b.dataset.delmk);
+      scheduleSave();
+      renderMistakes();
+      renderSyllabus();
+    };
+  });
+  list.querySelectorAll("[data-editmk]").forEach(b => {
+    b.onclick = () => {
+      const m = userData.mistakes.find(x => x.id === b.dataset.editmk);
+      if (!m) return;
+      const found = getSubtopicById(m.subtopicId);
+      openMistakeModal(m.chapterId, m.subtopicId, m.id, found ? `${found.ch.title} → ${found.s.title}` : "", m.text);
+    };
+  });
+}
+
+/* Modal */
+function openMistakeModal(chId, subId, editMistakeId, label, existingText = "") {
+  modalContext = { chId, subId, editMistakeId };
+  document.getElementById("modalTitle").textContent = editMistakeId ? "Edit Mistake" : "Add Mistake";
+  document.getElementById("modalSubLabel").textContent = label;
+  document.getElementById("modalMistakeText").value = existingText;
+  document.getElementById("mistakeModal").classList.remove("hidden");
+  document.getElementById("modalMistakeText").focus();
+}
+document.getElementById("modalCloseBtn").onclick = () => document.getElementById("mistakeModal").classList.add("hidden");
+document.getElementById("modalSaveBtn").onclick = () => {
+  const text = document.getElementById("modalMistakeText").value.trim();
+  if (!text) { showToast("Write the mistake first"); return; }
+  if (modalContext.editMistakeId) {
+    const m = userData.mistakes.find(x => x.id === modalContext.editMistakeId);
+    if (m) m.text = text;
+  } else {
+    userData.mistakes.unshift({
+      id: "m_" + Date.now() + "_" + Math.random().toString(36).slice(2,6),
+      chapterId: modalContext.chId,
+      subtopicId: modalContext.subId,
+      text, createdAt: Date.now()
+    });
+  }
+  document.getElementById("mistakeModal").classList.add("hidden");
+  scheduleSave();
+  renderMistakes();
+  renderSyllabus();
+  showToast(modalContext.editMistakeId ? "Mistake updated" : "Mistake saved");
+};
+
+/* ==================== SETTINGS ==================== */
+function renderSettings() {
+  document.getElementById("setLightBtn").className = "btn " + (userData.theme === "light" ? "btn-primary" : "btn-secondary");
+  document.getElementById("setDarkBtn").className = "btn " + (userData.theme === "dark" ? "btn-primary" : "btn-secondary");
+  renderOrderList(document.getElementById("settingsOrderList"), () => {
+    renderSettings();
+    renderHome();
+    renderSyllabus();
+  });
+}
+
+document.getElementById("setLightBtn").onclick = () => { userData.theme = "light"; applyTheme("light"); scheduleSave(); renderSettings(); };
+document.getElementById("setDarkBtn").onclick = () => { userData.theme = "dark"; applyTheme("dark"); scheduleSave(); renderSettings(); };
+document.getElementById("saveProfileBtn").onclick = () => {
+  userData.displayName = document.getElementById("setDisplayName").value.trim();
+  document.getElementById("appGreeting").textContent = `Hi, ${userData.displayName || userData.username}`;
+  scheduleSave(true);
+  showToast("Profile saved");
+};
+document.getElementById("resetOrderBtn").onclick = () => {
+  userData.chapterOrder = [...DEFAULT_ORDER];
+  scheduleSave();
+  renderSettings();
+  renderHome();
+  renderSyllabus();
+  showToast("Order reset to ISC syllabus");
+};
+document.getElementById("rerunOnboardingBtn").onclick = openOnboarding;
+document.getElementById("logoutBtn").onclick = () => {
+  localStorage.removeItem("isc_maths_session");
+  currentUser = null;
+  userData = null;
+  document.getElementById("mainApp").classList.add("hidden");
+  document.getElementById("authScreen").classList.remove("hidden");
+  document.getElementById("authPass").value = "";
+};
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s]));
+}
+
+/* ==================== AUTO-RESUME ==================== */
+(async function init() {
+  const savedUser = localStorage.getItem("isc_maths_session");
+  if (!savedUser) return;
+  const localRaw = localStorage.getItem("isc_maths_data_" + savedUser);
+  if (localRaw) {
+    currentUser = savedUser;
+    userData = normalizeData(JSON.parse(localRaw));
+    applyTheme(userData.theme);
+    if (userData.onboardingDone) openMainApp();
+    else openOnboarding();
+  }
+  if (db) {
+    try {
+      const snap = await getDoc(doc(db, "users", savedUser));
+      if (snap.exists()) {
+        const remote = normalizeData(snap.data());
+        if (!userData || (remote.updatedAt || 0) >= (userData.updatedAt || 0)) {
+          currentUser = savedUser;
+          userData = remote;
+          cacheLocal();
+          applyTheme(userData.theme);
+          if (userData.onboardingDone) openMainApp();
+          else openOnboarding();
+        }
+      }
+    } catch (e) {
+      setSyncStatus("offline", "Offline");
+    }
+  }
+})();
+</script>
+</body>
+</html>
