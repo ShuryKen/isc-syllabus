@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<meta name="theme-color" content="#141619" />
-<title>ISC 2027 Core Maths Tracker</title>
+<meta name="theme-color" content="#121417" />
+<title>ISC 2027 Syllabus Tracker</title>
 <style>
   :root {
     --bg: #f6f7f9;
@@ -18,7 +18,6 @@
     --accent-text: #ffffff;
     --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
 
-    /* Status colors strictly reserved */
     --untouched: #6b7280;
     --untouched-bg: rgba(107,114,128,0.12);
     --weak: #dc2626;
@@ -98,23 +97,21 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 6px 2px 14px;
+    padding: 6px 2px 12px;
     gap: 10px;
   }
-  .brand {
-    display: flex;
-    flex-direction: column;
-  }
+  .brand { display: flex; flex-direction: column; min-width: 0; }
   .brand h1 {
     font-size: 19px;
     font-weight: 700;
     letter-spacing: -0.02em;
     margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .brand span {
-    font-size: 12px;
-    color: var(--text-muted);
-  }
+  .brand span { font-size: 12px; color: var(--text-muted); }
+
   .sync-pill {
     font-size: 11px;
     font-weight: 600;
@@ -129,6 +126,30 @@
   .sync-pill.syncing { color: var(--okay); }
   .sync-pill.offline { color: var(--weak); }
 
+  /* Subject Switcher */
+  .subj-switcher {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: var(--surface-2);
+    padding: 4px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+  }
+  .subj-btn {
+    padding: 9px 10px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .subj-btn.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow);
+  }
+
   /* Cards */
   .card {
     background: var(--surface);
@@ -137,10 +158,10 @@
     padding: 14px;
     margin-bottom: 12px;
     box-shadow: var(--shadow);
-    animation: fadeIn 0.2s ease;
+    animation: fadeIn 0.18s ease;
   }
   @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(4px); }
+    from { opacity: 0; transform: translateY(3px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
@@ -168,26 +189,10 @@
     font-size: 14px;
     min-height: 44px;
   }
-  .btn-primary {
-    background: var(--accent);
-    color: var(--accent-text);
-  }
-  .btn-secondary {
-    background: var(--surface-2);
-    color: var(--text);
-    border: 1px solid var(--border);
-  }
-  .btn-danger {
-    background: var(--weak-bg);
-    color: var(--weak);
-    border: 1px solid rgba(220,38,38,0.28);
-  }
-  .btn-sm {
-    padding: 7px 11px;
-    font-size: 12.5px;
-    min-height: 34px;
-    border-radius: 8px;
-  }
+  .btn-primary { background: var(--accent); color: var(--accent-text); }
+  .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  .btn-danger { background: var(--weak-bg); color: var(--weak); border: 1px solid rgba(220,38,38,0.28); }
+  .btn-sm { padding: 7px 11px; font-size: 12.5px; min-height: 34px; border-radius: 8px; }
   .btn-block { width: 100%; }
 
   /* Inputs */
@@ -208,9 +213,7 @@
     outline: none;
     min-height: 44px;
   }
-  input:focus, select:focus, textarea:focus {
-    border-color: var(--text-muted);
-  }
+  input:focus, select:focus, textarea:focus { border-color: var(--text-muted); }
   textarea { min-height: 78px; resize: vertical; }
 
   /* Badges */
@@ -241,7 +244,7 @@
   .progress-fill {
     height: 100%;
     border-radius: 999px;
-    transition: width 0.35s ease, background 0.25s ease;
+    transition: width 0.3s ease, background 0.2s ease;
   }
 
   /* Grid stats */
@@ -258,23 +261,9 @@
     padding: 13px;
     box-shadow: var(--shadow);
   }
-  .stat-label {
-    font-size: 11.5px;
-    color: var(--text-muted);
-    font-weight: 600;
-    margin-bottom: 4px;
-  }
-  .stat-value {
-    font-size: 24px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-  }
-  .stat-sub {
-    font-size: 11.5px;
-    color: var(--text-subtle);
-    margin-top: 4px;
-  }
+  .stat-label { font-size: 11.5px; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; }
+  .stat-value { font-size: 23px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+  .stat-sub { font-size: 11.5px; color: var(--text-subtle); margin-top: 4px; }
 
   /* Bottom Navigation */
   .bottom-nav {
@@ -327,17 +316,13 @@
     align-items: flex-start;
     gap: 10px;
   }
-  .chapter-name {
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-  }
+  .chapter-name { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
   .chapter-meta {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
     align-items: center;
-    font-size: 11.5px;
+    font-size: 12px;
     color: var(--text-muted);
   }
   .chapter-score-right {
@@ -347,10 +332,7 @@
     gap: 4px;
     flex-shrink: 0;
   }
-  .chapter-pct {
-    font-size: 14px;
-    font-weight: 800;
-  }
+  .chapter-pct { font-size: 14px; font-weight: 800; }
   .subtopic-list {
     border-top: 1px solid var(--border);
     padding: 8px 12px 12px;
@@ -363,10 +345,7 @@
     padding: 11px;
     margin-top: 8px;
   }
-  .subtopic-item.cfq {
-    border-style: dashed;
-    border-width: 1.5px;
-  }
+  .subtopic-item.cfq { border-style: dashed; border-width: 1.5px; }
   .subtopic-top {
     display: flex;
     justify-content: space-between;
@@ -374,15 +353,12 @@
     gap: 8px;
     margin-bottom: 5px;
   }
-  .subtopic-title {
-    font-size: 13.5px;
-    font-weight: 700;
-  }
+  .subtopic-title { font-size: 13.5px; font-weight: 700; }
   .subtopic-detail {
     font-size: 12px;
     color: var(--text-muted);
     margin: 4px 0 9px;
-    line-height: 1.4;
+    line-height: 1.42;
   }
   .rating-group {
     display: grid;
@@ -454,12 +430,7 @@
     border-radius: var(--radius-sm);
     margin-bottom: 7px;
   }
-  .order-left {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    min-width: 0;
-  }
+  .order-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
   .order-num {
     width: 24px;
     height: 24px;
@@ -473,11 +444,7 @@
     font-weight: 700;
     flex-shrink: 0;
   }
-  .order-arrows {
-    display: flex;
-    gap: 5px;
-    flex-shrink: 0;
-  }
+  .order-arrows { display: flex; gap: 5px; flex-shrink: 0; }
   .arrow-btn {
     width: 34px;
     height: 34px;
@@ -491,6 +458,41 @@
     justify-content: center;
   }
   .arrow-btn:disabled { opacity: 0.35; }
+
+  /* Subject select cards in onboarding/settings */
+  .subj-toggle-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 14px;
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 9px;
+    width: 100%;
+    text-align: left;
+  }
+  .subj-toggle-card.selected {
+    border-color: var(--text);
+    background: var(--surface);
+  }
+  .check-circle {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    border: 2px solid var(--text-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .subj-toggle-card.selected .check-circle {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-text);
+  }
 
   /* Auth & Onboarding Overlay */
   .center-screen {
@@ -507,33 +509,13 @@
     border-radius: var(--radius-sm);
     margin-bottom: 16px;
   }
-  .auth-tab {
-    padding: 9px;
-    border-radius: 8px;
-    font-weight: 700;
-    font-size: 13.5px;
-    color: var(--text-muted);
-  }
-  .auth-tab.active {
-    background: var(--surface);
-    color: var(--text);
-    box-shadow: var(--shadow);
-  }
+  .auth-tab { padding: 9px; border-radius: 8px; font-weight: 700; font-size: 13.5px; color: var(--text-muted); }
+  .auth-tab.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
 
-  .step-dots {
-    display: flex;
-    gap: 6px;
-    margin-bottom: 14px;
-  }
-  .step-dot {
-    height: 5px;
-    flex: 1;
-    border-radius: 999px;
-    background: var(--surface-2);
-  }
+  .step-dots { display: flex; gap: 6px; margin-bottom: 14px; }
+  .step-dot { height: 5px; flex: 1; border-radius: 999px; background: var(--surface-2); }
   .step-dot.active { background: var(--text); }
 
-  /* Log & Mistake items */
   .entry-row {
     display: flex;
     justify-content: space-between;
@@ -544,7 +526,6 @@
   }
   .entry-row:first-child { border-top: none; padding-top: 2px; }
 
-  /* Modal */
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -603,21 +584,9 @@
     color: var(--text-muted);
     white-space: nowrap;
   }
-  .chip.active {
-    background: var(--accent);
-    color: var(--accent-text);
-    border-color: var(--accent);
-  }
-  .divider { height: 1px; background: var(--border); margin: 12px 0; }
-  .note-box {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 10px 12px;
-    font-size: 12px;
-    color: var(--text-muted);
-    line-height: 1.45;
-  }
+  .chip.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+  .subj-readiness-row { margin-bottom: 11px; }
+  .subj-readiness-row:last-child { margin-bottom: 0; }
 </style>
 </head>
 <body>
@@ -625,8 +594,8 @@
 <!-- ==================== AUTH SCREEN ==================== -->
 <div id="authScreen" class="center-screen">
   <div style="text-align:center; margin-bottom:20px;">
-    <h1 style="margin:0 0 4px; font-size:24px; letter-spacing:-0.02em;">ISC 2027 Maths</h1>
-    <p class="muted" style="margin:0;">Core Mathematics (860) Syllabus Tracker & Planner</p>
+    <h1 style="margin:0 0 4px; font-size:24px; letter-spacing:-0.02em;">ISC 2027 Tracker</h1>
+    <p class="muted" style="margin:0;">Class XII Mathematics (860) & Accountancy (858)</p>
   </div>
 
   <div class="card">
@@ -648,7 +617,7 @@
 
     <button class="btn btn-primary btn-block" id="authSubmitBtn">Log In</button>
     <p class="subtle" style="text-align:center; margin:12px 0 0;">
-      No email required. Synced via Firebase Firestore with offline local cache.
+      No email required. Synced via Firebase Firestore with offline cache.
     </p>
   </div>
 </div>
@@ -656,8 +625,8 @@
 <!-- ==================== ONBOARDING SCREEN ==================== -->
 <div id="onboardingScreen" class="center-screen hidden">
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-    <span class="subtle" id="obStepLabel" style="font-weight:700;">STEP 1 OF 4</span>
-    <button class="btn btn-secondary btn-sm" id="obSkipBtn">Skip</button>
+    <span class="subtle" id="obStepLabel" style="font-weight:700;">STEP 1</span>
+    <button class="btn btn-secondary btn-sm hidden" id="obSkipBtn">Skip</button>
   </div>
   <div class="step-dots" id="obDots"></div>
   <div class="card" id="obContent"></div>
@@ -672,13 +641,19 @@
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
-        <h1 id="appGreeting">ISC Maths 2027</h1>
-        <span>Paper I (80 Marks) · Subject Code 860</span>
+        <h1 id="appGreeting">ISC 2027 Tracker</h1>
+        <span id="appSubtitle">Board Exam: 10 Feb 2027</span>
       </div>
       <div class="sync-pill" id="syncPill">Local</div>
     </header>
 
-    <!-- HOME / PLAN VIEW -->
+    <!-- Subject Switcher (shown on Syllabus, Logs, Mistakes, Settings when >1 subject) -->
+    <div id="globalSubjSwitcher" class="subj-switcher hidden">
+      <button class="subj-btn active" data-subj="maths">Mathematics</button>
+      <button class="subj-btn" data-subj="accounts">Accountancy</button>
+    </div>
+
+    <!-- PLAN VIEW (Combined) -->
     <section id="view-home" class="view-section">
       <div class="stats-grid">
         <div class="stat-box">
@@ -687,75 +662,46 @@
           <div class="stat-sub">days to 10 Feb 2027</div>
         </div>
         <div class="stat-box">
-          <div class="stat-label">Syllabus Target</div>
-          <div class="stat-value" id="cdTargetDays">--</div>
-          <div class="stat-sub" id="cdTargetDateLabel">Set target date</div>
+          <div class="stat-label">Combined Load</div>
+          <div class="stat-value" id="projDailyHrs">--</div>
+          <div class="stat-sub"><span id="feasibilityBadge" class="badge badge-okay">--</span></div>
         </div>
       </div>
 
       <div class="card">
         <div class="card-title">
-          <span>Overall Readiness</span>
-          <span id="overallBadge" class="badge badge-untouched">Untouched</span>
+          <span>Readiness</span>
+          <span class="subtle" id="projRemHrs">-- left</span>
         </div>
-        <div style="display:flex; align-items:baseline; justify-content:space-between; margin-bottom:7px;">
-          <span style="font-size:28px; font-weight:800; letter-spacing:-0.02em;" id="overallPct">0.0%</span>
-          <span class="muted" id="overallMarksEq">0.0 / 80 marks</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="overallFill" style="width:0%; background:var(--untouched);"></div>
-        </div>
+        <div id="readinessBars"></div>
       </div>
 
       <div class="card">
         <div class="card-title">
-          <span>Deadline Projections</span>
-          <span id="feasibilityBadge" class="badge badge-okay">--</span>
+          <span>Target Syllabus Dates</span>
+          <span class="subtle">Max 16 hrs/day total</span>
         </div>
-        <div class="stats-grid" style="margin-bottom:10px;">
-          <div style="background:var(--surface-2); padding:10px; border-radius:10px;">
-            <div class="stat-label">Remaining Effort</div>
-            <div style="font-size:19px; font-weight:800;" id="projRemHrs">--</div>
-            <div class="subtle" id="projSubCount">-- subtopics left</div>
-          </div>
-          <div style="background:var(--surface-2); padding:10px; border-radius:10px;">
-            <div class="stat-label">Daily Hrs Needed</div>
-            <div style="font-size:19px; font-weight:800;" id="projDailyHrs">--</div>
-            <div class="subtle" id="projDailySums">~-- sums/day</div>
-          </div>
-        </div>
-        <div style="display:flex; justify-content:space-between; font-size:12.5px; color:var(--text-muted); margin-bottom:6px;">
-          <span>Revision / Mock Buffer</span>
-          <strong style="color:var(--text);" id="projBuffer">--</strong>
-        </div>
-        <div style="display:flex; justify-content:space-between; font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">
-          <span>Projected Finish (at 6 hrs/day)</span>
-          <strong style="color:var(--text);" id="projFinishDate">--</strong>
-        </div>
-        <div class="field" style="margin-bottom:0;">
-          <label for="quickTargetDate">Target Syllabus Date</label>
-          <input type="date" id="quickTargetDate" max="2027-02-09" />
-        </div>
+        <div id="targetDatePickers"></div>
       </div>
 
       <div class="card">
         <div class="card-title">
-          <span>Personalized Daily Plan</span>
+          <span>Combined Daily Plan</span>
           <span class="subtle" id="planMetaLabel"></span>
         </div>
+        <div class="chip-row hidden" id="planFilterRow" style="margin-bottom:10px;">
+          <button class="chip active" data-pfilter="all">All</button>
+          <button class="chip" data-pfilter="maths">Maths</button>
+          <button class="chip" data-pfilter="accounts">Accounts</button>
+        </div>
         <div id="dailyPlanContainer"></div>
-      </div>
-
-      <div class="note-box">
-        <strong>2027 Paper Pattern (80 Marks, 3 Hrs, All Units Compulsory):</strong>
-        Section A: 20m (17 MCQs incl. Statement/A-R + 3 VSA) · Section B: 14m (7×2) · Section C: 21m (7×3) · Section D: 25m (5×5). Official unit totals stay fixed by CISCE, while question distribution across sections can vary.
       </div>
     </section>
 
     <!-- SYLLABUS VIEW -->
     <section id="view-syllabus" class="view-section hidden">
       <div class="chip-row" id="syllabusFilterRow" style="margin-bottom:10px;">
-        <button class="chip active" data-filter="all">All (13)</button>
+        <button class="chip active" data-filter="all">All</button>
         <button class="chip" data-filter="weak">Weak</button>
         <button class="chip" data-filter="okay">Okay</button>
         <button class="chip" data-filter="strong">Strong</button>
@@ -767,7 +713,7 @@
     <!-- LOGS VIEW -->
     <section id="view-logs" class="view-section hidden">
       <div class="card">
-        <div class="card-title">Log Daily Sums</div>
+        <div class="card-title" id="logCardTitle">Log Daily Practice</div>
         <div class="field">
           <label for="logChapter">Chapter *</label>
           <select id="logChapter"></select>
@@ -778,7 +724,7 @@
         </div>
         <div class="stats-grid" style="margin-bottom:10px;">
           <div class="field" style="margin-bottom:0;">
-            <label for="logCount">Sums Solved *</label>
+            <label for="logCount" id="logCountLabel">Sums Solved *</label>
             <input type="number" id="logCount" min="1" placeholder="Enter number" />
           </div>
           <div class="field" style="margin-bottom:0;">
@@ -786,26 +732,24 @@
             <input type="date" id="logDate" />
           </div>
         </div>
-        <button class="btn btn-primary btn-block" id="addLogBtn">Save Sum Log</button>
+        <button class="btn btn-primary btn-block" id="addLogBtn">Save Log</button>
       </div>
 
       <div class="stats-grid">
         <div class="stat-box">
           <div class="stat-label">Today's Total</div>
           <div class="stat-value" id="logTodayTotal">0</div>
-          <div class="stat-sub">sums logged today</div>
+          <div class="stat-sub">logged today</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">All-Time Total</div>
           <div class="stat-value" id="logAllTotal">0</div>
-          <div class="stat-sub">sums solved</div>
+          <div class="stat-sub">completed</div>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-title">
-          <span>Sums per Chapter</span>
-        </div>
+        <div class="card-title"><span>Per Chapter</span></div>
         <div id="chapterSumBreakdown"></div>
       </div>
 
@@ -867,11 +811,17 @@
       </div>
 
       <div class="card">
+        <div class="card-title">Active Subjects</div>
+        <p class="subtle" style="margin:0 0 10px;">Keep at least one subject active. Disabling a subject keeps its saved progress intact.</p>
+        <div id="settingsSubjectToggles"></div>
+      </div>
+
+      <div class="card">
         <div class="card-title">
-          <span>Custom Chapter Order</span>
+          <span id="settingsOrderTitle">Chapter Order</span>
           <button class="btn btn-secondary btn-sm" id="resetOrderBtn">Reset Default</button>
         </div>
-        <p class="subtle" style="margin:0 0 10px;">Defaults to exact 2027 ISC syllabus sequence. Reorder anytime — your plan updates automatically.</p>
+        <p class="subtle" style="margin:0 0 10px;">Defaults to official 2027 ISC syllabus sequence. Changes update your plan automatically.</p>
         <div id="settingsOrderList"></div>
       </div>
 
@@ -911,7 +861,7 @@
   </nav>
 </div>
 
-<!-- Quick Mistake Modal (from syllabus) -->
+<!-- Quick Mistake Modal -->
 <div id="mistakeModal" class="modal-backdrop hidden">
   <div class="modal-sheet">
     <div class="card-title" style="margin-bottom:6px;">
@@ -920,7 +870,7 @@
     </div>
     <p class="subtle" id="modalSubLabel" style="margin:0 0 10px;"></p>
     <div class="field">
-      <textarea id="modalMistakeText" placeholder="Type the exact mistake you made..."></textarea>
+      <textarea id="modalMistakeText" placeholder="Write your mistake..."></textarea>
     </div>
     <button class="btn btn-primary btn-block" id="modalSaveBtn">Save</button>
   </div>
@@ -949,209 +899,259 @@ try {
   console.warn("Firebase init fallback to local:", e);
 }
 
-/* ==================== OFFICIAL 2027 ISC SYLLABUS DATA ==================== */
-const SYLLABUS = [
-  {
-    id: "rf",
-    title: "Relations & Functions",
-    unit: "Relations & Functions",
-    marks: 6,
-    unitMarks: 10,
-    split: "Unit A:3 · B:2 · C:0 · D:5",
-    priority: "High",
-    subtopics: [
-      { id: "rf_rel", title: "Types of Relations", detail: "Relation on a set A; identity, empty, universal relations; reflexive, symmetric, transitive, and equivalence relations.", weight: 2.0, hours: 2.5 },
-      { id: "rf_fun", title: "Types of Functions & Real-Valued Functions", detail: "Functions as special relations (y = f(x)); one-one, many-one, into, onto; real-valued functions; domain and range of a function.", weight: 1.5, hours: 2.5 },
-      { id: "rf_comp", title: "Composite & Invertible Functions", detail: "Conditions of invertibility; composite functions; invertible functions (algebraic functions only); sketching the graph of a function and its inverse.", weight: 1.5, hours: 2.5 },
-      { id: "rf_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Mixed application, graph-based invertibility, statement/assertion-reason, and cross-topic problems.", weight: 1.0, hours: 2.0, isCFQ: true }
-    ]
-  },
-  {
-    id: "itf",
-    title: "Inverse Trigonometric Functions",
-    unit: "Relations & Functions",
-    marks: 4,
-    unitMarks: 10,
-    split: "Unit A:3 · B:2 · C:0 · D:5",
-    priority: "High",
-    subtopics: [
-      { id: "itf_dom", title: "Definition, Domain, Range, Principal Value Branch & Graphs", detail: "Principal values of sin⁻¹(x), cos⁻¹(x), tan⁻¹(x), etc.; domain, range, principal value branch; graphs of inverse trigonometric functions.", weight: 1.2, hours: 2.5 },
-      { id: "itf_prop", title: "Elementary Properties & Standard Identities", detail: "Interconversion relations (sin⁻¹x = cos⁻¹√(1-x²) = tan⁻¹(x/√(1-x²))); reciprocal (sin⁻¹x = cosec⁻¹(1/x)); complementary (sin⁻¹x + cos⁻¹x = π/2, etc.); sum/difference (sin⁻¹x ± sin⁻¹y, cos⁻¹x ± cos⁻¹y, tan⁻¹x + tan⁻¹y for xy < 1, tan⁻¹x - tan⁻¹y for xy > -1); multiple angle (2sin⁻¹x, 2cos⁻¹x, 2tan⁻¹x, 3tan⁻¹x, etc.) and applications.", weight: 1.8, hours: 3.5 },
-      { id: "itf_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Domain-restricted identities, equation-solving, and cross-topic problems (e.g., quadratic/geometry + ITF).", weight: 1.0, hours: 2.0, isCFQ: true }
-    ]
-  },
-  {
-    id: "mat",
-    title: "Matrices",
-    unit: "Algebra",
-    marks: 4,
-    unitMarks: 10,
-    split: "Unit A:2 · B:0 · C:3 · D:5",
-    priority: "High",
-    subtopics: [
-      { id: "mat_types", title: "Concept, Notation, Order & Types of Matrices", detail: "Matrices of order m×n (m, n ≤ 3); equality; zero, identity, diagonal, scalar, and triangular matrices; transpose; symmetric and skew-symmetric matrices and their properties; singular and non-singular matrices.", weight: 1.2, hours: 1.5 },
-      { id: "mat_ops", title: "Matrix Operations & Algebraic Properties", detail: "Addition, subtraction, scalar multiplication, matrix multiplication and compatibility; properties; non-commutativity (AB ≠ BA); existence of non-zero matrices whose product is zero (square matrices up to order 3).", weight: 1.2, hours: 1.5 },
-      { id: "mat_inv", title: "Invertible Matrices & Uniqueness of Inverse", detail: "Concept of invertible matrices (real entries) and proof of uniqueness of inverse if it exists.", weight: 0.8, hours: 1.5 },
-      { id: "mat_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Matrix modeling word problems, property-based reasoning, and assertion-reason questions.", weight: 0.8, hours: 1.5, isCFQ: true }
-    ]
-  },
-  {
-    id: "det",
-    title: "Determinants",
-    unit: "Algebra",
-    marks: 6,
-    unitMarks: 10,
-    split: "Unit A:2 · B:0 · C:3 · D:5",
-    priority: "High",
-    subtopics: [
-      { id: "det_min", title: "Determinants, Minors, Cofactors & Geometric Applications", detail: "Order and determinant of a square matrix (up to 3×3); minors, cofactors, and expansion; applications in finding area of a triangle and collinearity of points.", weight: 1.3, hours: 2.0 },
-      { id: "det_prop", title: "Properties of Determinants", detail: "Standard properties of determinants; proof and simplification problems based on determinant properties.", weight: 1.8, hours: 3.5 },
-      { id: "det_sys", title: "Adjoint, Inverse & Solving Linear Systems", detail: "Adjoint and inverse of 2×2 and 3×3 matrices (A⁻¹ = Adj(A)/|A|); properties of adjoint and inverse; consistency, inconsistency, and number of solutions of linear equations in 2 and 3 variables using matrices; solving unique-solution systems using Martin's Rule (AX = B ⇒ X = A⁻¹B).", weight: 1.9, hours: 3.0 },
-      { id: "det_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Real-life system modeling (e.g., physics/cost equations), consistency checks, and mixed matrix-determinant problems.", weight: 1.0, hours: 2.0, isCFQ: true }
-    ]
-  },
-  {
-    id: "cnd",
-    title: "Continuity, Differentiability & Differentiation",
-    unit: "Calculus",
-    marks: 8,
-    unitMarks: 35,
-    split: "Unit A:9 · B:4 · C:12 · D:10",
-    priority: "Critical",
-    subtopics: [
-      { id: "cnd_cont", title: "Continuity & Removable Discontinuity", detail: "Continuity at a point x = a and in an interval; algebra of continuous functions; removable discontinuity and types of removable discontinuity.", weight: 1.6, hours: 3.0 },
-      { id: "cnd_diff", title: "Differentiability & Special Functions", detail: "Concept of continuity and differentiability of |x|, [x], etc.; LHD/RHD conditions.", weight: 1.4, hours: 2.5 },
-      { id: "cnd_core", title: "Core Differentiation Rules & Function Types", detail: "Derivatives of composite functions (chain rule), trigonometric, exponential, logarithmic, inverse trigonometric functions (including substitution), and implicit functions.", weight: 2.0, hours: 4.0 },
-      { id: "cnd_adv", title: "Logarithmic, Parametric, Relative & Higher-Order Differentiation", detail: "Logarithmic differentiation (e.g., y = x^(x^x)); parametric forms; differentiation of one function w.r.t. another (e.g., sin(x³) w.r.t. x³); successive differentiation up to 2nd order.", weight: 1.8, hours: 3.5 },
-      { id: "cnd_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Graph-reading discontinuity/non-differentiability, finding unknown constants (p, q), and cross-topic calculus proofs.", weight: 1.2, hours: 2.5, isCFQ: true }
-    ]
-  },
-  {
-    id: "aod",
-    title: "Applications of Derivatives",
-    unit: "Calculus",
-    marks: 9,
-    unitMarks: 35,
-    split: "Unit A:9 · B:4 · C:12 · D:10",
-    priority: "Critical",
-    subtopics: [
-      { id: "aod_rate", title: "Rate Measure (Rate of Change of Bodies)", detail: "Related rates and real-life rate of change problems.", weight: 1.5, hours: 2.5 },
-      { id: "aod_tan", title: "Tangents, Normals & Angle Between Curves", detail: "Equations of tangent and normal to a curve; orthogonal/intersecting curves and angle between two curves.", weight: 1.8, hours: 3.5 },
-      { id: "aod_inc", title: "Increasing & Decreasing Functions", detail: "Strict/monotonic intervals using the sign of the first derivative.", weight: 1.5, hours: 2.5 },
-      { id: "aod_max", title: "Maxima, Minima & Optimization Problems", detail: "Critical, stationary/turning, and extreme points; local and absolute maxima/minima; first derivative test (geometric motivation) and second derivative test (provable tool); real-life application/optimization problems.", weight: 2.7, hours: 5.5 },
-      { id: "aod_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Multi-part case studies combining increasing/decreasing, tangents/normals, rates, and maxima/minima.", weight: 1.5, hours: 3.5, isCFQ: true }
-    ]
-  },
-  {
-    id: "int",
-    title: "Integrals",
-    unit: "Calculus",
-    marks: 10,
-    unitMarks: 35,
-    split: "Unit A:9 · B:4 · C:12 · D:10",
-    priority: "Critical",
-    subtopics: [
-      { id: "int_bas", title: "Indefinite Integrals: Basics & Substitution", detail: "Integration as anti-derivative; polynomials and (ax+b)ⁿ; sin x, cos x, sec²x, cosec²x, 1/x, eˣ; sin²/³/⁴(x), cos²/³/⁴(x); substitution including f'(x)[f(x)]ⁿ and f'(x)/f(x); integration of tan x, cot x, sec x, cosec x.", weight: 1.8, hours: 4.5 },
-      { id: "int_byp", title: "Integration by Parts", detail: "Standard product integration and logarithmic/inverse trig forms.", weight: 1.5, hours: 3.5 },
-      { id: "int_pf", title: "Partial Fractions", detail: "Proper fractions (deg f < deg g) for linear distinct, repeated linear, and irreducible quadratic factors; improper fractions (deg f ≥ deg g) using polynomial division first.", weight: 1.5, hours: 3.5 },
-      { id: "int_spec", title: "Special Algebraic & Trigonometric Standard Forms", detail: "dx/(x²±a²), dx/√(x²±a²), (px+q)/(ax²+bx+c), (px+q)/√(ax²+bx+c), √(a²±x²), √(x²-a²), √(ax²+bx+c), (px+q)√(ax²+bx+c), and reducible forms; dx/(a cos x + b sin x), dx/(a + b cos x), dx/(a + b sin x), dx/(a cos x + b sin x + c), (a cos x + b sin x)/(c cos x + d sin x), dx/(a cos²x + b sin²x + c); (1±x²)/(1+x⁴), 1/(1+x⁴), √(tan x), √(cot x), etc.", weight: 2.0, hours: 5.5 },
-      { id: "int_def", title: "Definite Integrals & Properties", detail: "Fundamental Theorem of Calculus (without proof); standard properties: dummy variable change, swapping limits, splitting [a,c]+[c,b], f(a+b-x), f(a-x) on [0,a], [0,2a] symmetry rule, and even/odd functions on [-a,a].", weight: 2.0, hours: 4.0 },
-      { id: "int_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Error-spotting anti-differentiation steps, equivalent-form comparisons, and multi-part 'hence evaluate' problems.", weight: 1.2, hours: 3.0, isCFQ: true }
-    ]
-  },
-  {
-    id: "aoi",
-    title: "Application of Integrals",
-    unit: "Calculus",
-    marks: 4,
-    unitMarks: 35,
-    split: "Unit A:9 · B:4 · C:12 · D:10",
-    priority: "Critical",
-    subtopics: [
-      { id: "aoi_simple", title: "Area Under Simple Curves & Coordinate Axes", detail: "Area bounded by coordinate axes and lines, circles, parabolas, ellipses, modulus, polynomial, exponential, and logarithmic curves.", weight: 1.5, hours: 3.0 },
-      { id: "aoi_two", title: "Area Enclosed Between Two Curves", detail: "Intersection points and area bounded between pairs of curves/lines.", weight: 1.5, hours: 3.0 },
-      { id: "aoi_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Graph-reading integral expressions, tangent + curve area problems, and mixed coordinate geometry + integration.", weight: 1.0, hours: 2.0, isCFQ: true }
-    ]
-  },
-  {
-    id: "de",
-    title: "Differential Equations",
-    unit: "Calculus",
-    marks: 4,
-    unitMarks: 35,
-    split: "Unit A:9 · B:4 · C:12 · D:10",
-    priority: "Critical",
-    subtopics: [
-      { id: "de_ord", title: "Order, Degree, General/Particular Solutions & Formation", detail: "Definition of order and degree; general and particular solutions; formation of differential equations by eliminating arbitrary constant(s). (2nd order DE excluded.)", weight: 0.8, hours: 2.0 },
-      { id: "de_vs", title: "Variable Separable (and Reducible Forms)", detail: "Direct separation of variables and equations reducible to variable separable type.", weight: 0.8, hours: 2.5 },
-      { id: "de_hom", title: "Homogeneous Differential Equations", detail: "First order, first degree homogeneous equations (dy/dx = f(y/x) and dx/dy = f(x/y)).", weight: 0.8, hours: 3.0 },
-      { id: "de_lin", title: "Linear Differential Equations", detail: "First order linear forms dy/dx + Py = Q (P, Q functions of x or constants) and dx/dy + Px = Q (P, Q functions of y or constants).", weight: 0.9, hours: 3.5 },
-      { id: "de_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Curve-family identification (e.g., circle/conic parameters from DE), geometric applications, and mixed calculus problems.", weight: 0.7, hours: 2.5, isCFQ: true }
-    ]
-  },
-  {
-    id: "vec",
-    title: "Vector Algebra",
-    unit: "Vector Algebra",
-    marks: 5,
-    unitMarks: 5,
-    split: "Unit A:1 · B:4 · C:0 · D:0",
-    priority: "Medium",
-    subtopics: [
-      { id: "vec_fund", title: "Fundamentals, Components & Section Formula", detail: "Vectors vs. scalars, magnitude and direction, direction cosines/ratios; equal, unit, zero, parallel, collinear, and negative vectors; position vector; 2D/3D components (i, j, k); addition, subtraction, scalar multiplication; section formula. (Proofs of geometrical theorems excluded.)", weight: 1.2, hours: 2.5 },
-      { id: "vec_dot", title: "Scalar (Dot) Product & Projections", detail: "Definition, geometrical interpretation, properties; scalar component and vector projection of one vector on another.", weight: 1.4, hours: 3.0 },
-      { id: "vec_cross", title: "Vector (Cross) Product & Geometric Applications", detail: "Definition, geometrical interpretation, properties; area of triangle, area of parallelogram, and collinearity of vectors.", weight: 1.4, hours: 3.5 },
-      { id: "vec_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Real-world displacement/navigation/closest-point problems combining section formula, dot, and cross products.", weight: 1.0, hours: 2.5, isCFQ: true }
-    ]
-  },
-  {
-    id: "geo3d",
-    title: "Three-Dimensional Geometry",
-    unit: "Three-Dimensional Geometry",
-    marks: 6,
-    unitMarks: 6,
-    split: "Unit A:1 · B:2 · C:3 · D:0",
-    priority: "Medium",
-    subtopics: [
-      { id: "3d_dc", title: "Axes, Coordinate Planes, Direction Cosines & Ratios", detail: "Equations of x/y/z axes and lines parallel to them; equations of xy/yz/zx planes; direction cosines and direction ratios of a line joining two points; angle between two lines; parallel and perpendicular conditions.", weight: 1.2, hours: 2.0 },
-      { id: "3d_line", title: "Equations of Lines & Shortest Distance", detail: "Cartesian and vector equations of a line through one and two points; coplanar and skew lines; conditions for intersection of two lines; distance of a point from a line; shortest distance between two lines.", weight: 1.8, hours: 3.5 },
-      { id: "3d_plane", title: "Equations of Planes & Line-Plane Interactions", detail: "Cartesian and vector equations of a plane; direction ratios of normal to plane; one-point, normal, and intercept forms; distance of a point from a plane; intersection of a line and a plane; angle between two planes and between a line and a plane.", weight: 2.0, hours: 4.0 },
-      { id: "3d_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Parametric/independence proofs, line-plane intersection coordinates, and multi-concept 3D geometry problems.", weight: 1.0, hours: 2.5, isCFQ: true }
-    ]
-  },
-  {
-    id: "lpp",
-    title: "Linear Programming",
-    unit: "Linear Programming",
-    marks: 5,
-    unitMarks: 5,
-    split: "Unit A:2 · B:0 · C:3 · D:0",
-    priority: "High ROI",
-    subtopics: [
-      { id: "lpp_term", title: "Terminology, Theory & Mathematical Formulation", detail: "Introduction, constraints, objective function, optimization; advantages, limitations, and application areas of LPP; different types of LP problems; mathematical formulation of LPP.", weight: 1.5, hours: 2.0 },
-      { id: "lpp_graph", title: "Graphical Method & Feasible Regions", detail: "Graphical solution in two variables (up to three non-trivial constraints); feasible and infeasible regions (bounded and unbounded); feasible and infeasible solutions; optimal feasible solution (may or may not exist).", weight: 2.2, hours: 2.5 },
-      { id: "lpp_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Reverse-formulating constraints from a shaded graph, unbounded-region modification questions, and multiple-optimal-solution analysis.", weight: 1.3, hours: 1.5, isCFQ: true }
-    ]
-  },
-  {
-    id: "prob",
-    title: "Probability",
-    unit: "Probability",
-    marks: 9,
-    unitMarks: 9,
-    split: "Unit A:2 · B:2 · C:0 · D:5",
-    priority: "High",
-    subtopics: [
-      { id: "prob_cond", title: "Laws, Conditional Probability & Independent/Dependent Events", detail: "Addition theorem, multiplication theorem, conditional probability, independent and dependent events.", weight: 2.5, hours: 4.0 },
-      { id: "prob_bayes", title: "Theorem of Total Probability & Bayes' Theorem", detail: "Total probability theorem and Bayes' theorem word problems.", weight: 3.0, hours: 5.0 },
-      { id: "prob_rv", title: "Random Variable, Probability Distribution & Mean", detail: "Theoretical probability distribution, probability distribution function, and mean of a random variable.", weight: 2.0, hours: 3.5 },
-      { id: "prob_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Non-routine conditional logic/game-show/consecutive-event problems, algebraic probability parameters, and multi-part case studies.", weight: 1.5, hours: 3.0, isCFQ: true }
-    ]
-  }
-];
+/* ==================== SYLLABUS DATA (ONLY INCLUDED ITEMS) ==================== */
+const SUBJECT_META = {
+  maths: { id: "maths", name: "Mathematics", short: "Maths", code: "860", logLabel: "Sums Solved *" },
+  accounts: { id: "accounts", name: "Accountancy", short: "Accounts", code: "858", logLabel: "Problems Solved *" }
+};
 
-const DEFAULT_ORDER = SYLLABUS.map(c => c.id);
+const SYLLABUSES = {
+  maths: [
+    {
+      id: "rf", title: "Relations & Functions", unit: "Relations & Functions", marks: 6,
+      subtopics: [
+        { id: "rf_rel", title: "Types of Relations", detail: "Relation on a set A; identity, empty, universal relations; reflexive, symmetric, transitive, and equivalence relations.", weight: 2.0, hours: 2.5 },
+        { id: "rf_fun", title: "Types of Functions & Real-Valued Functions", detail: "Functions as special relations (y = f(x)); one-one, many-one, into, onto; real-valued functions; domain and range of a function.", weight: 1.5, hours: 2.5 },
+        { id: "rf_comp", title: "Composite & Invertible Functions", detail: "Conditions of invertibility; composite functions; invertible functions (algebraic functions only); sketching the graph of a function and its inverse.", weight: 1.5, hours: 2.5 },
+        { id: "rf_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Mixed application, graph-based invertibility, statement/assertion-reason, and cross-topic problems.", weight: 1.0, hours: 2.0, isCFQ: true }
+      ]
+    },
+    {
+      id: "itf", title: "Inverse Trigonometric Functions", unit: "Relations & Functions", marks: 4,
+      subtopics: [
+        { id: "itf_dom", title: "Definition, Domain, Range, Principal Value Branch & Graphs", detail: "Principal values of sin⁻¹(x), cos⁻¹(x), tan⁻¹(x), etc.; domain, range, principal value branch; graphs of inverse trigonometric functions.", weight: 1.2, hours: 2.5 },
+        { id: "itf_prop", title: "Elementary Properties & Standard Identities", detail: "Interconversion relations (sin⁻¹x = cos⁻¹√(1-x²) = tan⁻¹(x/√(1-x²))); reciprocal (sin⁻¹x = cosec⁻¹(1/x)); complementary (sin⁻¹x + cos⁻¹x = π/2, etc.); sum/difference (sin⁻¹x ± sin⁻¹y, cos⁻¹x ± cos⁻¹y, tan⁻¹x + tan⁻¹y for xy < 1, tan⁻¹x - tan⁻¹y for xy > -1); multiple angle (2sin⁻¹x, 2cos⁻¹x, 2tan⁻¹x, 3tan⁻¹x, etc.) and applications.", weight: 1.8, hours: 3.5 },
+        { id: "itf_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Domain-restricted identities, equation-solving, and cross-topic problems.", weight: 1.0, hours: 2.0, isCFQ: true }
+      ]
+    },
+    {
+      id: "mat", title: "Matrices", unit: "Algebra", marks: 4,
+      subtopics: [
+        { id: "mat_types", title: "Concept, Notation, Order & Types of Matrices", detail: "Matrices of order m×n (m, n ≤ 3); equality; zero, identity, diagonal, scalar, and triangular matrices; transpose; symmetric and skew-symmetric matrices and their properties; singular and non-singular matrices.", weight: 1.2, hours: 1.5 },
+        { id: "mat_ops", title: "Matrix Operations & Algebraic Properties", detail: "Addition, subtraction, scalar multiplication, matrix multiplication and compatibility; properties; non-commutativity (AB ≠ BA); existence of non-zero matrices whose product is zero (square matrices up to order 3).", weight: 1.2, hours: 1.5 },
+        { id: "mat_inv", title: "Invertible Matrices & Uniqueness of Inverse", detail: "Concept of invertible matrices (real entries) and proof of uniqueness of inverse if it exists.", weight: 0.8, hours: 1.5 },
+        { id: "mat_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Matrix modeling word problems, property-based reasoning, and assertion-reason questions.", weight: 0.8, hours: 1.5, isCFQ: true }
+      ]
+    },
+    {
+      id: "det", title: "Determinants", unit: "Algebra", marks: 6,
+      subtopics: [
+        { id: "det_min", title: "Determinants, Minors, Cofactors & Geometric Applications", detail: "Order and determinant of a square matrix (up to 3×3); minors, cofactors, and expansion; area of a triangle and collinearity of points.", weight: 1.3, hours: 2.0 },
+        { id: "det_prop", title: "Properties of Determinants", detail: "Standard properties of determinants; proof and simplification problems based on determinant properties.", weight: 1.8, hours: 3.5 },
+        { id: "det_sys", title: "Adjoint, Inverse & Solving Linear Systems", detail: "Adjoint and inverse of 2×2 and 3×3 matrices (A⁻¹ = Adj(A)/|A|); properties of adjoint and inverse; consistency, inconsistency, and number of solutions in 2 and 3 variables using matrices; solving unique-solution systems using Martin's Rule (AX = B ⇒ X = A⁻¹B).", weight: 1.9, hours: 3.0 },
+        { id: "det_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Real-life system modeling, consistency checks, and mixed matrix-determinant problems.", weight: 1.0, hours: 2.0, isCFQ: true }
+      ]
+    },
+    {
+      id: "cnd", title: "Continuity, Differentiability & Differentiation", unit: "Calculus", marks: 8,
+      subtopics: [
+        { id: "cnd_cont", title: "Continuity & Removable Discontinuity", detail: "Continuity at a point x = a and in an interval; algebra of continuous functions; removable discontinuity and types.", weight: 1.6, hours: 3.0 },
+        { id: "cnd_diff", title: "Differentiability & Special Functions", detail: "Continuity and differentiability of |x|, [x], etc.; LHD/RHD conditions.", weight: 1.4, hours: 2.5 },
+        { id: "cnd_core", title: "Core Differentiation Rules & Function Types", detail: "Derivatives of composite functions (chain rule), trigonometric, exponential, logarithmic, inverse trigonometric functions (including substitution), and implicit functions.", weight: 2.0, hours: 4.0 },
+        { id: "cnd_adv", title: "Logarithmic, Parametric, Relative & Higher-Order Differentiation", detail: "Logarithmic differentiation (e.g., y = x^(x^x)); parametric forms; differentiation of one function w.r.t. another; successive differentiation up to 2nd order.", weight: 1.8, hours: 3.5 },
+        { id: "cnd_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Graph-reading discontinuity/non-differentiability, finding unknown constants, and cross-topic calculus proofs.", weight: 1.2, hours: 2.5, isCFQ: true }
+      ]
+    },
+    {
+      id: "aod", title: "Applications of Derivatives", unit: "Calculus", marks: 9,
+      subtopics: [
+        { id: "aod_rate", title: "Rate Measure (Rate of Change of Bodies)", detail: "Related rates and real-life rate of change problems.", weight: 1.5, hours: 2.5 },
+        { id: "aod_tan", title: "Tangents, Normals & Angle Between Curves", detail: "Equations of tangent and normal to a curve; orthogonal/intersecting curves and angle between two curves.", weight: 1.8, hours: 3.5 },
+        { id: "aod_inc", title: "Increasing & Decreasing Functions", detail: "Strict/monotonic intervals using the sign of the first derivative.", weight: 1.5, hours: 2.5 },
+        { id: "aod_max", title: "Maxima, Minima & Optimization Problems", detail: "Critical, stationary/turning, and extreme points; local and absolute maxima/minima; first and second derivative tests; real-life application/optimization problems.", weight: 2.7, hours: 5.5 },
+        { id: "aod_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Multi-part case studies combining increasing/decreasing, tangents/normals, rates, and maxima/minima.", weight: 1.5, hours: 3.5, isCFQ: true }
+      ]
+    },
+    {
+      id: "int", title: "Integrals", unit: "Calculus", marks: 10,
+      subtopics: [
+        { id: "int_bas", title: "Indefinite Integrals: Basics & Substitution", detail: "Anti-derivatives; polynomials and (ax+b)ⁿ; sin x, cos x, sec²x, cosec²x, 1/x, eˣ; sin²/³/⁴(x), cos²/³/⁴(x); substitution including f'(x)[f(x)]ⁿ and f'(x)/f(x); tan x, cot x, sec x, cosec x.", weight: 1.8, hours: 4.5 },
+        { id: "int_byp", title: "Integration by Parts", detail: "Standard product integration and logarithmic/inverse trig forms.", weight: 1.5, hours: 3.5 },
+        { id: "int_pf", title: "Partial Fractions", detail: "Proper fractions (deg f < deg g) for linear distinct, repeated linear, and irreducible quadratic factors; improper fractions (deg f ≥ deg g) using polynomial division first.", weight: 1.5, hours: 3.5 },
+        { id: "int_spec", title: "Special Algebraic & Trigonometric Standard Forms", detail: "dx/(x²±a²), dx/√(x²±a²), (px+q)/(ax²+bx+c), (px+q)/√(ax²+bx+c), √(a²±x²), √(x²-a²), √(ax²+bx+c), (px+q)√(ax²+bx+c); dx/(a cos x + b sin x), dx/(a + b cos x), dx/(a + b sin x), dx/(a cos x + b sin x + c), (a cos x + b sin x)/(c cos x + d sin x), dx/(a cos²x + b sin²x + c); (1±x²)/(1+x⁴), 1/(1+x⁴), √(tan x), √(cot x).", weight: 2.0, hours: 5.5 },
+        { id: "int_def", title: "Definite Integrals & Properties", detail: "Fundamental Theorem of Calculus; dummy variable change, swapping limits, splitting [a,c]+[c,b], f(a+b-x), f(a-x) on [0,a], [0,2a] symmetry rule, and even/odd functions on [-a,a].", weight: 2.0, hours: 4.0 },
+        { id: "int_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Error-spotting anti-differentiation steps, equivalent-form comparisons, and multi-part 'hence evaluate' problems.", weight: 1.2, hours: 3.0, isCFQ: true }
+      ]
+    },
+    {
+      id: "aoi", title: "Application of Integrals", unit: "Calculus", marks: 4,
+      subtopics: [
+        { id: "aoi_simple", title: "Area Under Simple Curves & Coordinate Axes", detail: "Area bounded by coordinate axes and lines, circles, parabolas, ellipses, modulus, polynomial, exponential, and logarithmic curves.", weight: 1.5, hours: 3.0 },
+        { id: "aoi_two", title: "Area Enclosed Between Two Curves", detail: "Intersection points and area bounded between pairs of curves/lines.", weight: 1.5, hours: 3.0 },
+        { id: "aoi_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Graph-reading integral expressions, tangent + curve area problems, and mixed coordinate geometry + integration.", weight: 1.0, hours: 2.0, isCFQ: true }
+      ]
+    },
+    {
+      id: "de", title: "Differential Equations", unit: "Calculus", marks: 4,
+      subtopics: [
+        { id: "de_ord", title: "Order, Degree, General/Particular Solutions & Formation", detail: "Definition of order and degree; general and particular solutions; formation by eliminating arbitrary constant(s).", weight: 0.8, hours: 2.0 },
+        { id: "de_vs", title: "Variable Separable (and Reducible Forms)", detail: "Direct separation of variables and equations reducible to variable separable type.", weight: 0.8, hours: 2.5 },
+        { id: "de_hom", title: "Homogeneous Differential Equations", detail: "First order, first degree homogeneous equations (dy/dx = f(y/x) and dx/dy = f(x/y)).", weight: 0.8, hours: 3.0 },
+        { id: "de_lin", title: "Linear Differential Equations", detail: "First order linear forms dy/dx + Py = Q and dx/dy + Px = Q.", weight: 0.9, hours: 3.5 },
+        { id: "de_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Curve-family identification, geometric applications, and mixed calculus problems.", weight: 0.7, hours: 2.5, isCFQ: true }
+      ]
+    },
+    {
+      id: "vec", title: "Vector Algebra", unit: "Vector Algebra", marks: 5,
+      subtopics: [
+        { id: "vec_fund", title: "Fundamentals, Components & Section Formula", detail: "Vectors vs. scalars, magnitude and direction, direction cosines/ratios; equal, unit, zero, parallel, collinear, and negative vectors; position vector; 2D/3D components (i, j, k); addition, subtraction, scalar multiplication; section formula.", weight: 1.2, hours: 2.5 },
+        { id: "vec_dot", title: "Scalar (Dot) Product & Projections", detail: "Definition, geometrical interpretation, properties; scalar component and vector projection of one vector on another.", weight: 1.4, hours: 3.0 },
+        { id: "vec_cross", title: "Vector (Cross) Product & Geometric Applications", detail: "Definition, geometrical interpretation, properties; area of triangle, area of parallelogram, and collinearity of vectors.", weight: 1.4, hours: 3.5 },
+        { id: "vec_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Real-world displacement/navigation/closest-point problems combining section formula, dot, and cross products.", weight: 1.0, hours: 2.5, isCFQ: true }
+      ]
+    },
+    {
+      id: "geo3d", title: "Three-Dimensional Geometry", unit: "Three-Dimensional Geometry", marks: 6,
+      subtopics: [
+        { id: "3d_dc", title: "Axes, Coordinate Planes, Direction Cosines & Ratios", detail: "Equations of x/y/z axes and lines parallel to them; equations of xy/yz/zx planes; direction cosines and direction ratios; angle between two lines; parallel and perpendicular conditions.", weight: 1.2, hours: 2.0 },
+        { id: "3d_line", title: "Equations of Lines & Shortest Distance", detail: "Cartesian and vector equations of a line through one and two points; coplanar and skew lines; conditions for intersection; distance of a point from a line; shortest distance between two lines.", weight: 1.8, hours: 3.5 },
+        { id: "3d_plane", title: "Equations of Planes & Line-Plane Interactions", detail: "Cartesian and vector equations of a plane; direction ratios of normal; one-point, normal, and intercept forms; distance of a point from a plane; intersection of a line and a plane; angle between two planes and between a line and a plane.", weight: 2.0, hours: 4.0 },
+        { id: "3d_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Parametric/independence proofs, line-plane intersection coordinates, and multi-concept 3D geometry problems.", weight: 1.0, hours: 2.5, isCFQ: true }
+      ]
+    },
+    {
+      id: "lpp", title: "Linear Programming", unit: "Linear Programming", marks: 5,
+      subtopics: [
+        { id: "lpp_term", title: "Terminology, Theory & Mathematical Formulation", detail: "Introduction, constraints, objective function, optimization; advantages, limitations, and application areas; types of LP problems; mathematical formulation.", weight: 1.5, hours: 2.0 },
+        { id: "lpp_graph", title: "Graphical Method & Feasible Regions", detail: "Graphical solution in two variables (up to three non-trivial constraints); feasible and infeasible regions (bounded and unbounded); feasible and infeasible solutions; optimal feasible solution.", weight: 2.2, hours: 2.5 },
+        { id: "lpp_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Reverse-formulating constraints from a shaded graph, unbounded-region modification, and multiple-optimal-solution analysis.", weight: 1.3, hours: 1.5, isCFQ: true }
+      ]
+    },
+    {
+      id: "prob", title: "Probability", unit: "Probability", marks: 9,
+      subtopics: [
+        { id: "prob_cond", title: "Laws, Conditional Probability & Independent/Dependent Events", detail: "Addition theorem, multiplication theorem, conditional probability, independent and dependent events.", weight: 2.5, hours: 4.0 },
+        { id: "prob_bayes", title: "Theorem of Total Probability & Bayes' Theorem", detail: "Total probability theorem and Bayes' theorem word problems.", weight: 3.0, hours: 5.0 },
+        { id: "prob_rv", title: "Random Variable, Probability Distribution & Mean", detail: "Theoretical probability distribution, probability distribution function, and mean of a random variable.", weight: 2.0, hours: 3.5 },
+        { id: "prob_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Non-routine conditional logic, consecutive-event problems, algebraic probability parameters, and multi-part case studies.", weight: 1.5, hours: 3.0, isCFQ: true }
+      ]
+    }
+  ],
+
+  accounts: [
+    {
+      id: "acc_fund", title: "Fundamentals of Partnership", unit: "Partnership Accounts", marks: 8,
+      subtopics: [
+        { id: "af_act", title: "Meaning, Features & Indian Partnership Act 1932", detail: "Definition, meaning, and features of partnership; provisions of The Indian Partnership Act, 1932 w.r.t. books of accounts; meaning, importance, and rules in the absence of a partnership deed.", weight: 1.2, hours: 2.0 },
+        { id: "af_app", title: "P&L Appropriation, Capital & Current Accounts", detail: "P&L Appropriation A/c; fixed and fluctuating capital accounts; current accounts; interest on capital, interest on drawings, interest on current accounts (Dr./Cr.), salary, partner & manager commission, transfer to reserves, division of profit.", weight: 2.2, hours: 4.0 },
+        { id: "af_loan", title: "Interest on Loan, Rent, Reserves & Guarantee of Profits", detail: "Interest on loan given by partner (charge against profits, to loan A/c) and taken by partner; rent due to partner (charge against profits); commission/general reserve on correct trading profit; guarantee of profits (firm to partner, partner to firm, partner to partner).", weight: 1.8, hours: 3.0 },
+        { id: "af_past", title: "Past Adjustments", detail: "Past adjustments for interest on capital, interest on drawings, salary, and profit-sharing ratio; single journal entry / adjusting and closing entries; adjusted capital/current accounts.", weight: 1.6, hours: 2.5 },
+        { id: "af_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Sequence of guarantees, assertion-reason, missing opening capital, and combined appropriation + past adjustment problems.", weight: 1.2, hours: 2.5, isCFQ: true }
+      ]
+    },
+    {
+      id: "acc_gw", title: "Goodwill", unit: "Partnership Accounts", marks: 3,
+      subtopics: [
+        { id: "agw_con", title: "Concept, Features & Factors Affecting Goodwill", detail: "Meaning, nature, and features of goodwill; factors affecting the value of goodwill.", weight: 0.6, hours: 1.0 },
+        { id: "agw_avg", title: "Average Profit Method", detail: "Simple average profit method and weighted average profit method, including normal/abnormal profit adjustments.", weight: 0.8, hours: 1.2 },
+        { id: "agw_sup", title: "Super Profit & Capitalisation Methods", detail: "Super profit method; capitalisation of average profit and capitalisation of super profit; Capital Employed / Net Assets calculation (assets less outside liabilities, trade vs. non-trade investments).", weight: 1.0, hours: 1.8 },
+        { id: "agw_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Reverse calculation of normal rate of return, adjusted trading profits, and combined capital-contribution problems.", weight: 0.6, hours: 1.0, isCFQ: true }
+      ]
+    },
+    {
+      id: "acc_adm", title: "Admission of a Partner", unit: "Partnership Accounts", marks: 8,
+      subtopics: [
+        { id: "aadm_psr", title: "New PSR, Sacrificing & Gaining Ratio", detail: "Calculation of new profit-sharing ratio, sacrificing ratio, and gaining ratio.", weight: 1.0, hours: 1.8 },
+        { id: "aadm_gw", title: "Treatment of Goodwill (AS-26)", detail: "Paid privately; paid in cash/kind and retained; paid and withdrawn; incoming partner unable to bring cash (via current A/c); hidden goodwill; goodwill appearing in old Balance Sheet.", weight: 1.8, hours: 3.5 },
+        { id: "aadm_rev", title: "Revaluation Account & Accumulated Profits/Losses", detail: "Revaluation A/c; treatment of General Reserve, WCR, IFR, Contingency Reserve, P&L A/c (Dr./Cr.), and Advertisement Suspense / Deferred Revenue Expenditure; Horizontal Balance Sheet format.", weight: 1.8, hours: 3.2 },
+        { id: "aadm_cap", title: "Adjustment of Capitals & Change in PSR", detail: "Adjusting old partners' capitals based on new partner's capital; calculating new partner's capital based on old partners' adjusted capitals; single journal entry for accumulated profits/losses on change in PSR.", weight: 2.0, hours: 3.5 },
+        { id: "aadm_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Overvalued/undervalued assets, PDD out of General Reserve, hidden goodwill + full capital account problems.", weight: 1.4, hours: 3.0, isCFQ: true }
+      ]
+    },
+    {
+      id: "acc_ret", title: "Retirement & Death of a Partner", unit: "Partnership Accounts", marks: 7,
+      subtopics: [
+        { id: "aret_psr", title: "New PSR, Gaining Ratio & Goodwill", detail: "Calculation of new PSR, gaining ratio, and sacrificing ratio; adjustment of goodwill including hidden goodwill.", weight: 1.2, hours: 2.0 },
+        { id: "aret_int", title: "Interim Profit (Time & Turnover Basis)", detail: "Share of profit from last Balance Sheet date to retirement/death date via P&L Suspense A/c (no PSR change) or Gaining Partners' Capital/Current A/c (change in PSR).", weight: 1.2, hours: 2.0 },
+        { id: "aret_rev", title: "Revaluation, Reserves & Change in PSR", detail: "Revaluation A/c; undistributed profits and losses; single journal entry for reserves/losses on change in PSR; Horizontal Balance Sheet format.", weight: 1.6, hours: 3.0 },
+        { id: "aret_cap", title: "Capital Adjustment & Loan Accounts", detail: "Readjusting continuing partners' capitals in new PSR / total capital basis / bringing cash to pay off retiring partner; payment of amount due; retiring partner's loan A/c and deceased partner's executor's loan A/c (interest accrued & due / accrued but not due).", weight: 1.8, hours: 3.5 },
+        { id: "aret_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Inferring new PSR from interim profit journal entry, IFR/PDD adjustments on retirement, and full settlement with investments.", weight: 1.2, hours: 2.5, isCFQ: true }
+      ]
+    },
+    {
+      id: "acc_dis", title: "Dissolution of a Partnership Firm", unit: "Partnership Accounts", marks: 8,
+      subtopics: [
+        { id: "adis_sec48", title: "Meaning & Settlement Under Section 48", detail: "Meaning of dissolution and order of settlement of accounts under Section 48 of The Indian Partnership Act, 1932.", weight: 1.2, hours: 1.5 },
+        { id: "adis_real", title: "Realisation Account & Memorandum Balance Sheet", detail: "Transfer of assets, liabilities, and related funds/reserves; bank overdraft vs. bank loan treatment; silent-question rules (tangible assets, investments, liabilities, intangibles/prepaid/accrued); all cases of realisation expenses.", weight: 3.0, hours: 3.8 },
+        { id: "adis_set", title: "Partner's Loan, Capital & Cash/Bank Accounts", detail: "Transfer of current A/c balances to capital A/c; loan taken from partner via cash/bank A/c; loan given to partner debited to capital A/c; final settlement with partners.", weight: 2.4, hours: 2.7 },
+        { id: "adis_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Creditor accepting assets in part/full settlement, partner's loan settled with unrecorded assets, and discount on early debtor payment.", weight: 1.4, hours: 2.0, isCFQ: true }
+      ]
+    },
+    {
+      id: "acc_sh", title: "Issue of Shares", unit: "Joint Stock Company Accounts", marks: 11,
+      subtopics: [
+        { id: "ash_bas", title: "Par/Premium, Other Than Cash & Calls", detail: "Issue at par and premium (Companies Act 2013); issue for consideration other than cash (promoters, underwriters, vendors); calls in arrears, calls in advance, and interest thereon (Table F).", weight: 2.4, hours: 3.8 },
+        { id: "ash_pro", title: "Over & Undersubscription (Pro-Rata Allotment)", detail: "Oversubscription and undersubscription; pro-rata allotment with excess adjusted toward share capital first, then Securities Premium; Journal, Cash Book, Journal Proper, and Ledger Accounts.", weight: 3.2, hours: 4.5 },
+        { id: "ash_forf", title: "Forfeiture, Reissue & Balance Sheet Disclosure", detail: "Forfeiture and reissue of shares at par, premium, or discount; disclosure of Share Capital in the company's Balance Sheet with Notes to Accounts (Authorised, Issued, Subscribed, Calls-in-Arrears, Shares Forfeited A/c).", weight: 3.4, hours: 4.7 },
+        { id: "ash_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Missing-figure journal completion, minimum reissue price, maximum discount, and subscribed capital computation.", weight: 2.0, hours: 3.0, isCFQ: true }
+      ]
+    },
+    {
+      id: "acc_di", title: "Issue of Debentures", unit: "Joint Stock Company Accounts", marks: 4.5,
+      subtopics: [
+        { id: "adi_bas", title: "Par/Premium/Discount, Collateral & Other Than Cash", detail: "Issue at par, premium, and discount (Companies Act 2013); issue as collateral security for a loan; issue for consideration other than cash (promoters, underwriters, vendors).", weight: 1.4, hours: 2.5 },
+        { id: "adi_loss", title: "Redemption Terms & Writing Off Capital Losses", detail: "Issue entries when redeemable at par or premium; calls in arrears/advance and interest; writing off capital losses in the same year (Securities Premium → Statement of P&L → Capital Reserve).", weight: 1.4, hours: 2.5 },
+        { id: "adi_int", title: "Interest on Debentures (with TDS) & Disclosure", detail: "Interest on debentures including TDS; disclosure of debentures in the company's Balance Sheet.", weight: 0.9, hours: 1.5 },
+        { id: "adi_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Collateral security interest trap, Loss on Issue ledger A/c, and missing discount rate problems.", weight: 0.8, hours: 1.5, isCFQ: true }
+      ]
+    },
+    {
+      id: "acc_dr", title: "Redemption of Debentures", unit: "Joint Stock Company Accounts", marks: 3.5,
+      subtopics: [
+        { id: "adr_meth", title: "Modes of Redemption", detail: "Redemption out of profits, out of capital, in a lump sum, and in annual instalments by draw of lots (theoretical concepts).", weight: 0.8, hours: 1.8 },
+        { id: "adr_drr", title: "DRR Rules & Journal/Ledger Entries", detail: "10% DRR for unlisted companies (other than NBFCs/HFCs); proportionate transfer to General Reserve; exemptions for listed companies, NBFCs, HFCs, banks, and AIFIs.", weight: 1.0, hours: 2.0 },
+        { id: "adr_dri", title: "DRI Rules, Investment & Realisation", detail: "15% DRI investment on or before 30 April in specified deposits/securities; maintaining 15% balance across instalments; interest/TDS and profit/loss on sale of DRI; exemptions.", weight: 1.0, hours: 1.8 },
+        { id: "adr_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Maximum redemption out of capital, sale of DRI with commission/premium, and DRR/DRI ledger preparation.", weight: 0.7, hours: 1.4, isCFQ: true }
+      ]
+    },
+    {
+      id: "acc_fin", title: "Final Accounts of Companies", unit: "Joint Stock Company Accounts", marks: 7,
+      subtopics: [
+        { id: "afin_bs", title: "Schedule III Part I Balance Sheet & Notes to Accounts", detail: "Full vertical format: Equity & Liabilities (Shareholders' Funds, Non-Current Liabilities, Current Liabilities) and Assets (Non-Current Assets, Current Assets) along with Notes to Accounts.", weight: 2.8, hours: 4.0 },
+        { id: "afin_amd", title: "Key Amendments & Classification Rules", detail: "AS-4 proposed dividend (contingent liability in Notes to Accounts); Property, Plant & Equipment and Intangible Assets; current maturities of long-term borrowings under Short-Term Borrowings; Securities Premium; writing off capital losses.", weight: 2.8, hours: 3.8 },
+        { id: "afin_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Operating cycle classification, news-extract head/sub-head identification, and Balance Sheet extract problems.", weight: 1.4, hours: 2.2, isCFQ: true }
+      ]
+    },
+    {
+      id: "acc_fsa", title: "Financial Statement Analysis", unit: "Management Accounting", marks: 4,
+      subtopics: [
+        { id: "afsa_con", title: "Meaning, Significance & Limitations", detail: "Meaning, significance, and limitations of Comparative and Common Size Statements.", weight: 0.8, hours: 1.0 },
+        { id: "afsa_comp", title: "Comparative Statements (BS & P&L)", detail: "Inter-firm and intra-firm Comparative Balance Sheet and Statement of P&L (Schedule III Part II format) showing absolute change and percentage change.", weight: 1.2, hours: 1.8 },
+        { id: "afsa_cs", title: "Common Size Statements (BS & P&L)", detail: "Common Size Balance Sheet (% of total assets/liabilities) and Common Size Statement of P&L (% of Revenue from Operations).", weight: 1.2, hours: 1.7 },
+        { id: "afsa_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Missing-figure comparative tables, pie-chart to Common Size conversion, and percentage change MCQs.", weight: 0.8, hours: 1.0, isCFQ: true }
+      ]
+    },
+    {
+      id: "acc_cfs", title: "Cash Flow Statement (AS-3)", unit: "Management Accounting", marks: 8,
+      subtopics: [
+        { id: "acfs_op", title: "Operating Activities (Indirect Method)", detail: "Net Profit before Tax working note; non-cash & non-operating adjustments; working capital changes; tax paid; cash generated from operations.", weight: 2.2, hours: 3.8 },
+        { id: "acfs_inv", title: "Investing Activities", detail: "Purchase/sale of PPE, intangible assets & long-term investments; loans/advances given & repaid; interest/dividend received on investments & loans.", weight: 1.5, hours: 2.5 },
+        { id: "acfs_fin", title: "Financing Activities & Cash Equivalents", detail: "Issue/redemption of shares & debentures; long-term/short-term borrowings (incl. bank overdraft, cash credit); interest & interim/final dividend paid; share issue expenses/underwriting commission; Cash & Cash Equivalents.", weight: 1.5, hours: 2.5 },
+        { id: "acfs_adj", title: "Adjustments & Working Notes", detail: "Provision for tax, proposed dividend (previous year outflow; current year contingent; unpaid dividend), interim dividend, accumulated depreciation, profit/loss on sale of PPE/investments, Securities Premium uses, PDD treatment.", weight: 1.6, hours: 3.2 },
+        { id: "acfs_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Activity classification traps, missing opening/closing cash equivalents, and partial Cash Flow extracts.", weight: 1.2, hours: 2.0, isCFQ: true }
+      ]
+    },
+    {
+      id: "acc_rat", title: "Ratio Analysis", unit: "Management Accounting", marks: 8,
+      subtopics: [
+        { id: "arat_liq", title: "Liquidity Ratios", detail: "Current Ratio (Net Debtors) and Quick/Liquid/Acid Test Ratio.", weight: 1.2, hours: 2.0 },
+        { id: "arat_sol", title: "Solvency Ratios", detail: "Debt-to-Equity Ratio, Proprietary Ratio, Debt-to-Total-Assets Ratio, and Interest Coverage Ratio.", weight: 1.6, hours: 2.5 },
+        { id: "arat_act", title: "Activity Ratios", detail: "Trade Receivables Turnover (Gross Debtors), Trade Payables Turnover, Working Capital Turnover, and Inventory Turnover Ratios.", weight: 1.6, hours: 2.5 },
+        { id: "arat_prof", title: "Profitability Ratios", detail: "Gross Profit Ratio, Net Profit Ratio (after tax), Operating Ratio, Operating Profit Ratio, EPS, Price-Earnings Ratio, and Return on Investment (ROI).", weight: 1.8, hours: 3.5 },
+        { id: "arat_eff", title: "Effect of Transactions & Notes", detail: "Effect of transactions on Current, Quick, and Debt-Equity Ratios; Capital Employed & Revenue from Operations / Other Income classifications for manufacturing companies.", weight: 0.8, hours: 1.5 },
+        { id: "arat_cfq", title: "CFQ / Multi-Topic Competency Questions", detail: "Multi-step reverse ratio problems, news-extract ratio calculations, and full-form formula presentation checks.", weight: 1.0, hours: 2.0, isCFQ: true }
+      ]
+    }
+  ]
+};
+
+const DEFAULT_ORDERS = {
+  maths: SYLLABUSES.maths.map(c => c.id),
+  accounts: SYLLABUSES.accounts.map(c => c.id)
+};
+
 const BOARD_DATE = "2027-02-10";
+const MAX_COMBINED_DAILY_HRS = 16.0;
 const SCORE_MAP = { untouched: 0.0, weak: 0.25, okay: 0.65, strong: 1.0 };
 const EFFORT_MULT = { untouched: 1.0, weak: 1.0, okay: 0.5, strong: 0.0 };
 
@@ -1160,29 +1160,39 @@ let authMode = "login";
 let currentUser = null;
 let userData = null;
 let activeView = "home";
+let activeSubject = "maths";
 let syllabusFilter = "all";
+let planFilter = "all";
 let expandedChapters = new Set();
-let obStep = 0;
-let modalContext = null; // { subId, chId, editMistakeId? }
+let obSteps = [];
+let obIdx = 0;
+let modalContext = null;
 let saveTimer = null;
 
 function todayISO() {
   const d = new Date();
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 }
 
-function defaultTargetDate() {
-  const t = new Date();
-  t.setDate(t.getDate() + 30);
-  const maxD = new Date(BOARD_DATE + "T00:00:00");
-  if (t >= maxD) return "2027-01-25";
-  const y = t.getFullYear();
-  const m = String(t.getMonth() + 1).padStart(2, "0");
-  const day = String(t.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
+function addDaysISO(dateStr, n) {
+  const d = new Date(dateStr + "T00:00:00");
+  d.setDate(d.getDate() + n);
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+}
+
+function defaultTargetDate(offsetDays = 30) {
+  const cand = addDaysISO(todayISO(), offsetDays);
+  return cand > "2027-02-09" ? "2027-02-09" : cand;
+}
+
+function makeDefaultSubjectState(subj) {
+  return {
+    targetDate: defaultTargetDate(30),
+    chapterOrder: [...DEFAULT_ORDERS[subj]],
+    ratings: {},
+    sumLogs: [],
+    mistakes: []
+  };
 }
 
 function makeDefaultUserData(username, passwordHash) {
@@ -1191,13 +1201,62 @@ function makeDefaultUserData(username, passwordHash) {
     passwordHash,
     displayName: "",
     theme: "dark",
-    targetDate: defaultTargetDate(),
-    chapterOrder: [...DEFAULT_ORDER],
-    ratings: {},       // subId -> 'untouched'|'weak'|'okay'|'strong'
-    sumLogs: [],       // { id, chapterId, subtopicId, count, date, createdAt }
-    mistakes: [],      // { id, chapterId, subtopicId, text, createdAt }
+    enabledSubjects: ["maths"],
+    subjects: {
+      maths: makeDefaultSubjectState("maths"),
+      accounts: makeDefaultSubjectState("accounts")
+    },
     onboardingDone: false,
     updatedAt: Date.now()
+  };
+}
+
+/* Seamless migration from older Maths-only data format */
+function normalizeData(d) {
+  const base = makeDefaultUserData(d.username || "user", d.passwordHash || "");
+  const out = {
+    username: d.username || base.username,
+    passwordHash: d.passwordHash || base.passwordHash,
+    displayName: d.displayName || "",
+    theme: d.theme === "light" ? "light" : "dark",
+    enabledSubjects: Array.isArray(d.enabledSubjects) && d.enabledSubjects.length ? d.enabledSubjects.filter(s => s === "maths" || s === "accounts") : ["maths"],
+    subjects: {
+      maths: makeDefaultSubjectState("maths"),
+      accounts: makeDefaultSubjectState("accounts")
+    },
+    onboardingDone: !!d.onboardingDone,
+    updatedAt: d.updatedAt || Date.now()
+  };
+
+  if (d.subjects && typeof d.subjects === "object") {
+    for (const s of ["maths", "accounts"]) {
+      if (d.subjects[s]) out.subjects[s] = normalizeSubjectState(s, d.subjects[s]);
+    }
+  } else {
+    // Legacy v1/v2 Maths-only schema migration
+    out.subjects.maths = normalizeSubjectState("maths", {
+      targetDate: d.targetDate,
+      chapterOrder: d.chapterOrder,
+      ratings: d.ratings,
+      sumLogs: d.sumLogs,
+      mistakes: d.mistakes
+    });
+  }
+
+  if (out.enabledSubjects.length === 0) out.enabledSubjects = ["maths"];
+  return out;
+}
+
+function normalizeSubjectState(subj, st) {
+  const valid = new Set(DEFAULT_ORDERS[subj]);
+  let order = Array.isArray(st.chapterOrder) ? st.chapterOrder.filter(id => valid.has(id)) : [];
+  for (const id of DEFAULT_ORDERS[subj]) if (!order.includes(id)) order.push(id);
+  return {
+    targetDate: st.targetDate && st.targetDate <= "2027-02-09" ? st.targetDate : defaultTargetDate(30),
+    chapterOrder: order,
+    ratings: st.ratings && typeof st.ratings === "object" ? { ...st.ratings } : {},
+    sumLogs: Array.isArray(st.sumLogs) ? [...st.sumLogs] : [],
+    mistakes: Array.isArray(st.mistakes) ? [...st.mistakes] : []
   };
 }
 
@@ -1207,7 +1266,7 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.remove("hidden");
   clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => el.classList.add("hidden"), 2000);
+  showToast._t = setTimeout(() => el.classList.add("hidden"), 2200);
 }
 
 function setSyncStatus(mode, text) {
@@ -1233,51 +1292,54 @@ function formatShortDate(dateStr) {
   return d.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
 }
 
-function addDaysISO(dateStr, n) {
-  const d = new Date(dateStr + "T00:00:00");
-  d.setDate(d.getDate() + n);
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s]));
 }
 
-function getChapterById(id) {
-  return SYLLABUS.find(c => c.id === id);
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme === "light" ? "light" : "dark");
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = theme === "light" ? "#f6f7f9" : "#121417";
 }
 
-function getSubtopicById(subId) {
-  for (const ch of SYLLABUS) {
+function getSubjState(subj = activeSubject) {
+  return userData.subjects[subj];
+}
+
+function getChapterById(subj, id) {
+  return SYLLABUSES[subj].find(c => c.id === id);
+}
+
+function getSubtopicById(subj, subId) {
+  for (const ch of SYLLABUSES[subj]) {
     const s = ch.subtopics.find(x => x.id === subId);
     if (s) return { ch, s };
   }
   return null;
 }
 
-function getRating(subId) {
-  return userData?.ratings?.[subId] || "untouched";
+function getRating(subj, subId) {
+  return getSubjState(subj).ratings[subId] || "untouched";
 }
 
-function getChapterScore(ch) {
+function getChapterScore(subj, ch) {
   let num = 0, den = 0;
   for (const s of ch.subtopics) {
-    const r = getRating(s.id);
-    num += SCORE_MAP[r] * s.weight;
+    num += SCORE_MAP[getRating(subj, s.id)] * s.weight;
     den += s.weight;
   }
   const score = den > 0 ? num / den : 0;
-  let label = "Weak";
-  let key = "weak";
+  let label = "Weak", key = "weak";
   if (score >= 0.75) { label = "Strong"; key = "strong"; }
   else if (score >= 0.45) { label = "Okay"; key = "okay"; }
   else if (score === 0) { label = "Untouched"; key = "untouched"; }
   return { score, pct: score * 100, label, key };
 }
 
-function getOverallScore() {
+function getSubjectReadiness(subj) {
   let weighted = 0;
-  for (const ch of SYLLABUS) {
-    weighted += getChapterScore(ch).score * ch.marks;
+  for (const ch of SYLLABUSES[subj]) {
+    weighted += getChapterScore(subj, ch).score * ch.marks;
   }
   const score = weighted / 80;
   let label = "Weak", key = "weak";
@@ -1287,16 +1349,60 @@ function getOverallScore() {
   return { score, pct: score * 100, marksEq: weighted, label, key };
 }
 
-function applyTheme(theme) {
-  document.documentElement.setAttribute("data-theme", theme === "light" ? "light" : "dark");
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = theme === "light" ? "#f6f7f9" : "#121417";
+function getSubjectRemainingHours(subj) {
+  let total = 0;
+  for (const ch of SYLLABUSES[subj]) {
+    for (const s of ch.subtopics) {
+      total += s.hours * EFFORT_MULT[getRating(subj, s.id)];
+    }
+  }
+  return Number(total.toFixed(2));
+}
+
+function getPeakCombinedDailyHrs(overrideSubj = null, overrideDate = null) {
+  const today = todayISO();
+  let peak = 0;
+  const active = userData.enabledSubjects;
+  const spans = active.map(s => {
+    const tDate = s === overrideSubj ? overrideDate : getSubjState(s).targetDate;
+    const days = Math.max(1, daysBetween(today, tDate));
+    const hrs = getSubjectRemainingHours(s);
+    return { days, daily: hrs / days };
+  });
+  const maxDays = Math.max(1, ...spans.map(x => x.days));
+  for (let d = 0; d < maxDays; d++) {
+    let sum = 0;
+    for (const sp of spans) {
+      if (d < sp.days) sum += sp.daily;
+    }
+    if (sum > peak) peak = sum;
+  }
+  return peak;
+}
+
+function getMinValidDateForSubject(subj) {
+  const today = todayISO();
+  const maxD = "2027-02-09";
+  const maxDays = Math.max(1, daysBetween(today, maxD));
+  for (let d = 1; d <= maxDays; d++) {
+    const cand = addDaysISO(today, d);
+    if (getPeakCombinedDailyHrs(subj, cand) <= MAX_COMBINED_DAILY_HRS + 0.05) {
+      return cand;
+    }
+  }
+  return maxD;
+}
+
+function ensureValidActiveSubject() {
+  if (!userData.enabledSubjects.includes(activeSubject)) {
+    activeSubject = userData.enabledSubjects[0];
+  }
 }
 
 function cacheLocal() {
   if (!currentUser || !userData) return;
-  localStorage.setItem("isc_maths_session", currentUser);
-  localStorage.setItem("isc_maths_data_" + currentUser, JSON.stringify(userData));
+  localStorage.setItem("isc_tracker_session", currentUser);
+  localStorage.setItem("isc_tracker_data_" + currentUser, JSON.stringify(userData));
 }
 
 function scheduleSave(immediate = false) {
@@ -1354,7 +1460,7 @@ document.getElementById("authSubmitBtn").onclick = async () => {
       const snap = await getDoc(doc(db, "users", rawUser));
       if (snap.exists()) remote = snap.data();
     }
-    const localRaw = localStorage.getItem("isc_maths_data_" + rawUser);
+    const localRaw = localStorage.getItem("isc_tracker_data_" + rawUser) || localStorage.getItem("isc_maths_data_" + rawUser);
     const local = localRaw ? JSON.parse(localRaw) : null;
 
     if (authMode === "signup") {
@@ -1379,6 +1485,7 @@ document.getElementById("authSubmitBtn").onclick = async () => {
       }
       currentUser = rawUser;
       userData = normalizeData(record);
+      ensureValidActiveSubject();
       cacheLocal();
       applyTheme(userData.theme);
       if (userData.onboardingDone) openMainApp();
@@ -1393,41 +1500,73 @@ document.getElementById("authSubmitBtn").onclick = async () => {
   }
 };
 
-function normalizeData(d) {
-  const base = makeDefaultUserData(d.username, d.passwordHash);
-  const merged = { ...base, ...d };
-  const validIds = new Set(DEFAULT_ORDER);
-  let order = Array.isArray(merged.chapterOrder) ? merged.chapterOrder.filter(id => validIds.has(id)) : [];
-  for (const id of DEFAULT_ORDER) if (!order.includes(id)) order.push(id);
-  merged.chapterOrder = order;
-  merged.ratings = merged.ratings || {};
-  merged.sumLogs = Array.isArray(merged.sumLogs) ? merged.sumLogs : [];
-  merged.mistakes = Array.isArray(merged.mistakes) ? merged.mistakes : [];
-  return merged;
+/* ==================== DYNAMIC ONBOARDING ==================== */
+function buildObSteps() {
+  const steps = ["subjects", "appearance", "dates"];
+  for (const s of userData.enabledSubjects) steps.push("order_" + s);
+  for (const s of userData.enabledSubjects) steps.push("base_" + s);
+  return steps;
 }
 
-/* ==================== ONBOARDING ==================== */
 function openOnboarding() {
   document.getElementById("authScreen").classList.add("hidden");
   document.getElementById("mainApp").classList.add("hidden");
   document.getElementById("onboardingScreen").classList.remove("hidden");
-  obStep = 0;
   applyTheme(userData.theme);
-  renderOnboardingStep();
+  obSteps = buildObSteps();
+  obIdx = 0;
+  renderObStep();
 }
 
-function renderOnboardingStep() {
-  const dots = document.getElementById("obDots");
-  dots.innerHTML = [0,1,2,3].map(i => `<div class="step-dot ${i <= obStep ? "active" : ""}"></div>`).join("");
-  document.getElementById("obStepLabel").textContent = `STEP ${obStep + 1} OF 4`;
-  document.getElementById("obBackBtn").style.visibility = obStep === 0 ? "hidden" : "visible";
-  document.getElementById("obNextBtn").textContent = obStep === 3 ? "Finish Setup" : "Continue";
+function renderObStep() {
+  obSteps = buildObSteps();
+  if (obIdx >= obSteps.length) obIdx = obSteps.length - 1;
+  const stepKey = obSteps[obIdx];
+
+  document.getElementById("obDots").innerHTML = obSteps.map((_, i) => `<div class="step-dot ${i <= obIdx ? "active" : ""}"></div>`).join("");
+  document.getElementById("obStepLabel").textContent = `STEP ${obIdx + 1} OF ${obSteps.length}`;
+  document.getElementById("obSkipBtn").classList.toggle("hidden", stepKey === "subjects");
+  document.getElementById("obBackBtn").style.visibility = obIdx === 0 ? "hidden" : "visible";
+  document.getElementById("obNextBtn").textContent = obIdx === obSteps.length - 1 ? "Finish Setup" : "Continue";
 
   const box = document.getElementById("obContent");
-  if (obStep === 0) {
+
+  if (stepKey === "subjects") {
+    box.innerHTML = `
+      <h2 style="margin:0 0 6px; font-size:19px;">Choose Subjects</h2>
+      <p class="muted" style="margin:0 0 14px;">Select at least one subject to track.</p>
+      ${["maths", "accounts"].map(s => {
+        const sel = userData.enabledSubjects.includes(s);
+        return `
+          <button class="subj-toggle-card ${sel ? "selected" : ""}" data-pick="${s}">
+            <div>
+              <div style="font-size:15px; font-weight:700;">${SUBJECT_META[s].name}</div>
+              <div class="subtle">Code ${SUBJECT_META[s].code} · ${s === "accounts" ? "Section A & B" : "Core 80 Marks"}</div>
+            </div>
+            <div class="check-circle">${sel ? "✓" : ""}</div>
+          </button>
+        `;
+      }).join("")}
+    `;
+    box.querySelectorAll("[data-pick]").forEach(btn => {
+      btn.onclick = () => {
+        const s = btn.dataset.pick;
+        const has = userData.enabledSubjects.includes(s);
+        if (has && userData.enabledSubjects.length === 1) {
+          showToast("Select at least one subject");
+          return;
+        }
+        if (has) userData.enabledSubjects = userData.enabledSubjects.filter(x => x !== s);
+        else userData.enabledSubjects.push(s);
+        // keep deterministic order maths then accounts
+        userData.enabledSubjects.sort((a,b) => (a === "maths" ? -1 : 1));
+        renderObStep();
+      };
+    });
+  } else if (stepKey === "appearance") {
     box.innerHTML = `
       <h2 style="margin:0 0 6px; font-size:19px;">Appearance & Basics</h2>
-      <p class="muted" style="margin:0 0 14px;">Pick your preferred look and optional display name.</p>
+      <p class="muted" style="margin:0 0 14px;">Pick your theme and optional display name.</p>
       <div class="field">
         <label>Theme</label>
         <div style="display:flex; gap:8px;">
@@ -1440,46 +1579,56 @@ function renderOnboardingStep() {
         <input type="text" id="obName" value="${escapeHtml(userData.displayName || "")}" placeholder="Optional display name" />
       </div>
     `;
-    box.querySelector("#obLight").onclick = () => { userData.theme = "light"; applyTheme("light"); renderOnboardingStep(); };
-    box.querySelector("#obDark").onclick = () => { userData.theme = "dark"; applyTheme("dark"); renderOnboardingStep(); };
+    box.querySelector("#obLight").onclick = () => { userData.theme = "light"; applyTheme("light"); renderObStep(); };
+    box.querySelector("#obDark").onclick = () => { userData.theme = "dark"; applyTheme("dark"); renderObStep(); };
     box.querySelector("#obName").oninput = e => { userData.displayName = e.target.value; };
-  } else if (obStep === 1) {
+  } else if (stepKey === "dates") {
     box.innerHTML = `
-      <h2 style="margin:0 0 6px; font-size:19px;">Target Syllabus Date</h2>
-      <p class="muted" style="margin:0 0 14px;">Board exam starts <strong>10 Feb 2027</strong>. Pick when you want to finish the syllabus to reserve revision buffer days.</p>
-      <div class="field" style="margin-bottom:0;">
-        <label for="obTarget">Finish Syllabus By</label>
-        <input type="date" id="obTarget" value="${userData.targetDate < getMinTargetDate() ? getMinTargetDate() : userData.targetDate}" min="${getMinTargetDate()}" max="2027-02-09" />
-      </div>
-      <p class="subtle" style="margin:8px 0 0;">Earliest allowed date ensures max 16 hrs/day of study.</p>
+      <h2 style="margin:0 0 6px; font-size:19px;">Target Syllabus Dates</h2>
+      <p class="muted" style="margin:0 0 14px;">Board exam starts <strong>10 Feb 2027</strong>. Earliest dates keep combined daily study ≤ 16 hrs/day.</p>
+      ${userData.enabledSubjects.map(s => {
+        const minD = getMinValidDateForSubject(s);
+        if (getSubjState(s).targetDate < minD) getSubjState(s).targetDate = minD;
+        return `
+          <div class="field">
+            <label for="obDate_${s}">${SUBJECT_META[s].name} Target Date</label>
+            <input type="date" id="obDate_${s}" value="${getSubjState(s).targetDate}" min="${minD}" max="2027-02-09" />
+          </div>
+        `;
+      }).join("")}
     `;
-    if (userData.targetDate < getMinTargetDate()) userData.targetDate = getMinTargetDate();
-    box.querySelector("#obTarget").onchange = e => {
-      if (!e.target.value) return;
-      const minD = getMinTargetDate();
-      if (e.target.value < minD) {
-        e.target.value = minD;
-        showToast("Min date set (max 16 hrs/day)");
-      }
-      userData.targetDate = e.target.value;
-    };
-  } else if (obStep === 2) {
+    userData.enabledSubjects.forEach(s => {
+      box.querySelector(`#obDate_${s}`).onchange = e => {
+        if (!e.target.value) return;
+        const minD = getMinValidDateForSubject(s);
+        if (e.target.value < minD) {
+          e.target.value = minD;
+          showToast("Clamped to max 16 hrs/day combined");
+        }
+        getSubjState(s).targetDate = e.target.value;
+        renderObStep();
+      };
+    });
+  } else if (stepKey.startsWith("order_")) {
+    const s = stepKey.replace("order_", "");
     box.innerHTML = `
-      <h2 style="margin:0 0 6px; font-size:19px;">Chapter Order</h2>
-      <p class="muted" style="margin:0 0 12px;">Default is the official 2027 ISC syllabus sequence. Move chapters up/down to match your study plan.</p>
+      <h2 style="margin:0 0 6px; font-size:19px;">${SUBJECT_META[s].name} Order</h2>
+      <p class="muted" style="margin:0 0 12px;">Default is the official 2027 ISC syllabus sequence. Move chapters up/down to match your plan.</p>
       <div id="obOrderList"></div>
     `;
-    renderOrderList(box.querySelector("#obOrderList"), () => renderOnboardingStep());
-  } else {
+    renderOrderList(box.querySelector("#obOrderList"), s, () => renderObStep());
+  } else if (stepKey.startsWith("base_")) {
+    const s = stepKey.replace("base_", "");
+    const st = getSubjState(s);
     box.innerHTML = `
-      <h2 style="margin:0 0 6px; font-size:19px;">Starting Baseline (Optional)</h2>
-      <p class="muted" style="margin:0 0 12px;">Mark chapters as <strong>Weak</strong>, <strong>Okay</strong>, or <strong>Strong</strong> to adjust your starting plan.</p>
-      <div id="obBaseline"></div>
+      <h2 style="margin:0 0 6px; font-size:19px;">${SUBJECT_META[s].name} Baseline</h2>
+      <p class="muted" style="margin:0 0 12px;">Optionally mark chapters as <strong>Weak</strong>, <strong>Okay</strong>, or <strong>Strong</strong>.</p>
+      <div id="obBaseList"></div>
     `;
-    const list = box.querySelector("#obBaseline");
-    list.innerHTML = userData.chapterOrder.map(id => {
-      const ch = getChapterById(id);
-      const cs = getChapterScore(ch);
+    const list = box.querySelector("#obBaseList");
+    list.innerHTML = st.chapterOrder.map(id => {
+      const ch = getChapterById(s, id);
+      const cs = getChapterScore(s, ch);
       return `
         <div class="order-item" style="flex-direction:column; align-items:stretch; gap:8px;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
@@ -1496,34 +1645,36 @@ function renderOnboardingStep() {
     }).join("");
     list.querySelectorAll("button[data-ch]").forEach(b => {
       b.onclick = () => {
-        const ch = getChapterById(b.dataset.ch);
+        const ch = getChapterById(s, b.dataset.ch);
         const r = b.dataset.r;
-        const alreadyAll = ch.subtopics.every(s => getRating(s.id) === r);
-        ch.subtopics.forEach(s => { userData.ratings[s.id] = alreadyAll ? "untouched" : r; });
-        renderOnboardingStep();
+        const allSame = ch.subtopics.every(x => getRating(s, x.id) === r);
+        ch.subtopics.forEach(x => { st.ratings[x.id] = allSame ? "untouched" : r; });
+        renderObStep();
       };
     });
   }
 }
 
-document.getElementById("obBackBtn").onclick = () => { if (obStep > 0) { obStep--; renderOnboardingStep(); } };
-document.getElementById("obSkipBtn").onclick = () => finishOrAdvanceOnboarding();
-document.getElementById("obNextBtn").onclick = () => finishOrAdvanceOnboarding();
+document.getElementById("obBackBtn").onclick = () => { if (obIdx > 0) { obIdx--; renderObStep(); } };
+document.getElementById("obSkipBtn").onclick = () => advanceOb();
+document.getElementById("obNextBtn").onclick = () => advanceOb();
 
-function finishOrAdvanceOnboarding() {
-  if (obStep < 3) {
-    obStep++;
-    renderOnboardingStep();
+function advanceOb() {
+  if (obIdx < obSteps.length - 1) {
+    obIdx++;
+    renderObStep();
   } else {
+    ensureValidActiveSubject();
     userData.onboardingDone = true;
     scheduleSave(true);
     openMainApp();
   }
 }
 
-function renderOrderList(container, onChange) {
-  container.innerHTML = userData.chapterOrder.map((id, idx) => {
-    const ch = getChapterById(id);
+function renderOrderList(container, subj, onChange) {
+  const st = getSubjState(subj);
+  container.innerHTML = st.chapterOrder.map((id, idx) => {
+    const ch = getChapterById(subj, id);
     return `
       <div class="order-item">
         <div class="order-left">
@@ -1535,7 +1686,7 @@ function renderOrderList(container, onChange) {
         </div>
         <div class="order-arrows">
           <button class="arrow-btn" data-dir="-1" data-idx="${idx}" ${idx === 0 ? "disabled" : ""}>↑</button>
-          <button class="arrow-btn" data-dir="1" data-idx="${idx}" ${idx === userData.chapterOrder.length - 1 ? "disabled" : ""}>↓</button>
+          <button class="arrow-btn" data-dir="1" data-idx="${idx}" ${idx === st.chapterOrder.length - 1 ? "disabled" : ""}>↓</button>
         </div>
       </div>
     `;
@@ -1544,19 +1695,18 @@ function renderOrderList(container, onChange) {
   container.querySelectorAll(".arrow-btn").forEach(btn => {
     btn.onclick = () => {
       const idx = Number(btn.dataset.idx);
-      const dir = Number(btn.dataset.dir);
-      const target = idx + dir;
-      if (target < 0 || target >= userData.chapterOrder.length) return;
-      const arr = userData.chapterOrder;
-      [arr[idx], arr[target]] = [arr[target], arr[idx]];
+      const target = idx + Number(btn.dataset.dir);
+      if (target < 0 || target >= st.chapterOrder.length) return;
+      [st.chapterOrder[idx], st.chapterOrder[target]] = [st.chapterOrder[target], st.chapterOrder[idx]];
       scheduleSave();
       onChange();
     };
   });
 }
 
-/* ==================== MAIN APP & NAVIGATION ==================== */
+/* ==================== MAIN APP & NAV ==================== */
 function openMainApp() {
+  ensureValidActiveSubject();
   document.getElementById("authScreen").classList.add("hidden");
   document.getElementById("onboardingScreen").classList.add("hidden");
   document.getElementById("mainApp").classList.remove("hidden");
@@ -1566,10 +1716,28 @@ function openMainApp() {
   document.getElementById("settingsUsername").textContent = userData.username;
   document.getElementById("setDisplayName").value = userData.displayName || "";
   document.getElementById("logDate").value = todayISO();
-  populateChapterSelects();
   renderAll();
   setSyncStatus(db ? "online" : "offline", db ? "Synced" : "Local");
 }
+
+function updateSubjectSwitcherVisibility() {
+  const show = activeView !== "home" && userData.enabledSubjects.length > 1;
+  const sw = document.getElementById("globalSubjSwitcher");
+  sw.classList.toggle("hidden", !show);
+  sw.querySelectorAll(".subj-btn").forEach(b => b.classList.toggle("active", b.dataset.subj === activeSubject));
+}
+
+document.querySelectorAll("#globalSubjSwitcher .subj-btn").forEach(btn => {
+  btn.onclick = () => {
+    activeSubject = btn.dataset.subj;
+    populateChapterSelects();
+    updateSubjectSwitcherVisibility();
+    renderSyllabus();
+    renderLogs();
+    renderMistakes();
+    renderSettings();
+  };
+});
 
 document.querySelectorAll(".nav-btn").forEach(btn => {
   btn.onclick = () => switchView(btn.dataset.view);
@@ -1580,11 +1748,15 @@ function switchView(view) {
   document.querySelectorAll(".view-section").forEach(sec => sec.classList.add("hidden"));
   document.getElementById("view-" + view).classList.remove("hidden");
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === view));
+  updateSubjectSwitcherVisibility();
   window.scrollTo({ top: 0, behavior: "smooth" });
   renderAll();
 }
 
 function renderAll() {
+  ensureValidActiveSubject();
+  updateSubjectSwitcherVisibility();
+  populateChapterSelects();
   renderHome();
   renderSyllabus();
   renderLogs();
@@ -1592,177 +1764,193 @@ function renderAll() {
   renderSettings();
 }
 
-function getMinTargetDate() {
-  let totalRemHrs = 0;
-  for (const ch of SYLLABUS) {
-    for (const s of ch.subtopics) {
-      totalRemHrs += s.hours * EFFORT_MULT[getRating(s.id)];
-    }
-  }
-  const minDays = Math.max(1, Math.ceil(totalRemHrs / 16));
-  const minDate = addDaysISO(todayISO(), minDays);
-  return minDate > "2027-02-09" ? "2027-02-09" : minDate;
-}
-
-/* ==================== HOME & REALISTIC DAILY PLAN ENGINE ==================== */
-function buildPlan() {
+/* ==================== COMBINED DAILY PLAN ENGINE ==================== */
+function buildSubjectSchedule(subj) {
   const today = todayISO();
-  const target = userData.targetDate || defaultTargetDate();
-  const boardDays = Math.max(0, daysBetween(today, BOARD_DATE));
-  const targetDays = Math.max(1, daysBetween(today, target));
-  const bufferDays = daysBetween(target, BOARD_DATE);
-
+  const st = getSubjState(subj);
+  const targetDays = Math.max(1, daysBetween(today, st.targetDate));
   const queue = [];
   let totalRemHrs = 0;
-  let remSubtopics = 0;
 
-  for (const chId of userData.chapterOrder) {
-    const ch = getChapterById(chId);
+  for (const chId of st.chapterOrder) {
+    const ch = getChapterById(subj, chId);
     for (const s of ch.subtopics) {
-      const r = getRating(s.id);
-      const hrs = Number((s.hours * EFFORT_MULT[r]).toFixed(2));
+      const hrs = Number((s.hours * EFFORT_MULT[getRating(subj, s.id)]).toFixed(2));
       if (hrs > 0) {
-        queue.push({ chTitle: ch.title, sTitle: s.title, isCFQ: !!s.isCFQ, remHrs: hrs, rating: r });
+        queue.push({ subj, chTitle: ch.title, sTitle: s.title, isCFQ: !!s.isCFQ, remHrs: hrs });
         totalRemHrs += hrs;
-        remSubtopics++;
       }
     }
   }
 
-  const dailyHrsNeeded = totalRemHrs > 0 ? totalRemHrs / targetDays : 0;
-  const estTotalSums = Math.round(totalRemHrs * 5.5);
-  const dailySums = targetDays > 0 ? Math.ceil(estTotalSums / targetDays) : 0;
-
-  // Feasibility thresholds calibrated for <2 month board crunch
-  let fLabel = "Comfortable", fClass = "badge-strong";
-  if (dailyHrsNeeded > 8.0) { fLabel = "Overloaded"; fClass = "badge-weak"; }
-  else if (dailyHrsNeeded > 6.0) { fLabel = "Slightly Overloaded"; fClass = "badge-okay"; }
-
-  const daysAt6 = Math.ceil(totalRemHrs / 6.0);
-  const projFinish = totalRemHrs > 0 ? addDaysISO(today, Math.max(0, daysAt6 - 1)) : today;
-
-  // Pack daily schedule cleanly without exceeding dailyBudget (splits heavy subtopics into Part 1, Part 2...)
-  const budget = Math.max(1.5, dailyHrsNeeded);
-  const schedule = [];
+  const dailyNeeded = totalRemHrs > 0 ? totalRemHrs / targetDays : 0;
+  const budget = Math.max(1.0, dailyNeeded);
+  const byDate = {};
   const partCounter = {};
   let qi = 0;
 
   for (let d = 0; d < targetDays && qi < queue.length; d++) {
     let dayLeft = budget;
     const tasks = [];
-    let dayUsed = 0;
-
-    while (qi < queue.length && dayLeft > 0.25) {
+    const dateStr = addDaysISO(today, d);
+    while (qi < queue.length && dayLeft > 0.2) {
       const item = queue[qi];
       const take = Math.min(item.remHrs, dayLeft);
       const roundedTake = Number(take.toFixed(1));
-      const key = item.chTitle + "|" + item.sTitle;
+      const key = `${subj}|${item.chTitle}|${item.sTitle}`;
       const isSplit = item.remHrs > take + 0.05 || partCounter[key];
       partCounter[key] = (partCounter[key] || 0) + 1;
-
       tasks.push({
+        subj,
         chTitle: item.chTitle,
         sTitle: isSplit ? `${item.sTitle} (Part ${partCounter[key]})` : item.sTitle,
         isCFQ: item.isCFQ,
         hrs: roundedTake
       });
-
       item.remHrs = Number((item.remHrs - take).toFixed(2));
       dayLeft -= take;
-      dayUsed += roundedTake;
-
       if (item.remHrs <= 0.05) qi++;
     }
-
-    if (tasks.length > 0) {
-      schedule.push({ date: addDaysISO(today, d), hrs: Number(dayUsed.toFixed(1)), tasks });
-    }
+    if (tasks.length) byDate[dateStr] = tasks;
   }
 
-  return { boardDays, targetDays, bufferDays, totalRemHrs, remSubtopics, dailyHrsNeeded, dailySums, fLabel, fClass, projFinish, schedule };
+  return { totalRemHrs, targetDays, dailyNeeded, byDate };
 }
 
+document.querySelectorAll("#planFilterRow .chip").forEach(chip => {
+  chip.onclick = () => {
+    planFilter = chip.dataset.pfilter;
+    document.querySelectorAll("#planFilterRow .chip").forEach(c => c.classList.toggle("active", c === chip));
+    renderHome();
+  };
+});
+
 function renderHome() {
-  const plan = buildPlan();
-  const overall = getOverallScore();
+  const today = todayISO();
+  const active = userData.enabledSubjects;
+  document.getElementById("cdBoardDays").textContent = Math.max(0, daysBetween(today, BOARD_DATE));
 
-  document.getElementById("cdBoardDays").textContent = plan.boardDays;
-  document.getElementById("cdTargetDays").textContent = daysBetween(todayISO(), userData.targetDate);
-  document.getElementById("cdTargetDateLabel").textContent = `by ${formatShortDate(userData.targetDate)}`;
-  const minD = getMinTargetDate();
-  if (userData.targetDate < minD) { userData.targetDate = minD; scheduleSave(); }
-  const qDateEl = document.getElementById("quickTargetDate");
-  qDateEl.min = minD;
-  qDateEl.value = userData.targetDate;
+  // Clamp any date that violates combined 16h/day ceiling
+  let totalRemAll = 0;
+  let totalDailyAll = 0;
+  const schedules = {};
 
-  document.getElementById("overallPct").textContent = overall.pct.toFixed(1) + "%";
-  document.getElementById("overallMarksEq").textContent = `${overall.marksEq.toFixed(1)} / 80 marks`;
-  const ob = document.getElementById("overallBadge");
-  ob.className = `badge badge-${overall.key}`;
-  ob.textContent = overall.label;
+  for (const s of active) {
+    const sc = buildSubjectSchedule(s);
+    schedules[s] = sc;
+    totalRemAll += sc.totalRemHrs;
+    totalDailyAll += sc.dailyNeeded;
+  }
 
-  const fill = document.getElementById("overallFill");
-  fill.style.width = `${overall.pct}%`;
-  fill.style.background = `var(--${overall.key})`;
+  document.getElementById("projDailyHrs").textContent = `${totalDailyAll.toFixed(1)} hrs/d`;
+  document.getElementById("projRemHrs").textContent = `${totalRemAll.toFixed(1)} hrs left`;
 
-  document.getElementById("projRemHrs").textContent = `${plan.totalRemHrs.toFixed(1)} hrs`;
-  document.getElementById("projSubCount").textContent = `${plan.remSubtopics} subtopics remaining`;
-  document.getElementById("projDailyHrs").textContent = `${plan.dailyHrsNeeded.toFixed(1)} hrs/d`;
-  document.getElementById("projDailySums").textContent = `~${plan.dailySums} sums/day est.`;
-
+  // Feasibility thresholds: 1 subject <=6 comfortable, 2 subjects <=8 comfortable
+  const comf = active.length > 1 ? 8.0 : 6.0;
+  const over = active.length > 1 ? 10.0 : 8.0;
   const fb = document.getElementById("feasibilityBadge");
-  fb.className = `badge ${plan.fClass}`;
-  fb.textContent = plan.fLabel;
+  if (totalDailyAll > over) { fb.className = "badge badge-weak"; fb.textContent = "Overloaded"; }
+  else if (totalDailyAll > comf) { fb.className = "badge badge-okay"; fb.textContent = "Slightly Overloaded"; }
+  else { fb.className = "badge badge-strong"; fb.textContent = "Comfortable"; }
 
-  const bufEl = document.getElementById("projBuffer");
-  bufEl.textContent = plan.bufferDays >= 0 ? `${plan.bufferDays} days for mocks/revision` : `${Math.abs(plan.bufferDays)} days past exam!`;
-  bufEl.style.color = plan.bufferDays >= 0 ? "var(--text)" : "var(--weak)";
-  document.getElementById("projFinishDate").textContent = formatShortDate(plan.projFinish);
+  // Slim per-subject readiness bars
+  document.getElementById("readinessBars").innerHTML = active.map(s => {
+    const rd = getSubjectReadiness(s);
+    return `
+      <div class="subj-readiness-row">
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:13px; margin-bottom:5px;">
+          <strong>${SUBJECT_META[s].name}</strong>
+          <span class="muted">${rd.pct.toFixed(1)}% · ${rd.marksEq.toFixed(1)}/80m</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:${rd.pct}%; background:var(--${rd.key});"></div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  // Separate target date pickers
+  const dpBox = document.getElementById("targetDatePickers");
+  dpBox.innerHTML = active.map(s => {
+    const minD = getMinValidDateForSubject(s);
+    const st = getSubjState(s);
+    const dLeft = daysBetween(today, st.targetDate);
+    const daily = schedules[s].dailyNeeded;
+    return `
+      <div class="field" style="margin-bottom:${active.length > 1 && s === active[0] ? "12px" : "0"};">
+        <label for="homeDate_${s}" style="display:flex; justify-content:space-between;">
+          <span>${SUBJECT_META[s].name}</span>
+          <span>${dLeft}d left · ${daily.toFixed(1)}h/d</span>
+        </label>
+        <input type="date" id="homeDate_${s}" value="${st.targetDate}" min="${minD}" max="2027-02-09" />
+      </div>
+    `;
+  }).join("");
+
+  active.forEach(s => {
+    dpBox.querySelector(`#homeDate_${s}`).onchange = e => {
+      if (!e.target.value) return;
+      const minD = getMinValidDateForSubject(s);
+      if (e.target.value < minD) {
+        e.target.value = minD;
+        getSubjState(s).targetDate = minD;
+        showToast("Clamped to max 16 hrs/day combined");
+      } else {
+        getSubjState(s).targetDate = e.target.value;
+        showToast(`${SUBJECT_META[s].short} plan updated`);
+      }
+      scheduleSave();
+      renderHome();
+    };
+  });
+
+  // Plan filter chips only if >1 subject
+  const pfRow = document.getElementById("planFilterRow");
+  pfRow.classList.toggle("hidden", active.length <= 1);
+  if (active.length === 1) planFilter = "all";
+
+  // Merge all dates
+  const allDatesSet = new Set();
+  for (const s of active) {
+    if (planFilter !== "all" && planFilter !== s) continue;
+    Object.keys(schedules[s].byDate).forEach(dt => allDatesSet.add(dt));
+  }
+  const allDates = Array.from(allDatesSet).sort();
+  document.getElementById("planMetaLabel").textContent = `${allDates.length} active days`;
 
   const container = document.getElementById("dailyPlanContainer");
-  document.getElementById("planMetaLabel").textContent = `${plan.schedule.length} active days`;
-
-  if (plan.schedule.length === 0) {
-    container.innerHTML = `<div class="muted" style="text-align:center; padding:12px 0;">All subtopics marked Strong! Focus on full mock papers and your Mistake Log.</div>`;
+  if (!allDates.length) {
+    container.innerHTML = `<div class="muted" style="text-align:center; padding:12px 0;">All topics marked Strong. Focus on mock papers and your Mistake Log.</div>`;
     return;
   }
 
-  const previewDays = plan.schedule.slice(0, 14);
-  container.innerHTML = previewDays.map((day, idx) => `
-    <div class="day-card">
-      <div class="day-head">
-        <span class="day-date">${idx === 0 ? "Today · " : ""}${formatShortDate(day.date)}</span>
-        <span class="day-hrs">${day.hrs} hrs</span>
-      </div>
-      ${day.tasks.map(t => `
-        <div class="plan-task">
-          <div style="min-width:0;">
-            <div style="font-weight:600;">${escapeHtml(t.sTitle)} ${t.isCFQ ? '<span class="badge badge-neutral" style="margin-left:4px;">CFQ</span>' : ""}</div>
-            <div class="subtle">${escapeHtml(t.chTitle)}</div>
-          </div>
-          <span class="subtle" style="font-weight:700; white-space:nowrap;">${t.hrs}h</span>
+  const preview = allDates.slice(0, 14);
+  container.innerHTML = preview.map((dt, idx) => {
+    let tasks = [];
+    for (const s of active) {
+      if (planFilter !== "all" && planFilter !== s) continue;
+      if (schedules[s].byDate[dt]) tasks = tasks.concat(schedules[s].byDate[dt]);
+    }
+    const daySum = tasks.reduce((a, t) => a + t.hrs, 0);
+    return `
+      <div class="day-card">
+        <div class="day-head">
+          <span class="day-date">${idx === 0 && dt === today ? "Today · " : ""}${formatShortDate(dt)}</span>
+          <span class="day-hrs">${daySum.toFixed(1)} hrs</span>
         </div>
-      `).join("")}
-    </div>
-  `).join("") + (plan.schedule.length > 14 ? `<p class="subtle" style="text-align:center; margin:4px 0 0;">Showing next 14 days of ${plan.schedule.length}. Mark topics Strong/Okay to update automatically.</p>` : "");
+        ${tasks.map(t => `
+          <div class="plan-task">
+            <div style="min-width:0;">
+              <div style="font-weight:600;">${escapeHtml(t.sTitle)} ${t.isCFQ ? '<span class="badge badge-neutral" style="margin-left:3px;">CFQ</span>' : ""}</div>
+              <div class="subtle">${active.length > 1 ? `<strong style="color:var(--text-muted);">${SUBJECT_META[t.subj].short}</strong> · ` : ""}${escapeHtml(t.chTitle)}</div>
+            </div>
+            <span class="subtle" style="font-weight:700; white-space:nowrap;">${t.hrs}h</span>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }).join("") + (allDates.length > 14 ? `<p class="subtle" style="text-align:center; margin:4px 0 0;">Showing next 14 days of ${allDates.length}.</p>` : "");
 }
-
-document.getElementById("quickTargetDate").onchange = e => {
-  if (!e.target.value) return;
-  const minD = getMinTargetDate();
-  if (e.target.value < minD) {
-    e.target.value = minD;
-    userData.targetDate = minD;
-    showToast("Min date set (max 16 hrs/day)");
-  } else {
-    userData.targetDate = e.target.value;
-    showToast("Plan updated");
-  }
-  scheduleSave();
-  renderHome();
-};
-
-
 
 /* ==================== SYLLABUS ==================== */
 document.querySelectorAll("#syllabusFilterRow .chip").forEach(chip => {
@@ -1774,24 +1962,27 @@ document.querySelectorAll("#syllabusFilterRow .chip").forEach(chip => {
 });
 
 function renderSyllabus() {
+  const s = activeSubject;
+  const st = getSubjState(s);
+  const list = st.chapterOrder.map(id => getChapterById(s, id));
+  const filtered = syllabusFilter === "all" ? list : list.filter(ch => getChapterScore(s, ch).key === syllabusFilter);
   const container = document.getElementById("syllabusContainer");
-  const list = userData.chapterOrder.map(id => getChapterById(id));
-  const filtered = syllabusFilter === "all" ? list : list.filter(ch => getChapterScore(ch).key === syllabusFilter);
 
-  if (filtered.length === 0) {
+  if (!filtered.length) {
     container.innerHTML = `<div class="card muted" style="text-align:center;">No chapters match "${syllabusFilter}".</div>`;
     return;
   }
 
   container.innerHTML = filtered.map(ch => {
-    const cs = getChapterScore(ch);
-    const isOpen = expandedChapters.has(ch.id);
-    const mkCount = userData.mistakes.filter(m => m.chapterId === ch.id).length;
-    const chRemHrs = ch.subtopics.reduce((a, s) => a + s.hours * EFFORT_MULT[getRating(s.id)], 0);
+    const cs = getChapterScore(s, ch);
+    const expKey = `${s}:${ch.id}`;
+    const isOpen = expandedChapters.has(expKey);
+    const mkCount = st.mistakes.filter(m => m.chapterId === ch.id).length;
+    const chRemHrs = ch.subtopics.reduce((a, sub) => a + sub.hours * EFFORT_MULT[getRating(s, sub.id)], 0);
 
     return `
       <div class="chapter-card">
-        <button class="chapter-head" data-toggle="${ch.id}">
+        <button class="chapter-head" data-toggle="${expKey}">
           <div class="chapter-row-top">
             <div style="min-width:0;">
               <div class="chapter-name">${escapeHtml(ch.title)}</div>
@@ -1812,26 +2003,27 @@ function renderSyllabus() {
         </button>
         ${isOpen ? `
           <div class="subtopic-list">
-            ${ch.subtopics.map(s => {
-              const r = getRating(s.id);
-              const smk = userData.mistakes.filter(m => m.subtopicId === s.id).length;
+            ${ch.subtopics.map(sub => {
+              const r = getRating(s, sub.id);
+              const subRem = sub.hours * EFFORT_MULT[r];
+              const smk = st.mistakes.filter(m => m.subtopicId === sub.id).length;
               return `
-                <div class="subtopic-item ${s.isCFQ ? "cfq" : ""}">
+                <div class="subtopic-item ${sub.isCFQ ? "cfq" : ""}">
                   <div class="subtopic-top">
-                    <div class="subtopic-title">${escapeHtml(s.title)}</div>
-                    <span class="subtle" style="white-space:nowrap;">wt ${s.weight} · ${(s.hours * EFFORT_MULT[r]) > 0 ? (s.hours * EFFORT_MULT[r]).toFixed(1) + "h left" : "Done"}</span>
+                    <div class="subtopic-title">${escapeHtml(sub.title)}</div>
+                    <span class="subtle" style="white-space:nowrap;">wt ${sub.weight} · ${subRem > 0 ? subRem.toFixed(1) + "h left" : "Done"}</span>
                   </div>
-                  <div class="subtopic-detail">${escapeHtml(s.detail)}</div>
+                  <div class="subtopic-detail">${escapeHtml(sub.detail)}</div>
                   <div class="rating-group">
                     ${["untouched","weak","okay","strong"].map(opt => `
-                      <button class="rate-btn ${r === opt ? "active-" + opt : ""}" data-sub="${s.id}" data-rate="${opt}">
+                      <button class="rate-btn ${r === opt ? "active-" + opt : ""}" data-sub="${sub.id}" data-rate="${opt}">
                         ${opt.charAt(0).toUpperCase() + opt.slice(1)}
                       </button>
                     `).join("")}
                   </div>
                   <div class="subtopic-actions">
                     <span>${smk} mistake${smk === 1 ? "" : "s"} logged</span>
-                    <button class="btn btn-secondary btn-sm" data-addmk="${s.id}" data-mkch="${ch.id}">+ Log Mistake</button>
+                    <button class="btn btn-secondary btn-sm" data-addmk="${sub.id}" data-mkch="${ch.id}">+ Log Mistake</button>
                   </div>
                 </div>
               `;
@@ -1844,16 +2036,16 @@ function renderSyllabus() {
 
   container.querySelectorAll("[data-toggle]").forEach(btn => {
     btn.onclick = () => {
-      const id = btn.dataset.toggle;
-      if (expandedChapters.has(id)) expandedChapters.delete(id);
-      else expandedChapters.add(id);
+      const k = btn.dataset.toggle;
+      if (expandedChapters.has(k)) expandedChapters.delete(k);
+      else expandedChapters.add(k);
       renderSyllabus();
     };
   });
 
   container.querySelectorAll(".rate-btn").forEach(btn => {
     btn.onclick = () => {
-      userData.ratings[btn.dataset.sub] = btn.dataset.rate;
+      st.ratings[btn.dataset.sub] = btn.dataset.rate;
       scheduleSave();
       renderSyllabus();
       renderHome();
@@ -1862,15 +2054,19 @@ function renderSyllabus() {
 
   container.querySelectorAll("[data-addmk]").forEach(btn => {
     btn.onclick = () => {
-      const found = getSubtopicById(btn.dataset.addmk);
-      openMistakeModal(btn.dataset.mkch, btn.dataset.addmk, null, found ? `${found.ch.title} → ${found.s.title}` : "");
+      const found = getSubtopicById(s, btn.dataset.addmk);
+      openMistakeModal(s, btn.dataset.mkch, btn.dataset.addmk, null, found ? `${found.ch.title} → ${found.s.title}` : "");
     };
   });
 }
 
 /* ==================== LOGS ==================== */
 function populateChapterSelects() {
-  const opts = SYLLABUS.map(c => `<option value="${c.id}">${escapeHtml(c.title)}</option>`).join("");
+  const s = activeSubject;
+  const chapters = SYLLABUSES[s];
+  const opts = chapters.map(c => `<option value="${c.id}">${escapeHtml(c.title)}</option>`).join("");
+  document.getElementById("logCountLabel").textContent = SUBJECT_META[s].logLabel;
+  document.getElementById("logCardTitle").textContent = `Log ${SUBJECT_META[s].short} Practice`;
   document.getElementById("logChapter").innerHTML = opts;
   document.getElementById("mkChapter").innerHTML = opts;
   document.getElementById("mkFilterChapter").innerHTML = `<option value="all">All Chapters</option>` + opts;
@@ -1879,37 +2075,38 @@ function populateChapterSelects() {
 }
 
 function updateSubtopicSelect(chSelId, subSelId, includeBlank) {
-  const ch = getChapterById(document.getElementById(chSelId).value);
+  const ch = getChapterById(activeSubject, document.getElementById(chSelId).value);
   const sel = document.getElementById(subSelId);
   if (!ch) { sel.innerHTML = ""; return; }
   sel.innerHTML = (includeBlank ? `<option value="">General / Full chapter</option>` : "") +
-    ch.subtopics.map(s => `<option value="${s.id}">${escapeHtml(s.title)}</option>`).join("");
+    ch.subtopics.map(sub => `<option value="${sub.id}">${escapeHtml(sub.title)}</option>`).join("");
 }
 
 document.getElementById("logChapter").onchange = () => updateSubtopicSelect("logChapter", "logSubtopic", true);
 document.getElementById("mkChapter").onchange = () => updateSubtopicSelect("mkChapter", "mkSubtopic", false);
 
 document.getElementById("addLogBtn").onclick = () => {
+  const st = getSubjState();
   const chapterId = document.getElementById("logChapter").value;
   const subtopicId = document.getElementById("logSubtopic").value || "";
   const count = parseInt(document.getElementById("logCount").value, 10);
   const date = document.getElementById("logDate").value || todayISO();
-  if (!count || count < 1) { showToast("Enter number of sums"); return; }
-
-  userData.sumLogs.unshift({
+  if (!count || count < 1) { showToast("Enter a number"); return; }
+  st.sumLogs.unshift({
     id: "l_" + Date.now() + "_" + Math.random().toString(36).slice(2,6),
     chapterId, subtopicId, count, date, createdAt: Date.now()
   });
   document.getElementById("logCount").value = "";
   scheduleSave();
   renderLogs();
-  showToast(`Logged ${count} sums`);
+  showToast(`Logged ${count}`);
 };
 
 document.getElementById("resetLogsBtn").onclick = () => {
-  if (!userData.sumLogs.length) return;
-  if (confirm("Reset ALL sum logs? This cannot be undone.")) {
-    userData.sumLogs = [];
+  const st = getSubjState();
+  if (!st.sumLogs.length) return;
+  if (confirm(`Reset ALL ${SUBJECT_META[activeSubject].name} logs?`)) {
+    st.sumLogs = [];
     scheduleSave(true);
     renderLogs();
     showToast("Logs cleared");
@@ -1917,44 +2114,44 @@ document.getElementById("resetLogsBtn").onclick = () => {
 };
 
 function renderLogs() {
+  const s = activeSubject;
+  const st = getSubjState(s);
   const today = todayISO();
-  const todayTotal = userData.sumLogs.filter(l => l.date === today).reduce((a, b) => a + b.count, 0);
-  const allTotal = userData.sumLogs.reduce((a, b) => a + b.count, 0);
-  document.getElementById("logTodayTotal").textContent = todayTotal;
-  document.getElementById("logAllTotal").textContent = allTotal;
+  document.getElementById("logTodayTotal").textContent = st.sumLogs.filter(l => l.date === today).reduce((a, b) => a + b.count, 0);
+  document.getElementById("logAllTotal").textContent = st.sumLogs.reduce((a, b) => a + b.count, 0);
 
   const byCh = {};
-  for (const l of userData.sumLogs) byCh[l.chapterId] = (byCh[l.chapterId] || 0) + l.count;
-  const chEntries = SYLLABUS.filter(c => byCh[c.id]);
+  for (const l of st.sumLogs) byCh[l.chapterId] = (byCh[l.chapterId] || 0) + l.count;
+  const chEntries = SYLLABUSES[s].filter(c => byCh[c.id]);
   document.getElementById("chapterSumBreakdown").innerHTML = chEntries.length
     ? chEntries.map(c => `
         <div class="entry-row">
           <span style="font-size:13.5px; font-weight:600;">${escapeHtml(c.title)}</span>
-          <span class="badge badge-neutral">${byCh[c.id]} sums</span>
+          <span class="badge badge-neutral">${byCh[c.id]}</span>
         </div>
       `).join("")
-    : `<div class="muted">No sums logged yet.</div>`;
+    : `<div class="muted">No logs yet.</div>`;
 
   const hist = document.getElementById("logHistoryList");
-  hist.innerHTML = userData.sumLogs.length
-    ? userData.sumLogs.map(l => {
-        const ch = getChapterById(l.chapterId);
-        const sub = l.subtopicId ? getSubtopicById(l.subtopicId)?.s?.title : "";
+  hist.innerHTML = st.sumLogs.length
+    ? st.sumLogs.map(l => {
+        const ch = getChapterById(s, l.chapterId);
+        const sub = l.subtopicId ? getSubtopicById(s, l.subtopicId)?.s?.title : "";
         return `
           <div class="entry-row">
             <div style="min-width:0;">
-              <div style="font-size:13.5px; font-weight:700;">${l.count} sums · ${escapeHtml(ch?.title || "Chapter")}</div>
+              <div style="font-size:13.5px; font-weight:700;">${l.count} · ${escapeHtml(ch?.title || "Chapter")}</div>
               <div class="subtle">${formatShortDate(l.date)}${sub ? " · " + escapeHtml(sub) : ""}</div>
             </div>
             <button class="btn btn-danger btn-sm" data-dellog="${l.id}">Delete</button>
           </div>
         `;
       }).join("")
-    : `<div class="muted">Your log history will appear here.</div>`;
+    : `<div class="muted">Your history will appear here.</div>`;
 
   hist.querySelectorAll("[data-dellog]").forEach(btn => {
     btn.onclick = () => {
-      userData.sumLogs = userData.sumLogs.filter(x => x.id !== btn.dataset.dellog);
+      st.sumLogs = st.sumLogs.filter(x => x.id !== btn.dataset.dellog);
       scheduleSave();
       renderLogs();
     };
@@ -1963,11 +2160,12 @@ function renderLogs() {
 
 /* ==================== MISTAKES ==================== */
 document.getElementById("addMistakeBtn").onclick = () => {
+  const st = getSubjState();
   const chapterId = document.getElementById("mkChapter").value;
   const subtopicId = document.getElementById("mkSubtopic").value;
   const text = document.getElementById("mkText").value.trim();
   if (!text) { showToast("Write the mistake first"); return; }
-  userData.mistakes.unshift({
+  st.mistakes.unshift({
     id: "m_" + Date.now() + "_" + Math.random().toString(36).slice(2,6),
     chapterId, subtopicId, text, createdAt: Date.now()
   });
@@ -1981,14 +2179,16 @@ document.getElementById("addMistakeBtn").onclick = () => {
 document.getElementById("mkFilterChapter").onchange = renderMistakes;
 
 function renderMistakes() {
+  const s = activeSubject;
+  const st = getSubjState(s);
   const filter = document.getElementById("mkFilterChapter").value || "all";
-  const items = filter === "all" ? userData.mistakes : userData.mistakes.filter(m => m.chapterId === filter);
+  const items = filter === "all" ? st.mistakes : st.mistakes.filter(m => m.chapterId === filter);
   document.getElementById("mkCountLabel").textContent = `${items.length} entr${items.length === 1 ? "y" : "ies"}`;
 
   const list = document.getElementById("mistakeList");
   list.innerHTML = items.length
     ? items.map(m => {
-        const found = getSubtopicById(m.subtopicId);
+        const found = getSubtopicById(s, m.subtopicId);
         return `
           <div class="entry-row" style="flex-direction:column; gap:6px;">
             <div style="width:100%; display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
@@ -2006,7 +2206,7 @@ function renderMistakes() {
 
   list.querySelectorAll("[data-delmk]").forEach(b => {
     b.onclick = () => {
-      userData.mistakes = userData.mistakes.filter(x => x.id !== b.dataset.delmk);
+      st.mistakes = st.mistakes.filter(x => x.id !== b.dataset.delmk);
       scheduleSave();
       renderMistakes();
       renderSyllabus();
@@ -2014,17 +2214,16 @@ function renderMistakes() {
   });
   list.querySelectorAll("[data-editmk]").forEach(b => {
     b.onclick = () => {
-      const m = userData.mistakes.find(x => x.id === b.dataset.editmk);
+      const m = st.mistakes.find(x => x.id === b.dataset.editmk);
       if (!m) return;
-      const found = getSubtopicById(m.subtopicId);
-      openMistakeModal(m.chapterId, m.subtopicId, m.id, found ? `${found.ch.title} → ${found.s.title}` : "", m.text);
+      const found = getSubtopicById(s, m.subtopicId);
+      openMistakeModal(s, m.chapterId, m.subtopicId, m.id, found ? `${found.ch.title} → ${found.s.title}` : "", m.text);
     };
   });
 }
 
-/* Modal */
-function openMistakeModal(chId, subId, editMistakeId, label, existingText = "") {
-  modalContext = { chId, subId, editMistakeId };
+function openMistakeModal(subj, chId, subId, editMistakeId, label, existingText = "") {
+  modalContext = { subj, chId, subId, editMistakeId };
   document.getElementById("modalTitle").textContent = editMistakeId ? "Edit Mistake" : "Add Mistake";
   document.getElementById("modalSubLabel").textContent = label;
   document.getElementById("modalMistakeText").value = existingText;
@@ -2035,11 +2234,12 @@ document.getElementById("modalCloseBtn").onclick = () => document.getElementById
 document.getElementById("modalSaveBtn").onclick = () => {
   const text = document.getElementById("modalMistakeText").value.trim();
   if (!text) { showToast("Write the mistake first"); return; }
+  const st = getSubjState(modalContext.subj);
   if (modalContext.editMistakeId) {
-    const m = userData.mistakes.find(x => x.id === modalContext.editMistakeId);
+    const m = st.mistakes.find(x => x.id === modalContext.editMistakeId);
     if (m) m.text = text;
   } else {
-    userData.mistakes.unshift({
+    st.mistakes.unshift({
       id: "m_" + Date.now() + "_" + Math.random().toString(36).slice(2,6),
       chapterId: modalContext.chId,
       subtopicId: modalContext.subId,
@@ -2057,7 +2257,40 @@ document.getElementById("modalSaveBtn").onclick = () => {
 function renderSettings() {
   document.getElementById("setLightBtn").className = "btn " + (userData.theme === "light" ? "btn-primary" : "btn-secondary");
   document.getElementById("setDarkBtn").className = "btn " + (userData.theme === "dark" ? "btn-primary" : "btn-secondary");
-  renderOrderList(document.getElementById("settingsOrderList"), () => {
+
+  const tBox = document.getElementById("settingsSubjectToggles");
+  tBox.innerHTML = ["maths", "accounts"].map(s => {
+    const sel = userData.enabledSubjects.includes(s);
+    return `
+      <button class="subj-toggle-card ${sel ? "selected" : ""}" data-stog="${s}" style="margin-bottom:${s === "maths" ? "8px" : "0"};">
+        <div>
+          <div style="font-size:14px; font-weight:700;">${SUBJECT_META[s].name}</div>
+          <div class="subtle">Code ${SUBJECT_META[s].code}${s === "accounts" ? " · Section A & B" : ""}</div>
+        </div>
+        <div class="check-circle">${sel ? "✓" : ""}</div>
+      </button>
+    `;
+  }).join("");
+
+  tBox.querySelectorAll("[data-stog]").forEach(btn => {
+    btn.onclick = () => {
+      const s = btn.dataset.stog;
+      const has = userData.enabledSubjects.includes(s);
+      if (has && userData.enabledSubjects.length === 1) {
+        showToast("Keep at least one subject active");
+        return;
+      }
+      if (has) userData.enabledSubjects = userData.enabledSubjects.filter(x => x !== s);
+      else userData.enabledSubjects.push(s);
+      userData.enabledSubjects.sort((a,b) => (a === "maths" ? -1 : 1));
+      ensureValidActiveSubject();
+      scheduleSave(true);
+      renderAll();
+    };
+  });
+
+  document.getElementById("settingsOrderTitle").textContent = `${SUBJECT_META[activeSubject].short} Chapter Order`;
+  renderOrderList(document.getElementById("settingsOrderList"), activeSubject, () => {
     renderSettings();
     renderHome();
     renderSyllabus();
@@ -2073,15 +2306,16 @@ document.getElementById("saveProfileBtn").onclick = () => {
   showToast("Profile saved");
 };
 document.getElementById("resetOrderBtn").onclick = () => {
-  userData.chapterOrder = [...DEFAULT_ORDER];
+  getSubjState().chapterOrder = [...DEFAULT_ORDERS[activeSubject]];
   scheduleSave();
   renderSettings();
   renderHome();
   renderSyllabus();
-  showToast("Order reset to ISC syllabus");
+  showToast("Order reset");
 };
 document.getElementById("rerunOnboardingBtn").onclick = openOnboarding;
 document.getElementById("logoutBtn").onclick = () => {
+  localStorage.removeItem("isc_tracker_session");
   localStorage.removeItem("isc_maths_session");
   currentUser = null;
   userData = null;
@@ -2090,18 +2324,15 @@ document.getElementById("logoutBtn").onclick = () => {
   document.getElementById("authPass").value = "";
 };
 
-function escapeHtml(str) {
-  return String(str).replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s]));
-}
-
 /* ==================== AUTO-RESUME ==================== */
 (async function init() {
-  const savedUser = localStorage.getItem("isc_maths_session");
+  const savedUser = localStorage.getItem("isc_tracker_session") || localStorage.getItem("isc_maths_session");
   if (!savedUser) return;
-  const localRaw = localStorage.getItem("isc_maths_data_" + savedUser);
+  const localRaw = localStorage.getItem("isc_tracker_data_" + savedUser) || localStorage.getItem("isc_maths_data_" + savedUser);
   if (localRaw) {
     currentUser = savedUser;
     userData = normalizeData(JSON.parse(localRaw));
+    ensureValidActiveSubject();
     applyTheme(userData.theme);
     if (userData.onboardingDone) openMainApp();
     else openOnboarding();
@@ -2114,6 +2345,7 @@ function escapeHtml(str) {
         if (!userData || (remote.updatedAt || 0) >= (userData.updatedAt || 0)) {
           currentUser = savedUser;
           userData = remote;
+          ensureValidActiveSubject();
           cacheLocal();
           applyTheme(userData.theme);
           if (userData.onboardingDone) openMainApp();
