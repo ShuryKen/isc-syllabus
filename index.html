@@ -637,7 +637,7 @@
 
     <div class="field">
       <label for="authUser">Username</label>
-      <input type="text" id="authUser" placeholder="e.g., aarav" autocomplete="username" />
+      <input type="text" id="authUser" placeholder="Enter username" autocomplete="username" />
     </div>
     <div class="field">
       <label for="authPass">Password</label>
@@ -732,12 +732,9 @@
           <span>Projected Finish (at 6 hrs/day)</span>
           <strong style="color:var(--text);" id="projFinishDate">--</strong>
         </div>
-        <div style="display:flex; gap:8px; align-items:flex-end;">
-          <div style="flex:1;">
-            <label for="quickTargetDate" style="display:block; font-size:11.5px; color:var(--text-muted); font-weight:600; margin-bottom:4px;">Target Syllabus Date</label>
-            <input type="date" id="quickTargetDate" max="2027-02-09" />
-          </div>
-          <button class="btn btn-primary" id="rebalanceBtn" style="white-space:nowrap;">Rebalance Plan</button>
+        <div class="field" style="margin-bottom:0;">
+          <label for="quickTargetDate">Target Syllabus Date</label>
+          <input type="date" id="quickTargetDate" max="2027-02-09" />
         </div>
       </div>
 
@@ -751,7 +748,7 @@
 
       <div class="note-box">
         <strong>2027 Paper Pattern (80 Marks, 3 Hrs, All Units Compulsory):</strong>
-        Section A: 20m (17 MCQs incl. Statement/A-R + 3 VSA) · Section B: 14m (7×2) · Section C: 21m (7×3) · Section D: 25m (5×5). Official unit totals are strictly fixed by CISCE; exact section splits (A/B/C/D) can shift slightly in the board paper.
+        Section A: 20m (17 MCQs incl. Statement/A-R + 3 VSA) · Section B: 14m (7×2) · Section C: 21m (7×3) · Section D: 25m (5×5). Official unit totals stay fixed by CISCE, while question distribution across sections can vary.
       </div>
     </section>
 
@@ -782,7 +779,7 @@
         <div class="stats-grid" style="margin-bottom:10px;">
           <div class="field" style="margin-bottom:0;">
             <label for="logCount">Sums Solved *</label>
-            <input type="number" id="logCount" min="1" placeholder="e.g., 15" />
+            <input type="number" id="logCount" min="1" placeholder="Enter number" />
           </div>
           <div class="field" style="margin-bottom:0;">
             <label for="logDate">Date</label>
@@ -834,8 +831,8 @@
           <select id="mkSubtopic"></select>
         </div>
         <div class="field">
-          <label for="mkText">What went wrong? (free text) *</label>
-          <textarea id="mkText" placeholder="e.g., Forgot ± sign when taking square root of slope..."></textarea>
+          <label for="mkText">What went wrong? *</label>
+          <textarea id="mkText" placeholder="Write your mistake..."></textarea>
         </div>
         <button class="btn btn-primary btn-block" id="addMistakeBtn">Save Mistake</button>
       </div>
@@ -874,7 +871,7 @@
           <span>Custom Chapter Order</span>
           <button class="btn btn-secondary btn-sm" id="resetOrderBtn">Reset Default</button>
         </div>
-        <p class="subtle" style="margin:0 0 10px;">Defaults to exact 2027 ISC syllabus sequence. Reorder anytime and rebalance your plan.</p>
+        <p class="subtle" style="margin:0 0 10px;">Defaults to exact 2027 ISC syllabus sequence. Reorder anytime — your plan updates automatically.</p>
         <div id="settingsOrderList"></div>
       </div>
 
@@ -1440,7 +1437,7 @@ function renderOnboardingStep() {
       </div>
       <div class="field" style="margin-bottom:0;">
         <label for="obName">Display Name (optional)</label>
-        <input type="text" id="obName" value="${escapeHtml(userData.displayName || "")}" placeholder="e.g., Arjun" />
+        <input type="text" id="obName" value="${escapeHtml(userData.displayName || "")}" placeholder="Optional display name" />
       </div>
     `;
     box.querySelector("#obLight").onclick = () => { userData.theme = "light"; applyTheme("light"); renderOnboardingStep(); };
@@ -1452,10 +1449,20 @@ function renderOnboardingStep() {
       <p class="muted" style="margin:0 0 14px;">Board exam starts <strong>10 Feb 2027</strong>. Pick when you want to finish the syllabus to reserve revision buffer days.</p>
       <div class="field" style="margin-bottom:0;">
         <label for="obTarget">Finish Syllabus By</label>
-        <input type="date" id="obTarget" value="${userData.targetDate}" max="2027-02-09" />
+        <input type="date" id="obTarget" value="${userData.targetDate < getMinTargetDate() ? getMinTargetDate() : userData.targetDate}" min="${getMinTargetDate()}" max="2027-02-09" />
       </div>
+      <p class="subtle" style="margin:8px 0 0;">Earliest allowed date ensures max 16 hrs/day of study.</p>
     `;
-    box.querySelector("#obTarget").onchange = e => { if (e.target.value) userData.targetDate = e.target.value; };
+    if (userData.targetDate < getMinTargetDate()) userData.targetDate = getMinTargetDate();
+    box.querySelector("#obTarget").onchange = e => {
+      if (!e.target.value) return;
+      const minD = getMinTargetDate();
+      if (e.target.value < minD) {
+        e.target.value = minD;
+        showToast("Min date set (max 16 hrs/day)");
+      }
+      userData.targetDate = e.target.value;
+    };
   } else if (obStep === 2) {
     box.innerHTML = `
       <h2 style="margin:0 0 6px; font-size:19px;">Chapter Order</h2>
@@ -1466,7 +1473,7 @@ function renderOnboardingStep() {
   } else {
     box.innerHTML = `
       <h2 style="margin:0 0 6px; font-size:19px;">Starting Baseline (Optional)</h2>
-      <p class="muted" style="margin:0 0 12px;">Tap any chapter you've already completed to mark all its subtopics <strong>Strong</strong> or <strong>Okay</strong> so the planner skips or reduces them.</p>
+      <p class="muted" style="margin:0 0 12px;">Mark chapters as <strong>Weak</strong>, <strong>Okay</strong>, or <strong>Strong</strong> to adjust your starting plan.</p>
       <div id="obBaseline"></div>
     `;
     const list = box.querySelector("#obBaseline");
@@ -1474,12 +1481,13 @@ function renderOnboardingStep() {
       const ch = getChapterById(id);
       const cs = getChapterScore(ch);
       return `
-        <div class="order-item">
-          <div style="min-width:0;">
+        <div class="order-item" style="flex-direction:column; align-items:stretch; gap:8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
             <div style="font-size:13.5px; font-weight:700;">${escapeHtml(ch.title)}</div>
-            <div class="subtle">${cs.pct.toFixed(0)}% · ${cs.label}</div>
+            <div class="subtle" style="white-space:nowrap;">${cs.pct.toFixed(0)}% · ${cs.label}</div>
           </div>
-          <div style="display:flex; gap:5px;">
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px;">
+            <button class="btn btn-sm ${cs.key === "weak" ? "badge-weak" : "btn-secondary"}" data-ch="${ch.id}" data-r="weak">Weak</button>
             <button class="btn btn-sm ${cs.key === "okay" ? "badge-okay" : "btn-secondary"}" data-ch="${ch.id}" data-r="okay">Okay</button>
             <button class="btn btn-sm ${cs.key === "strong" ? "badge-strong" : "btn-secondary"}" data-ch="${ch.id}" data-r="strong">Strong</button>
           </div>
@@ -1522,7 +1530,7 @@ function renderOrderList(container, onChange) {
           <div class="order-num">${idx + 1}</div>
           <div style="min-width:0;">
             <div style="font-size:13.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(ch.title)}</div>
-            <div class="subtle">${ch.marks}m · ${ch.subtopics.reduce((a,s)=>a+s.hours,0).toFixed(1)} hrs</div>
+            <div class="subtle">~${ch.marks}m weightage</div>
           </div>
         </div>
         <div class="order-arrows">
@@ -1582,6 +1590,18 @@ function renderAll() {
   renderLogs();
   renderMistakes();
   renderSettings();
+}
+
+function getMinTargetDate() {
+  let totalRemHrs = 0;
+  for (const ch of SYLLABUS) {
+    for (const s of ch.subtopics) {
+      totalRemHrs += s.hours * EFFORT_MULT[getRating(s.id)];
+    }
+  }
+  const minDays = Math.max(1, Math.ceil(totalRemHrs / 16));
+  const minDate = addDaysISO(todayISO(), minDays);
+  return minDate > "2027-02-09" ? "2027-02-09" : minDate;
 }
 
 /* ==================== HOME & REALISTIC DAILY PLAN ENGINE ==================== */
@@ -1669,7 +1689,11 @@ function renderHome() {
   document.getElementById("cdBoardDays").textContent = plan.boardDays;
   document.getElementById("cdTargetDays").textContent = daysBetween(todayISO(), userData.targetDate);
   document.getElementById("cdTargetDateLabel").textContent = `by ${formatShortDate(userData.targetDate)}`;
-  document.getElementById("quickTargetDate").value = userData.targetDate;
+  const minD = getMinTargetDate();
+  if (userData.targetDate < minD) { userData.targetDate = minD; scheduleSave(); }
+  const qDateEl = document.getElementById("quickTargetDate");
+  qDateEl.min = minD;
+  qDateEl.value = userData.targetDate;
 
   document.getElementById("overallPct").textContent = overall.pct.toFixed(1) + "%";
   document.getElementById("overallMarksEq").textContent = `${overall.marksEq.toFixed(1)} / 80 marks`;
@@ -1720,24 +1744,25 @@ function renderHome() {
         </div>
       `).join("")}
     </div>
-  `).join("") + (plan.schedule.length > 14 ? `<p class="subtle" style="text-align:center; margin:4px 0 0;">Showing next 14 days of ${plan.schedule.length}. Mark topics Strong/Okay and tap Rebalance to update.</p>` : "");
+  `).join("") + (plan.schedule.length > 14 ? `<p class="subtle" style="text-align:center; margin:4px 0 0;">Showing next 14 days of ${plan.schedule.length}. Mark topics Strong/Okay to update automatically.</p>` : "");
 }
 
 document.getElementById("quickTargetDate").onchange = e => {
   if (!e.target.value) return;
-  userData.targetDate = e.target.value;
+  const minD = getMinTargetDate();
+  if (e.target.value < minD) {
+    e.target.value = minD;
+    userData.targetDate = minD;
+    showToast("Min date set (max 16 hrs/day)");
+  } else {
+    userData.targetDate = e.target.value;
+    showToast("Plan updated");
+  }
   scheduleSave();
   renderHome();
-  showToast("Target date updated");
 };
 
-document.getElementById("rebalanceBtn").onclick = () => {
-  const newDate = document.getElementById("quickTargetDate").value;
-  if (newDate) userData.targetDate = newDate;
-  scheduleSave(true);
-  renderHome();
-  showToast("Daily plan rebalanced");
-};
+
 
 /* ==================== SYLLABUS ==================== */
 document.querySelectorAll("#syllabusFilterRow .chip").forEach(chip => {
@@ -1762,7 +1787,7 @@ function renderSyllabus() {
     const cs = getChapterScore(ch);
     const isOpen = expandedChapters.has(ch.id);
     const mkCount = userData.mistakes.filter(m => m.chapterId === ch.id).length;
-    const chHrs = ch.subtopics.reduce((a, s) => a + s.hours, 0);
+    const chRemHrs = ch.subtopics.reduce((a, s) => a + s.hours * EFFORT_MULT[getRating(s.id)], 0);
 
     return `
       <div class="chapter-card">
@@ -1771,12 +1796,10 @@ function renderSyllabus() {
             <div style="min-width:0;">
               <div class="chapter-name">${escapeHtml(ch.title)}</div>
               <div class="chapter-meta" style="margin-top:4px;">
-                <span class="badge badge-neutral">${escapeHtml(ch.priority)}</span>
                 <span>~${ch.marks}m (${escapeHtml(ch.unit)})</span>
-                <span>· ${chHrs.toFixed(1)}h</span>
+                <span>· ${chRemHrs > 0 ? chRemHrs.toFixed(1) + "h left" : "Done"}</span>
                 ${mkCount ? `<span>· ${mkCount} mistake${mkCount > 1 ? "s" : ""}</span>` : ""}
               </div>
-              <div class="subtle" style="margin-top:3px;">${escapeHtml(ch.split)}</div>
             </div>
             <div class="chapter-score-right">
               <span class="chapter-pct">${cs.pct.toFixed(1)}%</span>
@@ -1796,7 +1819,7 @@ function renderSyllabus() {
                 <div class="subtopic-item ${s.isCFQ ? "cfq" : ""}">
                   <div class="subtopic-top">
                     <div class="subtopic-title">${escapeHtml(s.title)}</div>
-                    <span class="subtle" style="white-space:nowrap;">wt ${s.weight} · ${s.hours}h</span>
+                    <span class="subtle" style="white-space:nowrap;">wt ${s.weight} · ${(s.hours * EFFORT_MULT[r]) > 0 ? (s.hours * EFFORT_MULT[r]).toFixed(1) + "h left" : "Done"}</span>
                   </div>
                   <div class="subtopic-detail">${escapeHtml(s.detail)}</div>
                   <div class="rating-group">
