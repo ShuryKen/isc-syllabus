@@ -722,7 +722,6 @@
       <div class="card">
         <div class="card-title">
           <span>Target Syllabus Dates</span>
-          <span class="subtle">Max 16 hrs/day total</span>
         </div>
         <div id="targetDatePickers"></div>
       </div>
@@ -1629,7 +1628,7 @@ function renderObStep() {
   } else if (stepKey === "dates") {
     box.innerHTML = `
       <h2 style="margin:0 0 6px; font-size:19px;">Target Syllabus Dates</h2>
-      <p class="muted" style="margin:0 0 14px;">Board exam starts <strong>10 Feb 2027</strong>. Earliest dates keep combined daily study ≤ 16 hrs/day.</p>
+      <p class="muted" style="margin:0 0 14px;">Board exam starts <strong>10 Feb 2027</strong>.</p>
       ${userData.enabledSubjects.map(s => {
         const minD = getMinValidDateForSubject(s);
         if (getSubjState(s).targetDate < minD) getSubjState(s).targetDate = minD;
@@ -1647,7 +1646,7 @@ function renderObStep() {
         const minD = getMinValidDateForSubject(s);
         if (e.target.value < minD) {
           e.target.value = minD;
-          showToast("Clamped to max 16 hrs/day combined");
+          showToast("Earliest valid date selected");
         }
         getSubjState(s).targetDate = e.target.value;
         renderObStep();
@@ -2100,7 +2099,7 @@ function renderHome() {
       if (e.target.value < minD) {
         e.target.value = minD;
         getSubjState(s).targetDate = minD;
-        showToast("Clamped to max 16 hrs/day combined");
+        showToast("Earliest valid date selected");
       } else {
         getSubjState(s).targetDate = e.target.value;
         showToast(`${SUBJECT_META[s].short} plan updated`);
