@@ -4,6 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <meta name="theme-color" content="#121417" />
+<meta name="app-version" content="2026.12.24.1" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
 <title>ISC 2027 Syllabus Tracker</title>
 <style>
   :root {
@@ -417,6 +421,8 @@
     font-size: 13px;
   }
   .plan-task:first-of-type { border-top: none; padding-top: 2px; }
+  .plan-task.done { opacity: 0.55; }
+  .plan-task.done .task-title { text-decoration: line-through; }
 
   /* Reorder List */
   .order-item {
@@ -729,7 +735,10 @@
       <div class="card">
         <div class="card-title">
           <span>Combined Daily Plan</span>
-          <span class="subtle" id="planMetaLabel"></span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="subtle" id="planMetaLabel"></span>
+            <button class="btn btn-secondary btn-sm" id="refreshTodayBtn" style="min-height:28px; padding:4px 8px; font-size:11px;">Refresh Today</button>
+          </div>
         </div>
         <div class="chip-row hidden" id="planFilterRow" style="margin-bottom:10px;">
           <button class="chip active" data-pfilter="all">All</button>
@@ -1249,6 +1258,7 @@ function makeDefaultUserData(username, passwordHash) {
       accounts: makeDefaultSubjectState("accounts")
     },
     onboardingDone: false,
+    dailySnapshot: null,
     updatedAt: Date.now()
   };
 }
@@ -1267,6 +1277,7 @@ function normalizeData(d) {
       accounts: makeDefaultSubjectState("accounts")
     },
     onboardingDone: !!d.onboardingDone,
+    dailySnapshot: d.dailySnapshot && typeof d.dailySnapshot === "object" ? d.dailySnapshot : null,
     updatedAt: d.updatedAt || Date.now()
   };
 
@@ -1970,7 +1981,7 @@ function renderAll() {
 }
 
 /* ==================== COMBINED DAILY PLAN ENGINE ==================== */
-function buildSubjectSchedule(subj) {
+function buildSubjectSchedule(subj, startDayOffset = 0) {
   const today = todayISO();
   const st = getSubjState(subj);
   const targetDays = Math.max(1, daysBetween(today, st.targetDate));
@@ -1982,7 +1993,7 @@ function buildSubjectSchedule(subj) {
     for (const s of ch.subtopics) {
       const hrs = Number((s.hours * EFFORT_MULT[getRating(subj, s.id)]).toFixed(2));
       if (hrs > 0) {
-        queue.push({ subj, chTitle: ch.title, sTitle: s.title, isCFQ: !!s.isCFQ, remHrs: hrs });
+        queue.push({ subj, chId: ch.id, chTitle: ch.title, subId: s.id, sTitle: s.title, isCFQ: !!s.isCFQ, remHrs: hrs });
         totalRemHrs += hrs;
       }
     }
@@ -1994,7 +2005,7 @@ function buildSubjectSchedule(subj) {
   const partCounter = {};
   let qi = 0;
 
-  for (let d = 0; d < targetDays && qi < queue.length; d++) {
+  for (let d = startDayOffset; d < targetDays && qi < queue.length; d++) {
     let dayLeft = budget;
     const tasks = [];
     const dateStr = addDaysISO(today, d);
@@ -2007,7 +2018,9 @@ function buildSubjectSchedule(subj) {
       partCounter[key] = (partCounter[key] || 0) + 1;
       tasks.push({
         subj,
+        chId: item.chId,
         chTitle: item.chTitle,
+        subId: item.subId,
         sTitle: isSplit ? `${item.sTitle} (Part ${partCounter[key]})` : item.sTitle,
         isCFQ: item.isCFQ,
         hrs: roundedTake
@@ -2022,6 +2035,43 @@ function buildSubjectSchedule(subj) {
   return { totalRemHrs, targetDays, dailyNeeded, byDate };
 }
 
+function ensureDailySnapshot(schedules, forceRefresh = false) {
+  const today = todayISO();
+  const active = userData.enabledSubjects;
+  if (forceRefresh || !userData.dailySnapshot || userData.dailySnapshot.date !== today) {
+    const tasksBySubj = {};
+    for (const s of active) {
+      tasksBySubj[s] = (schedules[s].byDate[today] || []).map(t => ({
+        ...t,
+        baseRating: getRating(s, t.subId)
+      }));
+    }
+    userData.dailySnapshot = { date: today, tasksBySubj };
+    scheduleSave();
+  } else {
+    // Ensure newly enabled subjects also get today's snapshot without touching existing ones
+    let updated = false;
+    for (const s of active) {
+      if (!userData.dailySnapshot.tasksBySubj[s]) {
+        userData.dailySnapshot.tasksBySubj[s] = (schedules[s].byDate[today] || []).map(t => ({
+          ...t,
+          baseRating: getRating(s, t.subId)
+        }));
+        updated = true;
+      }
+    }
+    if (updated) scheduleSave();
+  }
+}
+
+function getTodayTaskStatus(task) {
+  const curRating = getRating(task.subj, task.subId);
+  const done = curRating === "strong";
+  const improvedToOkay = (task.baseRating === "untouched" || task.baseRating === "weak") && curRating === "okay";
+  const remHrs = done ? 0 : (improvedToOkay ? Number((task.hrs * 0.5).toFixed(1)) : task.hrs);
+  return { done, remHrs };
+}
+
 document.querySelectorAll("#planFilterRow .chip").forEach(chip => {
   chip.onclick = () => {
     planFilter = chip.dataset.pfilter;
@@ -2029,6 +2079,14 @@ document.querySelectorAll("#planFilterRow .chip").forEach(chip => {
     renderHome();
   };
 });
+
+document.getElementById("refreshTodayBtn").onclick = () => {
+  const schedules = {};
+  for (const s of userData.enabledSubjects) schedules[s] = buildSubjectSchedule(s, 0);
+  ensureDailySnapshot(schedules, true);
+  renderHome();
+  showToast("Today's plan refreshed");
+};
 
 function renderHome() {
   const today = todayISO();
@@ -2114,11 +2172,17 @@ function renderHome() {
   pfRow.classList.toggle("hidden", active.length <= 1);
   if (active.length === 1) planFilter = "all";
 
-  // Merge all dates
+  // Lock today's snapshot so completing tasks shrinks today instead of refilling
+  ensureDailySnapshot(schedules, false);
+
+  // Merge all dates (today uses locked snapshot; future days come from live schedule)
   const allDatesSet = new Set();
   for (const s of active) {
     if (planFilter !== "all" && planFilter !== s) continue;
-    Object.keys(schedules[s].byDate).forEach(dt => allDatesSet.add(dt));
+    if (userData.dailySnapshot.tasksBySubj[s]?.length) allDatesSet.add(today);
+    Object.keys(schedules[s].byDate).forEach(dt => {
+      if (dt > today) allDatesSet.add(dt);
+    });
   }
   const allDates = Array.from(allDatesSet).sort();
   document.getElementById("planMetaLabel").textContent = `${allDates.length} active days`;
@@ -2130,23 +2194,55 @@ function renderHome() {
   }
 
   const preview = allDates.slice(0, 14);
-  container.innerHTML = preview.map((dt, idx) => {
+  container.innerHTML = preview.map((dt) => {
+    const isToday = dt === today;
     let tasks = [];
     for (const s of active) {
       if (planFilter !== "all" && planFilter !== s) continue;
-      if (schedules[s].byDate[dt]) tasks = tasks.concat(schedules[s].byDate[dt]);
+      if (isToday) {
+        tasks = tasks.concat(userData.dailySnapshot.tasksBySubj[s] || []);
+      } else if (schedules[s].byDate[dt]) {
+        tasks = tasks.concat(schedules[s].byDate[dt]);
+      }
     }
+
+    if (isToday) {
+      const origSum = tasks.reduce((a, t) => a + t.hrs, 0);
+      const remSum = tasks.reduce((a, t) => a + getTodayTaskStatus(t).remHrs, 0);
+      const allDone = tasks.length > 0 && remSum === 0;
+      return `
+        <div class="day-card">
+          <div class="day-head">
+            <span class="day-date">Today · ${formatShortDate(dt)}</span>
+            <span class="day-hrs" style="color:${allDone ? "var(--strong)" : "var(--text-muted)"};">${allDone ? "Done · 0.0 hrs left" : `${remSum.toFixed(1)} / ${origSum.toFixed(1)} hrs left`}</span>
+          </div>
+          ${tasks.map(t => {
+            const st = getTodayTaskStatus(t);
+            return `
+              <div class="plan-task ${st.done ? "done" : ""}">
+                <div style="min-width:0;">
+                  <div class="task-title" style="font-weight:600;">${st.done ? "✓ " : ""}${escapeHtml(t.sTitle)} ${t.isCFQ ? '<span class="badge badge-neutral" style="margin-left:3px;">CFQ</span>' : ""}</div>
+                  <div class="subtle">${active.length > 1 ? `<strong style="color:var(--text-muted);">${SUBJECT_META[t.subj].short}</strong> · ` : ""}${escapeHtml(t.chTitle)}</div>
+                </div>
+                <span class="subtle" style="font-weight:700; white-space:nowrap;">${st.done ? "Done" : `${st.remHrs}h`}</span>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
     const daySum = tasks.reduce((a, t) => a + t.hrs, 0);
     return `
       <div class="day-card">
         <div class="day-head">
-          <span class="day-date">${idx === 0 && dt === today ? "Today · " : ""}${formatShortDate(dt)}</span>
+          <span class="day-date">${formatShortDate(dt)}</span>
           <span class="day-hrs">${daySum.toFixed(1)} hrs</span>
         </div>
         ${tasks.map(t => `
           <div class="plan-task">
             <div style="min-width:0;">
-              <div style="font-weight:600;">${escapeHtml(t.sTitle)} ${t.isCFQ ? '<span class="badge badge-neutral" style="margin-left:3px;">CFQ</span>' : ""}</div>
+              <div class="task-title" style="font-weight:600;">${escapeHtml(t.sTitle)} ${t.isCFQ ? '<span class="badge badge-neutral" style="margin-left:3px;">CFQ</span>' : ""}</div>
               <div class="subtle">${active.length > 1 ? `<strong style="color:var(--text-muted);">${SUBJECT_META[t.subj].short}</strong> · ` : ""}${escapeHtml(t.chTitle)}</div>
             </div>
             <span class="subtle" style="font-weight:700; white-space:nowrap;">${t.hrs}h</span>
@@ -2528,6 +2624,34 @@ document.getElementById("logoutBtn").onclick = () => {
   document.getElementById("authScreen").classList.remove("hidden");
   document.getElementById("authPass").value = "";
 };
+
+/* ==================== AUTO UPDATE CHECK ==================== */
+const APP_VERSION = "2026.12.24.1";
+
+async function checkForAppUpdate() {
+  if (!navigator.onLine || location.protocol === "file:") return;
+  try {
+    const res = await fetch(`./index.html?t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) return;
+    const html = await res.text();
+    const m = html.match(/<meta\s+name="app-version"\s+content="([^"]+)"/i);
+    if (!m || !m[1]) return;
+    const latest = m[1];
+    if (latest !== APP_VERSION) {
+      const url = new URL(window.location.href);
+      if (url.searchParams.get("v") === latest) return;
+      url.searchParams.set("v", latest);
+      window.location.replace(url.toString());
+    }
+  } catch (e) {
+    // Silent fail when offline
+  }
+}
+
+checkForAppUpdate();
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") checkForAppUpdate();
+});
 
 /* ==================== AUTO-RESUME ==================== */
 (async function init() {
