@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <meta name="theme-color" content="#121417" />
-<meta name="app-version" content="2026.12.24.2" />
+<meta name="app-version" content="2026.12.24.3" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
@@ -144,8 +144,12 @@
     box-shadow: var(--shadow);
   }
   .launcher-btn.primary {
-    background: var(--accent);
-    color: var(--accent-text);
+    background: #2563eb;
+    color: #ffffff;
+    border: 1px solid rgba(59,130,246,0.45);
+  }
+  .launcher-btn.primary:hover {
+    background: #1d4ed8;
   }
   .launcher-btn.secondary {
     background: var(--surface);
@@ -890,8 +894,16 @@
       <button class="subj-btn" data-rsubj="accounts">Accountancy</button>
     </div>
 
+    <div class="chip-row" id="revStatusRow" style="margin-bottom:8px;">
+      <button class="chip active" data-rstatus="all">All</button>
+      <button class="chip" data-rstatus="untouched">Untouched</button>
+      <button class="chip" data-rstatus="weak">Weak</button>
+      <button class="chip" data-rstatus="okay">Okay</button>
+      <button class="chip" data-rstatus="strong">Strong</button>
+    </div>
+
     <div class="chip-row" id="revSourceRow" style="margin-bottom:12px;">
-      <button class="chip active" data-rsrc="all">All</button>
+      <button class="chip active" data-rsrc="all">All Sources</button>
       <button class="chip" data-rsrc="pyq">PYQ</button>
       <button class="chip" data-rsrc="specimen">Specimen</button>
       <button class="chip" data-rsrc="cfq">CFQ</button>
@@ -1424,7 +1436,7 @@ const BOARD_DATE = "2027-02-10";
 const MAX_COMBINED_DAILY_HRS = 16.0;
 const SCORE_MAP = { untouched: 0.0, weak: 0.25, okay: 0.65, strong: 1.0 };
 const EFFORT_MULT = { untouched: 1.0, weak: 1.0, okay: 0.5, strong: 0.0 };
-const APP_VERSION = "2026.12.24.2";
+const APP_VERSION = "2026.12.24.3";
 
 /* ==================== STATE ==================== */
 let authMode = "login";
@@ -1445,6 +1457,7 @@ let questionBank = null;
 let qBankLoading = false;
 let qBankError = null;
 let revSubject = "maths";
+let revStatus = "all";
 let revSource = "all";
 let revSelectedSub = null; // null = topic list, object = { chId, subId, chTitle, subTitle }
 let revRevealed = new Set();
@@ -1566,6 +1579,16 @@ function daysBetween(dateStrA, dateStrB) {
   const a = new Date(dateStrA + "T00:00:00");
   const b = new Date(dateStrB + "T00:00:00");
   return Math.round((b - a) / (1000 * 60 * 60 * 24));
+}
+
+function formatDuration(hrs) {
+  const totalMins = Math.round(Math.max(0, hrs) * 60);
+  if (totalMins <= 0) return "0m";
+  const h = Math.floor(totalMins / 60);
+  const m = totalMins % 60;
+  if (h === 0) return `${m}m`;
+  if (m === 0) return `${h}h`;
+  return `${h}h ${m}m`;
 }
 
 function formatShortDate(dateStr) {
@@ -1693,15 +1716,17 @@ function ensureValidActiveSubject() {
   }
 }
 
-function getStrongSubtopics(subj) {
+function getSubtopicsByStatus(subj, status = "all") {
   const st = getSubjState(subj);
   const res = [];
   for (const chId of st.chapterOrder) {
     const ch = getChapterById(subj, chId);
     if (!ch) continue;
-    const strongSubs = ch.subtopics.filter(s => getRating(subj, s.id) === "strong");
-    if (strongSubs.length) {
-      res.push({ ch, subs: strongSubs });
+    const matching = status === "all"
+      ? ch.subtopics
+      : ch.subtopics.filter(s => getRating(subj, s.id) === status);
+    if (matching.length) {
+      res.push({ ch, subs: matching });
     }
   }
   return res;
@@ -1761,9 +1786,8 @@ function openLauncher() {
   const strongTotal = getTotalStrongCount();
   const names = userData.enabledSubjects.map(s => SUBJECT_META[s].name).join(" & ");
   document.getElementById("launcherSubtitle").textContent = `${names} · ${Math.max(0, daysBetween(todayISO(), BOARD_DATE))} days to 10 Feb 2027`;
-  document.getElementById("launcherStrongCount").textContent = strongTotal
-    ? `${strongTotal} strong topic${strongTotal === 1 ? "" : "s"} ready · PYQ, Specimen & CFQ`
-    : `Mark topics Strong to revise · PYQ, Specimen & CFQ`;
+  document.getElementById("launcherStrongCount").textContent =
+    `PYQ, Specimen & CFQ · ${strongTotal} strong topic${strongTotal === 1 ? "" : "s"}`;
   document.getElementById("launcherScreen").classList.remove("hidden");
   window.scrollTo({ top: 0 });
 }
@@ -1817,6 +1841,15 @@ document.querySelectorAll("#revSubjSwitcher .subj-btn").forEach(btn => {
   btn.onclick = () => {
     revSubject = btn.dataset.rsubj;
     revSelectedSub = null;
+    renderRevision();
+  };
+});
+
+document.querySelectorAll("#revStatusRow .chip").forEach(chip => {
+  chip.onclick = () => {
+    revStatus = chip.dataset.rstatus;
+    revSelectedSub = null;
+    document.querySelectorAll("#revStatusRow .chip").forEach(c => c.classList.toggle("active", c === chip));
     renderRevision();
   };
 });
@@ -1921,24 +1954,25 @@ function renderRevision() {
     return;
   }
 
-  // View 1: List of Strong topics/subtopics for active revision subject
+  // View 1: List of topics/subtopics filtered by status (All / Untouched / Weak / Okay / Strong)
+  const statusLabel = revStatus === "all" ? "All topics" : `${revStatus.charAt(0).toUpperCase() + revStatus.slice(1)} topics`;
   titleEl.textContent = "Revision";
-  subEl.textContent = `${SUBJECT_META[revSubject].name} · Strong topics`;
+  subEl.textContent = `${SUBJECT_META[revSubject].name} · ${statusLabel}`;
 
-  const strongGroups = getStrongSubtopics(revSubject);
+  const statusGroups = getSubtopicsByStatus(revSubject, revStatus);
   const allSubjMatching = bank.filter(q =>
     q.subject === revSubject &&
     (revSource === "all" || q.source === revSource)
   );
-  const strongSubIds = new Set(strongGroups.flatMap(g => g.subs.map(s => s.id)));
-  const totalQsInStrong = allSubjMatching.filter(q => strongSubIds.has(q.subtopicId)).length;
-  countBadge.textContent = `${totalQsInStrong} Q${totalQsInStrong === 1 ? "" : "s"}`;
+  const activeSubIds = new Set(statusGroups.flatMap(g => g.subs.map(s => s.id)));
+  const totalQsInView = allSubjMatching.filter(q => activeSubIds.has(q.subtopicId)).length;
+  countBadge.textContent = `${totalQsInView} Q${totalQsInView === 1 ? "" : "s"}`;
 
-  if (!strongGroups.length) {
+  if (!statusGroups.length) {
     box.innerHTML = `
       <div class="card" style="text-align:center; padding:22px 14px;">
-        <div style="font-weight:700; margin-bottom:6px;">No Strong topics yet</div>
-        <p class="muted" style="margin:0 0 14px;">Mark ${SUBJECT_META[revSubject].short} subtopics as <strong>Strong</strong> in the Syllabus tracker to unlock them here.</p>
+        <div style="font-weight:700; margin-bottom:6px;">No ${statusLabel.toLowerCase()} yet</div>
+        <p class="muted" style="margin:0 0 14px;">No ${SUBJECT_META[revSubject].short} subtopics are currently marked as <strong>${revStatus}</strong>.</p>
         <button class="btn btn-primary btn-sm" id="revGoSylBtn">Open Syllabus</button>
       </div>
     `;
@@ -1950,7 +1984,7 @@ function renderRevision() {
     return;
   }
 
-  box.innerHTML = strongGroups.map(({ ch, subs }) => `
+  box.innerHTML = statusGroups.map(({ ch, subs }) => `
     <div class="card" style="padding:12px 12px 10px;">
       <div class="card-title" style="margin-bottom:4px;">
         <span>${escapeHtml(ch.title)}</span>
@@ -2480,40 +2514,58 @@ function renderAll() {
 }
 
 /* ==================== COMBINED DAILY PLAN ENGINE ==================== */
-function buildSubjectSchedule(subj, startDayOffset = 0) {
+function buildSubjectSchedule(subj, startDayOffset = 0, lockedTodayTasks = null) {
   const today = todayISO();
   const st = getSubjState(subj);
   const targetDays = Math.max(1, daysBetween(today, st.targetDate));
   const queue = [];
   let totalRemHrs = 0;
 
+  // Build map of hours & part count already assigned to Today's locked snapshot
+  const snapHrsBySub = {};
+  const partCounter = {};
+  if (Array.isArray(lockedTodayTasks) && startDayOffset > 0) {
+    for (const t of lockedTodayTasks) {
+      snapHrsBySub[t.subId] = (snapHrsBySub[t.subId] || 0) + (t.hrs || 0);
+      if (t.subId) {
+        partCounter[`${subj}|${t.subId}`] = (partCounter[`${subj}|${t.subId}`] || 0) + 1;
+      }
+    }
+  }
+
   for (const chId of st.chapterOrder) {
     const ch = getChapterById(subj, chId);
     for (const s of ch.subtopics) {
-      const hrs = Number((s.hours * EFFORT_MULT[getRating(subj, s.id)]).toFixed(2));
-      if (hrs > 0) {
-        queue.push({ subj, chId: ch.id, chTitle: ch.title, subId: s.id, sTitle: s.title, isCFQ: !!s.isCFQ, remHrs: hrs });
-        totalRemHrs += hrs;
+      const fullHrs = Number((s.hours * EFFORT_MULT[getRating(subj, s.id)]).toFixed(2));
+      if (fullHrs > 0) {
+        totalRemHrs += fullHrs;
+        const alreadyToday = Math.min(fullHrs, snapHrsBySub[s.id] || 0);
+        if (snapHrsBySub[s.id]) snapHrsBySub[s.id] -= alreadyToday;
+        const futureHrs = Number((fullHrs - alreadyToday).toFixed(2));
+        if (futureHrs > 0.05) {
+          queue.push({ subj, chId: ch.id, chTitle: ch.title, subId: s.id, sTitle: s.title, isCFQ: !!s.isCFQ, remHrs: futureHrs, wasSplit: alreadyToday > 0.05 });
+        }
       }
     }
   }
 
   const dailyNeeded = totalRemHrs > 0 ? totalRemHrs / targetDays : 0;
-  const budget = Math.max(1.0, dailyNeeded);
+  const futureDays = Math.max(1, targetDays - startDayOffset);
+  const futureRemHrs = queue.reduce((a, x) => a + x.remHrs, 0);
+  const budget = Math.max(1.0, startDayOffset > 0 ? (futureRemHrs / futureDays) : dailyNeeded);
   const byDate = {};
-  const partCounter = {};
   let qi = 0;
 
-  for (let d = startDayOffset; d < targetDays && qi < queue.length; d++) {
+  for (let d = startDayOffset; qi < queue.length && d < Math.max(targetDays + 5, 60); d++) {
     let dayLeft = budget;
     const tasks = [];
     const dateStr = addDaysISO(today, d);
     while (qi < queue.length && dayLeft > 0.2) {
       const item = queue[qi];
       const take = Math.min(item.remHrs, dayLeft);
-      const roundedTake = Number(take.toFixed(1));
-      const key = `${subj}|${item.chTitle}|${item.sTitle}`;
-      const isSplit = item.remHrs > take + 0.05 || partCounter[key];
+      const roundedTake = Number(take.toFixed(2));
+      const key = `${subj}|${item.subId}`;
+      const isSplit = item.wasSplit || item.remHrs > take + 0.05 || partCounter[key];
       partCounter[key] = (partCounter[key] || 0) + 1;
       tasks.push({
         subj,
@@ -2593,17 +2645,26 @@ function renderHome() {
 
   let totalRemAll = 0;
   let totalDailyAll = 0;
-  const schedules = {};
+  const baseSchedules = {};
 
   for (const s of active) {
-    const sc = buildSubjectSchedule(s);
-    schedules[s] = sc;
+    const sc = buildSubjectSchedule(s, 0, null);
+    baseSchedules[s] = sc;
     totalRemAll += sc.totalRemHrs;
     totalDailyAll += sc.dailyNeeded;
   }
 
-  document.getElementById("projDailyHrs").textContent = `${totalDailyAll.toFixed(1)} hrs/d`;
-  document.getElementById("projRemHrs").textContent = `${totalRemAll.toFixed(1)} hrs left`;
+  // Ensure today's snapshot exists before building future days so nothing is swallowed
+  ensureDailySnapshot(baseSchedules, false);
+
+  const schedules = {};
+  for (const s of active) {
+    const lockedToday = userData.dailySnapshot?.tasksBySubj?.[s] || [];
+    schedules[s] = buildSubjectSchedule(s, 1, lockedToday);
+  }
+
+  document.getElementById("projDailyHrs").textContent = `${formatDuration(totalDailyAll)}/d`;
+  document.getElementById("projRemHrs").textContent = `${formatDuration(totalRemAll)} left`;
 
   const comf = active.length > 1 ? 8.0 : 6.0;
   const over = active.length > 1 ? 10.0 : 8.0;
@@ -2637,7 +2698,7 @@ function renderHome() {
       <div class="field" style="margin-bottom:${active.length > 1 && s === active[0] ? "12px" : "0"};">
         <label for="homeDate_${s}" style="display:flex; justify-content:space-between;">
           <span>${SUBJECT_META[s].name}</span>
-          <span>${dLeft}d left · ${daily.toFixed(1)}h/d</span>
+          <span>${dLeft}d left · ${formatDuration(daily)}/d</span>
         </label>
         <input type="date" id="homeDate_${s}" value="${st.targetDate}" min="${minD}" max="2027-02-09" />
       </div>
@@ -2664,8 +2725,6 @@ function renderHome() {
   const pfRow = document.getElementById("planFilterRow");
   pfRow.classList.toggle("hidden", active.length <= 1);
   if (active.length === 1) planFilter = "all";
-
-  ensureDailySnapshot(schedules, false);
 
   const allDatesSet = new Set();
   for (const s of active) {
@@ -2705,7 +2764,7 @@ function renderHome() {
         <div class="day-card">
           <div class="day-head">
             <span class="day-date">Today · ${formatShortDate(dt)}</span>
-            <span class="day-hrs" style="color:${allDone ? "var(--strong)" : "var(--text-muted)"};">${allDone ? "Done · 0.0 hrs left" : `${remSum.toFixed(1)} / ${origSum.toFixed(1)} hrs left`}</span>
+            <span class="day-hrs" style="color:${allDone ? "var(--strong)" : "var(--text-muted)"};">${allDone ? "Done · 0m left" : `${formatDuration(remSum)} / ${formatDuration(origSum)} left`}</span>
           </div>
           ${tasks.map(t => {
             const st = getTodayTaskStatus(t);
@@ -2715,7 +2774,7 @@ function renderHome() {
                   <div class="task-title" style="font-weight:600;">${st.done ? "✓ " : ""}${escapeHtml(t.sTitle)} ${t.isCFQ ? '<span class="badge badge-neutral" style="margin-left:3px;">CFQ</span>' : ""}</div>
                   <div class="subtle">${active.length > 1 ? `<strong style="color:var(--text-muted);">${SUBJECT_META[t.subj].short}</strong> · ` : ""}${escapeHtml(t.chTitle)}</div>
                 </div>
-                <span class="subtle" style="font-weight:700; white-space:nowrap;">${st.done ? "Done" : `${st.remHrs}h`}</span>
+                <span class="subtle" style="font-weight:700; white-space:nowrap;">${st.done ? "Done" : formatDuration(st.remHrs)}</span>
               </div>
             `;
           }).join("")}
@@ -2728,7 +2787,7 @@ function renderHome() {
       <div class="day-card">
         <div class="day-head">
           <span class="day-date">${formatShortDate(dt)}</span>
-          <span class="day-hrs">${daySum.toFixed(1)} hrs</span>
+          <span class="day-hrs">${formatDuration(daySum)}</span>
         </div>
         ${tasks.map(t => `
           <div class="plan-task">
@@ -2736,7 +2795,7 @@ function renderHome() {
               <div class="task-title" style="font-weight:600;">${escapeHtml(t.sTitle)} ${t.isCFQ ? '<span class="badge badge-neutral" style="margin-left:3px;">CFQ</span>' : ""}</div>
               <div class="subtle">${active.length > 1 ? `<strong style="color:var(--text-muted);">${SUBJECT_META[t.subj].short}</strong> · ` : ""}${escapeHtml(t.chTitle)}</div>
             </div>
-            <span class="subtle" style="font-weight:700; white-space:nowrap;">${t.hrs}h</span>
+            <span class="subtle" style="font-weight:700; white-space:nowrap;">${formatDuration(t.hrs)}</span>
           </div>
         `).join("")}
       </div>
@@ -2780,7 +2839,7 @@ function renderSyllabus() {
               <div class="chapter-name">${escapeHtml(ch.title)}</div>
               <div class="chapter-meta" style="margin-top:4px;">
                 <span>~${ch.marks}m (${escapeHtml(ch.unit)})</span>
-                <span>· ${chRemHrs > 0 ? chRemHrs.toFixed(1) + "h left" : "Done"}</span>
+                <span>· ${chRemHrs > 0 ? formatDuration(chRemHrs) + " left" : "Done"}</span>
                 ${mkCount ? `<span>· ${mkCount} mistake${mkCount > 1 ? "s" : ""}</span>` : ""}
               </div>
             </div>
@@ -2803,7 +2862,7 @@ function renderSyllabus() {
                 <div class="subtopic-item ${sub.isCFQ ? "cfq" : ""}">
                   <div class="subtopic-top">
                     <div class="subtopic-title">${escapeHtml(sub.title)}</div>
-                    <span class="subtle" style="white-space:nowrap;">wt ${sub.weight} · ${subRem > 0 ? subRem.toFixed(1) + "h left" : "Done"}</span>
+                    <span class="subtle" style="white-space:nowrap;">wt ${sub.weight} · ${subRem > 0 ? formatDuration(subRem) + " left" : "Done"}</span>
                   </div>
                   <div class="subtopic-detail">${escapeHtml(sub.detail)}</div>
                   <div class="rating-group">
