@@ -10048,7 +10048,7 @@
     "paper": "ISC 2025 Specimen",
     "qNum": "9(i)",
     "marks": 10,
-    "question": "(A) Deb, Riza and Ved (1 Jul 2023; guaranteed Ved min ₹8,500). Loans: Deb ₹18k (6 mo.), Riza ₹40k (3 mo.). Profit ₹21,000. Prepare P&L App, Riza's Loan, Ved's Capital. (B) Krish & Tarun IOC.",
+    "question": "<b>Partnership Fundamentals & Guarantee (Study Breakdown)</b><br>• <b>Partners:</b> Deb, Riza, and Ved (commenced 1 Jul 2023; no deed on PSR).<br>• <b>Capitals:</b> Deb ₹60,000; Riza ₹20,000; Ved ₹12,000 (raised to ₹16,000 on 1 Jan 2024).<br>• <b>Loans:</b> Deb ₹18,000 (6 months); Riza ₹40,000 (3 months) — interest @ 6% p.a.<br>• <b>Guarantee:</b> Deb guarantees Ved's annual profit share ≥ ₹8,500.<br>• <b>Profit before interest:</b> ₹21,000.<br>• <b>Part (A) Required:</b> (i) P&L Appropriation A/c, (ii) Riza's Loan A/c, (iii) Ved's Capital A/c.<br>• <b>Part (B) Required:</b> Interest on capital for Krish and Tarun (₹40,000 & ₹60,000; 5% p.a.; trading profit ₹3,600).",
     "answer": "(A) Net profit ₹19,860; Ved closing capital ₹24,500. (B) IOC: Krish ₹1,440, Tarun ₹2,160."
   },
   {
@@ -10061,7 +10061,7 @@
     "paper": "ISC 2025 Specimen",
     "qNum": "9(ii)",
     "marks": 10,
-    "question": "Deepa, Ridhi and Adit: IOC 5%; IOD 8%; inventory overvalued by ₹6,000. Pass entries for drawings, IOD, IOC, loan closure, and rectifying entry for profit ratio.",
+    "question": "<b>Past Adjustments & Closing Entries (Study Breakdown)</b><br>• <b>Partners:</b> Deepa, Ridhi, and Adit (PSR 2:2:1; opening capitals ₹1,00,000, ₹80,000, ₹20,000 Dr.).<br>• <b>Terms:</b> IOC @ 5% p.a.; IOD @ 8% p.a. (Ridhi drew ₹15,000 in two half-yearly instalments); Adit loan ₹5,000.<br>• <b>Discrepancy:</b> Inventory recorded at ₹10,000 instead of ₹4,000 realisable value; profit ₹50,000.<br>• <b>Required:</b> (i) Adjusting & closing entries for Drawings, IOD, IOC, and Adit's Loan A/c; (ii) Single rectifying entry if divisible profit was split 2:1:2 instead of 2:2:1.",
     "answer": "Rectifying entry: Adit's Capital Dr ₹7,060 To Ridhi's Capital ₹7,060."
   },
   {
@@ -10074,7 +10074,7 @@
     "paper": "ISC 2025 Specimen",
     "qNum": "10(i)",
     "marks": 10,
-    "question": "Hero Ltd. issued 10,000 shares @ ₹25 (applied 11,100). Vimal, Mohan, Vineet pro-rata; 500 forfeited shares reissued @ ₹20. Pass journal entries.",
+    "question": "<b>Issue of Shares — Pro-Rata & Forfeiture (Study Breakdown)</b><br>• <b>Issue:</b> Hero Ltd. offered 10,000 shares of ₹25 each (App ₹5, Allot ₹10, Call ₹10); received applications for 11,100 shares.<br>• <b>Special applicants:</b> Vimal (1,200 applied → 600 allotted), Mohan (1,000 applied, ₹25,000 paid → 500 allotted), Vineet (1,500 applied; unpaid call).<br>• <b>Adjustment & Reissue:</b> Surplus applied to allotment & call (excess refunded); Vineet's shares forfeited; 500 reissued @ ₹20 fully paid.<br>• <b>Required:</b> Journal entries in the books of Hero Ltd.",
     "answer": "Capital Reserve = ₹5,000."
   },
   {
@@ -10087,7 +10087,7 @@
     "paper": "ISC 2025 Specimen",
     "qNum": "10(ii)",
     "marks": 10,
-    "question": "Stem Ltd. pro-rata 3:2 (80,000 allotted). Rehan applied 3,000; 1,500 reissued @ ₹13. Answer (i)–(v).",
+    "question": "<b>Issue of Shares — Ledger Extracts & Pro-Rata (Study Breakdown)</b><br>• <b>Issue:</b> Stem Ltd. allotted 80,000 equity shares of ₹10 each on pro-rata 3:2 (applied:allotted).<br>• <b>Ledger extracts:</b> Cash Book App ₹4,80,000; Share Capital Allotment ₹4,00,000; Calls-in-Arrears ₹6,000.<br>• <b>Default & Reissue:</b> Rehan (3,000 applied) missed allotment & call; 1,500 forfeited shares reissued @ ₹13.<br>• <b>Required:</b> (i) Shares applied, (ii) Application/share, (iii) Final call/share, (iv) Allotment cash received, (v) Forfeiture & reissue entries.",
     "answer": "(i) 1,20,000 shares. (ii) ₹4. (iii) ₹1. (iv) ₹2,34,000. (v) Capital Reserve = ₹9,000."
   },
   {
@@ -10191,7 +10191,7 @@
     "paper": "ISC 2025 Specimen",
     "qNum": "13(ii)",
     "marks": 6,
-    "question": "Cash Flow Statement of Ronald Ltd. (2023-24): Opening Cash ₹50,000 → Closing Cash ₹2,80,000.",
+    "question": "<b>Cash Flow Statement — Ronald Ltd. (2023-24)</b><br><table><tr><th>Item</th><th>31.03.2023 (₹)</th><th>31.03.2024 (₹)</th></tr><tr><td>Share Capital</td><td>6,00,000</td><td>6,00,000</td></tr><tr><td>Statement of P&L</td><td>(60,000)</td><td>80,000</td></tr><tr><td>Long-Term Borrowings</td><td>1,50,000</td><td>1,00,000</td></tr><tr><td>Bank Overdraft</td><td>28,000</td><td>15,000</td></tr><tr><td>Provision for Tax</td><td>22,000</td><td>1,75,000</td></tr><tr><td>Plant & Machinery</td><td>6,40,000</td><td>5,50,000</td></tr><tr><td>7% Debentures (Violet Ltd.)</td><td>50,000</td><td>1,40,000</td></tr><tr><td>Cash at Bank</td><td>50,000</td><td>2,80,000</td></tr></table>• <b>Notes:</b> Violet Ltd. debentures bought 31 Mar 2024; Tax paid ₹20,000; Interest due & paid ₹25,000.<br>• <b>Required:</b> Prepare Cash Flow Statement as per AS-3.",
     "answer": "CFO ₹2,38,500; CFI ₹(86,500); CFF ₹78,000; Net increase ₹2,30,000."
   },
   {
@@ -10906,7 +10906,7 @@
     "paper": "ISC CFQ 2024",
     "qNum": "66",
     "marks": 10,
-    "question": "Computer Ltd. issued 1,00,000 shares @ ₹10 (App ₹3, Allot ₹3; excess app ₹60k refunded; Allotment Calls-in-Arrears ₹1,500). Complete ledger accounts and pass journal entries.",
+    "question": "<b>Issue of Shares — Ledger Completion (Computer Ltd.)</b><br>• <b>Issue:</b> 1,00,000 equity shares of ₹10 at par (App ₹3, Allot ₹3; final call not yet made). Excess refunded ₹60,000.<br><table><tr><th>Account</th><th>Debit / Credit Summary</th></tr><tr><td>Share Application A/c</td><td>By Bank ₹3,60,000 | To Capital ₹3,00,000, To Bank ₹60,000</td></tr><tr><td>Share Allotment A/c</td><td>To Capital ₹3,00,000 | By Bank ₹2,98,500, By Arrears ₹1,500</td></tr><tr><td>Calls-in-Arrears A/c</td><td>Balance ₹1,500 (500 shares)</td></tr></table>• <b>Required:</b> Complete the ledger accounts and pass journal entries.",
     "answer": "Application received on 1,20,000 shares (₹3,60,000); refunded ₹60,000. Allotment received ₹2,98,500; arrears on 500 shares = ₹1,500."
   },
   {
@@ -10919,7 +10919,7 @@
     "paper": "ISC CFQ 2024",
     "qNum": "67",
     "marks": 10,
-    "question": "Sargam Ltd. issued 10,000 shares @ ₹10 (App ₹2, Allot ₹3, First Call ₹2; final call uncalled). Cash Book extract: App ₹30k (refund ₹10k), Allot ₹28.5k, First Call ₹18.4k, Reissue ₹3k.\nPass journal entries and prepare Calls-in-Arrears A/c.",
+    "question": "<b>Issue of Shares — Cash Book Extract (Sargam Ltd.)</b><br>• <b>Issue:</b> 10,000 equity shares of ₹10 (App ₹2, Allot ₹3, First Call ₹2; final call uncalled). Excess refunded ₹10,000.<br>• <b>Cash Book Receipts:</b> Application ₹30,000; Allotment ₹28,500; First Call ₹18,400; Reissue ₹3,000.<br>• <b>Forfeiture:</b> Shares with arrears on both allotment & first call forfeited and reissued immediately.<br>• <b>Required:</b> Pass journal entries (incl. bank) and prepare Calls-in-Arrears A/c.",
     "answer": "500 shares defaulted on both allotment & first call → forfeited (₹1,000) and reissued @ ₹6 (discount ₹500). Capital Reserve = ₹500; Calls-in-Arrears closing = ₹600."
   },
   {
