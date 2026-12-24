@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <meta name="theme-color" content="#121417" />
-<meta name="app-version" content="2026.12.24.1" />
+<meta name="app-version" content="2026.12.24.2" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
@@ -95,6 +95,78 @@
     margin: 0 auto;
     padding: 14px 14px calc(var(--nav-h) + 28px);
   }
+  .rev-shell {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 14px 14px 40px;
+  }
+
+  /* Launcher Screen */
+  .launcher-screen {
+    min-height: 100vh;
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 32px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+  }
+  .launcher-head {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  .launcher-head h1 {
+    margin: 0 0 6px;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .launcher-head p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+  .launcher-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .launcher-btn {
+    width: 100%;
+    padding: 18px 18px;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+  .launcher-btn.primary {
+    background: var(--accent);
+    color: var(--accent-text);
+  }
+  .launcher-btn.secondary {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .launcher-btn-title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .launcher-btn-sub {
+    font-size: 12.5px;
+    opacity: 0.78;
+    margin-top: 2px;
+  }
+  .launcher-arrow {
+    font-size: 19px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
 
   /* Header */
   .topbar {
@@ -103,6 +175,26 @@
     justify-content: space-between;
     padding: 6px 2px 12px;
     gap: 10px;
+  }
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+  .icon-back-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    flex-shrink: 0;
   }
   .brand { display: flex; flex-direction: column; min-width: 0; }
   .brand h1 {
@@ -125,6 +217,7 @@
     border: 1px solid var(--border);
     color: var(--text-muted);
     white-space: nowrap;
+    flex-shrink: 0;
   }
   .sync-pill.online { color: var(--strong); border-color: rgba(22,163,74,0.35); }
   .sync-pill.syncing { color: var(--okay); }
@@ -393,6 +486,75 @@
     border-top: 1px dashed var(--border);
     font-size: 11.5px;
     color: var(--text-subtle);
+  }
+
+  /* Revision Questions */
+  .rev-topic-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 13px;
+    margin-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 11px;
+    box-shadow: var(--shadow);
+  }
+  .q-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 9px;
+  }
+  .q-body {
+    font-size: 14px;
+    line-height: 1.5;
+    word-break: break-word;
+  }
+  .q-body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 9px 0;
+    font-size: 12.5px;
+    overflow-x: auto;
+    display: block;
+  }
+  .q-body th, .q-body td {
+    border: 1px solid var(--border);
+    padding: 6px 8px;
+    text-align: left;
+  }
+  .q-body th {
+    background: var(--surface-2);
+    font-weight: 700;
+  }
+  .q-svg {
+    margin: 10px 0 4px;
+    padding: 8px;
+    background: var(--surface-2);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+  }
+  .q-ans {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: var(--strong-bg);
+    border: 1px solid rgba(22,163,74,0.28);
+    border-radius: var(--radius-sm);
+    font-size: 13.5px;
+    line-height: 1.48;
+    word-break: break-word;
   }
 
   /* Schedule / Daily Plan */
@@ -685,13 +847,70 @@
   </div>
 </div>
 
+<!-- ==================== LAUNCHER / HOME PAGE ==================== -->
+<div id="launcherScreen" class="launcher-screen hidden">
+  <div class="launcher-head">
+    <h1>ISC Tracker</h1>
+    <p id="launcherSubtitle">Class XII · Board Exam: 10 Feb 2027</p>
+  </div>
+  <div class="launcher-actions">
+    <button class="launcher-btn primary" id="goTrackerBtn">
+      <div>
+        <div class="launcher-btn-title">Track Syllabus</div>
+        <div class="launcher-btn-sub">Plan, syllabus, logs & mistakes</div>
+      </div>
+      <span class="launcher-arrow">→</span>
+    </button>
+    <button class="launcher-btn secondary" id="goRevisionBtn">
+      <div>
+        <div class="launcher-btn-title">Revision</div>
+        <div class="launcher-btn-sub" id="launcherStrongCount">Strong topics · PYQ, Specimen & CFQ</div>
+      </div>
+      <span class="launcher-arrow">→</span>
+    </button>
+  </div>
+</div>
+
+<!-- ==================== REVISION SCREEN ==================== -->
+<div id="revisionScreen" class="hidden">
+  <div class="rev-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-back-btn" id="revBackBtn" aria-label="Back">←</button>
+        <div class="brand">
+          <h1 id="revTitle">Revision</h1>
+          <span id="revSubtitle">Strong topics only</span>
+        </div>
+      </div>
+      <span class="badge badge-neutral" id="revQCountBadge">0 Qs</span>
+    </header>
+
+    <div id="revSubjSwitcher" class="subj-switcher hidden">
+      <button class="subj-btn active" data-rsubj="maths">Mathematics</button>
+      <button class="subj-btn" data-rsubj="accounts">Accountancy</button>
+    </div>
+
+    <div class="chip-row" id="revSourceRow" style="margin-bottom:12px;">
+      <button class="chip active" data-rsrc="all">All</button>
+      <button class="chip" data-rsrc="pyq">PYQ</button>
+      <button class="chip" data-rsrc="specimen">Specimen</button>
+      <button class="chip" data-rsrc="cfq">CFQ</button>
+    </div>
+
+    <div id="revContent"></div>
+  </div>
+</div>
+
 <!-- ==================== MAIN APP ==================== -->
 <div id="mainApp" class="hidden">
   <div class="app-shell">
     <header class="topbar">
-      <div class="brand">
-        <h1 id="appGreeting">ISC 2027 Tracker</h1>
-        <span id="appSubtitle">Board Exam: 10 Feb 2027</span>
+      <div class="topbar-left">
+        <button class="icon-back-btn" id="trackerHomeBtn" aria-label="Home">←</button>
+        <div class="brand">
+          <h1 id="appGreeting">ISC 2027 Tracker</h1>
+          <span id="appSubtitle">Board Exam: 10 Feb 2027</span>
+        </div>
       </div>
       <div class="sync-pill" id="syncPill">Local</div>
     </header>
@@ -1205,6 +1424,7 @@ const BOARD_DATE = "2027-02-10";
 const MAX_COMBINED_DAILY_HRS = 16.0;
 const SCORE_MAP = { untouched: 0.0, weak: 0.25, okay: 0.65, strong: 1.0 };
 const EFFORT_MULT = { untouched: 1.0, weak: 1.0, okay: 0.5, strong: 0.0 };
+const APP_VERSION = "2026.12.24.2";
 
 /* ==================== STATE ==================== */
 let authMode = "login";
@@ -1219,6 +1439,15 @@ let obSteps = [];
 let obIdx = 0;
 let modalContext = null;
 let saveTimer = null;
+
+// Revision state
+let questionBank = null;
+let qBankLoading = false;
+let qBankError = null;
+let revSubject = "maths";
+let revSource = "all";
+let revSelectedSub = null; // null = topic list, object = { chId, subId, chTitle, subTitle }
+let revRevealed = new Set();
 
 function todayISO() {
   const d = new Date();
@@ -1286,7 +1515,6 @@ function normalizeData(d) {
       if (d.subjects[s]) out.subjects[s] = normalizeSubjectState(s, d.subjects[s]);
     }
   } else {
-    // Legacy v1/v2 Maths-only schema migration
     out.subjects.maths = normalizeSubjectState("maths", {
       targetDate: d.targetDate,
       chapterOrder: d.chapterOrder,
@@ -1347,6 +1575,16 @@ function formatShortDate(dateStr) {
 
 function escapeHtml(str) {
   return String(str).replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s]));
+}
+
+/* Safely formats question text while preserving HTML tables & simple inline tags from questions.json */
+function formatQuestionHtml(str) {
+  const raw = String(str || "");
+  const parts = raw.split(/(<\/?(?:table|thead|tbody|tr|th|td|b|strong|i|em|br)\b[^>]*>)/gi);
+  return parts.map((p, idx) => {
+    if (idx % 2 === 1) return p; // safe structural tag
+    return escapeHtml(p).replace(/\n/g, "<br>");
+  }).join("");
 }
 
 function applyTheme(theme) {
@@ -1450,6 +1688,35 @@ function ensureValidActiveSubject() {
   if (!userData.enabledSubjects.includes(activeSubject)) {
     activeSubject = userData.enabledSubjects[0];
   }
+  if (!userData.enabledSubjects.includes(revSubject)) {
+    revSubject = userData.enabledSubjects[0];
+  }
+}
+
+function getStrongSubtopics(subj) {
+  const st = getSubjState(subj);
+  const res = [];
+  for (const chId of st.chapterOrder) {
+    const ch = getChapterById(subj, chId);
+    if (!ch) continue;
+    const strongSubs = ch.subtopics.filter(s => getRating(subj, s.id) === "strong");
+    if (strongSubs.length) {
+      res.push({ ch, subs: strongSubs });
+    }
+  }
+  return res;
+}
+
+function getTotalStrongCount() {
+  let n = 0;
+  for (const s of userData.enabledSubjects) {
+    for (const ch of SYLLABUSES[s]) {
+      for (const sub of ch.subtopics) {
+        if (getRating(s, sub.id) === "strong") n++;
+      }
+    }
+  }
+  return n;
 }
 
 function cacheLocal() {
@@ -1476,6 +1743,244 @@ function scheduleSave(immediate = false) {
   };
   if (immediate) run();
   else saveTimer = setTimeout(run, 450);
+}
+
+/* ==================== SCREEN SWITCHING ==================== */
+function hideAllTopScreens() {
+  document.getElementById("authScreen").classList.add("hidden");
+  document.getElementById("onboardingScreen").classList.add("hidden");
+  document.getElementById("launcherScreen").classList.add("hidden");
+  document.getElementById("revisionScreen").classList.add("hidden");
+  document.getElementById("mainApp").classList.add("hidden");
+}
+
+function openLauncher() {
+  ensureValidActiveSubject();
+  hideAllTopScreens();
+  applyTheme(userData.theme);
+  const strongTotal = getTotalStrongCount();
+  const names = userData.enabledSubjects.map(s => SUBJECT_META[s].name).join(" & ");
+  document.getElementById("launcherSubtitle").textContent = `${names} · ${Math.max(0, daysBetween(todayISO(), BOARD_DATE))} days to 10 Feb 2027`;
+  document.getElementById("launcherStrongCount").textContent = strongTotal
+    ? `${strongTotal} strong topic${strongTotal === 1 ? "" : "s"} ready · PYQ, Specimen & CFQ`
+    : `Mark topics Strong to revise · PYQ, Specimen & CFQ`;
+  document.getElementById("launcherScreen").classList.remove("hidden");
+  window.scrollTo({ top: 0 });
+}
+
+document.getElementById("goTrackerBtn").onclick = () => openMainApp();
+document.getElementById("goRevisionBtn").onclick = () => openRevision();
+document.getElementById("trackerHomeBtn").onclick = () => openLauncher();
+document.getElementById("revBackBtn").onclick = () => {
+  if (revSelectedSub) {
+    revSelectedSub = null;
+    renderRevision();
+  } else {
+    openLauncher();
+  }
+};
+
+/* ==================== REVISION ENGINE ==================== */
+async function loadQuestionBank() {
+  if (questionBank) return;
+  if (qBankLoading) return;
+  qBankLoading = true;
+  qBankError = null;
+  try {
+    const res = await fetch(`./questions.json?v=${APP_VERSION}`, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (!Array.isArray(data)) throw new Error("Invalid questions.json format");
+    questionBank = data;
+  } catch (e) {
+    console.error("Failed to load questions.json:", e);
+    qBankError = "Could not load questions.json. Make sure it is uploaded in the same folder as index.html.";
+  } finally {
+    qBankLoading = false;
+  }
+}
+
+async function openRevision() {
+  ensureValidActiveSubject();
+  hideAllTopScreens();
+  applyTheme(userData.theme);
+  document.getElementById("revisionScreen").classList.remove("hidden");
+  revSelectedSub = null;
+  renderRevision();
+  if (!questionBank && !qBankLoading) {
+    await loadQuestionBank();
+    renderRevision();
+  }
+}
+
+document.querySelectorAll("#revSubjSwitcher .subj-btn").forEach(btn => {
+  btn.onclick = () => {
+    revSubject = btn.dataset.rsubj;
+    revSelectedSub = null;
+    renderRevision();
+  };
+});
+
+document.querySelectorAll("#revSourceRow .chip").forEach(chip => {
+  chip.onclick = () => {
+    revSource = chip.dataset.rsrc;
+    document.querySelectorAll("#revSourceRow .chip").forEach(c => c.classList.toggle("active", c === chip));
+    renderRevision();
+  };
+});
+
+function sourceLabel(src) {
+  if (src === "pyq") return "PYQ";
+  if (src === "specimen") return "Specimen";
+  if (src === "cfq") return "CFQ";
+  return src;
+}
+
+function renderRevision() {
+  const showSw = !revSelectedSub && userData.enabledSubjects.length > 1;
+  const sw = document.getElementById("revSubjSwitcher");
+  sw.classList.toggle("hidden", !showSw);
+  sw.querySelectorAll(".subj-btn").forEach(b => b.classList.toggle("active", b.dataset.rsubj === revSubject));
+
+  const titleEl = document.getElementById("revTitle");
+  const subEl = document.getElementById("revSubtitle");
+  const countBadge = document.getElementById("revQCountBadge");
+  const box = document.getElementById("revContent");
+
+  if (qBankLoading) {
+    box.innerHTML = `<div class="card muted" style="text-align:center; padding:24px 14px;">Loading question bank...</div>`;
+    countBadge.textContent = "...";
+    return;
+  }
+
+  if (qBankError) {
+    box.innerHTML = `
+      <div class="card" style="text-align:center;">
+        <div style="font-weight:700; margin-bottom:6px;">Questions Not Loaded</div>
+        <p class="muted" style="margin:0 0 12px;">${escapeHtml(qBankError)}</p>
+        <button class="btn btn-secondary btn-sm" id="revRetryBtn">Retry</button>
+      </div>
+    `;
+    box.querySelector("#revRetryBtn").onclick = async () => {
+      await loadQuestionBank();
+      renderRevision();
+    };
+    countBadge.textContent = "0 Qs";
+    return;
+  }
+
+  const bank = questionBank || [];
+
+  // View 2: Questions for a selected Strong subtopic
+  if (revSelectedSub) {
+    const { chId, subId, chTitle, subTitle } = revSelectedSub;
+    titleEl.textContent = subTitle;
+    subEl.textContent = `${SUBJECT_META[revSubject].short} · ${chTitle}`;
+
+    const matches = bank.filter(q =>
+      q.subject === revSubject &&
+      q.subtopicId === subId &&
+      (revSource === "all" || q.source === revSource)
+    );
+    countBadge.textContent = `${matches.length} Q${matches.length === 1 ? "" : "s"}`;
+
+    if (!matches.length) {
+      box.innerHTML = `<div class="card muted" style="text-align:center; padding:22px 14px;">No ${revSource === "all" ? "" : sourceLabel(revSource) + " "}questions found for this topic yet.</div>`;
+      return;
+    }
+
+    box.innerHTML = matches.map((q, idx) => {
+      const open = revRevealed.has(q.id);
+      return `
+        <div class="q-card">
+          <div class="q-meta-row">
+            <span class="badge badge-neutral">${sourceLabel(q.source)}</span>
+            <span class="badge badge-neutral">${escapeHtml(q.paper || "")}${q.qNum ? " · Q" + escapeHtml(q.qNum) : ""}</span>
+            ${q.marks ? `<span class="badge badge-okay">${q.marks}m</span>` : ""}
+          </div>
+          <div class="q-body">${formatQuestionHtml(q.question)}</div>
+          ${q.svg ? `<div class="q-svg">${q.svg}</div>` : ""}
+          ${q.answer ? `
+            <div style="margin-top:11px;">
+              <button class="btn btn-secondary btn-sm" data-ans="${escapeHtml(q.id)}">${open ? "Hide Answer" : "Show Answer"}</button>
+              ${open ? `<div class="q-ans">${formatQuestionHtml(q.answer)}</div>` : ""}
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }).join("");
+
+    box.querySelectorAll("[data-ans]").forEach(btn => {
+      btn.onclick = () => {
+        const id = btn.dataset.ans;
+        if (revRevealed.has(id)) revRevealed.delete(id);
+        else revRevealed.add(id);
+        renderRevision();
+      };
+    });
+    return;
+  }
+
+  // View 1: List of Strong topics/subtopics for active revision subject
+  titleEl.textContent = "Revision";
+  subEl.textContent = `${SUBJECT_META[revSubject].name} · Strong topics`;
+
+  const strongGroups = getStrongSubtopics(revSubject);
+  const allSubjMatching = bank.filter(q =>
+    q.subject === revSubject &&
+    (revSource === "all" || q.source === revSource)
+  );
+  const strongSubIds = new Set(strongGroups.flatMap(g => g.subs.map(s => s.id)));
+  const totalQsInStrong = allSubjMatching.filter(q => strongSubIds.has(q.subtopicId)).length;
+  countBadge.textContent = `${totalQsInStrong} Q${totalQsInStrong === 1 ? "" : "s"}`;
+
+  if (!strongGroups.length) {
+    box.innerHTML = `
+      <div class="card" style="text-align:center; padding:22px 14px;">
+        <div style="font-weight:700; margin-bottom:6px;">No Strong topics yet</div>
+        <p class="muted" style="margin:0 0 14px;">Mark ${SUBJECT_META[revSubject].short} subtopics as <strong>Strong</strong> in the Syllabus tracker to unlock them here.</p>
+        <button class="btn btn-primary btn-sm" id="revGoSylBtn">Open Syllabus</button>
+      </div>
+    `;
+    box.querySelector("#revGoSylBtn").onclick = () => {
+      activeSubject = revSubject;
+      openMainApp();
+      switchView("syllabus");
+    };
+    return;
+  }
+
+  box.innerHTML = strongGroups.map(({ ch, subs }) => `
+    <div class="card" style="padding:12px 12px 10px;">
+      <div class="card-title" style="margin-bottom:4px;">
+        <span>${escapeHtml(ch.title)}</span>
+        <span class="subtle">~${ch.marks}m</span>
+      </div>
+      ${subs.map(sub => {
+        const cnt = allSubjMatching.filter(q => q.subtopicId === sub.id).length;
+        return `
+          <button class="rev-topic-btn" data-revch="${ch.id}" data-revsub="${sub.id}">
+            <div style="min-width:0;">
+              <div style="font-size:13.5px; font-weight:700;">${escapeHtml(sub.title)}</div>
+              ${sub.isCFQ ? `<span class="badge badge-neutral" style="margin-top:4px;">CFQ</span>` : ""}
+            </div>
+            <span class="badge ${cnt > 0 ? "badge-strong" : "badge-neutral"}">${cnt} Q${cnt === 1 ? "" : "s"}</span>
+          </button>
+        `;
+      }).join("")}
+    </div>
+  `).join("");
+
+  box.querySelectorAll("[data-revsub]").forEach(btn => {
+    btn.onclick = () => {
+      const ch = getChapterById(revSubject, btn.dataset.revch);
+      const sub = ch?.subtopics.find(x => x.id === btn.dataset.revsub);
+      if (!ch || !sub) return;
+      revSelectedSub = { chId: ch.id, subId: sub.id, chTitle: ch.title, subTitle: sub.title };
+      window.scrollTo({ top: 0 });
+      renderRevision();
+    };
+  });
 }
 
 /* ==================== AUTH ==================== */
@@ -1541,7 +2046,7 @@ document.getElementById("authSubmitBtn").onclick = async () => {
       ensureValidActiveSubject();
       cacheLocal();
       applyTheme(userData.theme);
-      if (userData.onboardingDone) openMainApp();
+      if (userData.onboardingDone) openLauncher();
       else openOnboarding();
     }
   } catch (e) {
@@ -1563,8 +2068,7 @@ function buildObSteps() {
 }
 
 function openOnboarding() {
-  document.getElementById("authScreen").classList.add("hidden");
-  document.getElementById("mainApp").classList.add("hidden");
+  hideAllTopScreens();
   document.getElementById("onboardingScreen").classList.remove("hidden");
   applyTheme(userData.theme);
   obSteps = buildObSteps();
@@ -1612,7 +2116,6 @@ function renderObStep() {
         }
         if (has) userData.enabledSubjects = userData.enabledSubjects.filter(x => x !== s);
         else userData.enabledSubjects.push(s);
-        // keep deterministic order maths then accounts
         userData.enabledSubjects.sort((a,b) => (a === "maths" ? -1 : 1));
         renderObStep();
       };
@@ -1721,7 +2224,7 @@ function advanceOb() {
     ensureValidActiveSubject();
     userData.onboardingDone = true;
     scheduleSave(true);
-    openMainApp();
+    openLauncher();
   }
 }
 
@@ -1747,7 +2250,6 @@ function renderOrderList(container, subj, onChange) {
     `;
   }).join("");
 
-  // Keep existing arrow button behavior
   container.querySelectorAll(".arrow-btn").forEach(btn => {
     btn.onclick = () => {
       const idx = Number(btn.dataset.idx);
@@ -1759,7 +2261,6 @@ function renderOrderList(container, subj, onChange) {
     };
   });
 
-  // Long-press drag-and-drop (works smoothly on mobile touch & desktop mouse)
   let dragItem = null;
   let ghost = null;
   let holdTimer = null;
@@ -1879,7 +2380,6 @@ function renderOrderList(container, subj, onChange) {
     });
   });
 
-  // Clean up old document listeners if re-rendered
   if (renderOrderList._cleanup) renderOrderList._cleanup();
 
   const onMove = e => {
@@ -1923,8 +2423,7 @@ function renderOrderList(container, subj, onChange) {
 /* ==================== MAIN APP & NAV ==================== */
 function openMainApp() {
   ensureValidActiveSubject();
-  document.getElementById("authScreen").classList.add("hidden");
-  document.getElementById("onboardingScreen").classList.add("hidden");
+  hideAllTopScreens();
   document.getElementById("mainApp").classList.remove("hidden");
   applyTheme(userData.theme);
   const name = userData.displayName?.trim() || userData.username;
@@ -2049,7 +2548,6 @@ function ensureDailySnapshot(schedules, forceRefresh = false) {
     userData.dailySnapshot = { date: today, tasksBySubj };
     scheduleSave();
   } else {
-    // Ensure newly enabled subjects also get today's snapshot without touching existing ones
     let updated = false;
     for (const s of active) {
       if (!userData.dailySnapshot.tasksBySubj[s]) {
@@ -2093,7 +2591,6 @@ function renderHome() {
   const active = userData.enabledSubjects;
   document.getElementById("cdBoardDays").textContent = Math.max(0, daysBetween(today, BOARD_DATE));
 
-  // Clamp any date that violates combined 16h/day ceiling
   let totalRemAll = 0;
   let totalDailyAll = 0;
   const schedules = {};
@@ -2108,7 +2605,6 @@ function renderHome() {
   document.getElementById("projDailyHrs").textContent = `${totalDailyAll.toFixed(1)} hrs/d`;
   document.getElementById("projRemHrs").textContent = `${totalRemAll.toFixed(1)} hrs left`;
 
-  // Feasibility thresholds: 1 subject <=6 comfortable, 2 subjects <=8 comfortable
   const comf = active.length > 1 ? 8.0 : 6.0;
   const over = active.length > 1 ? 10.0 : 8.0;
   const fb = document.getElementById("feasibilityBadge");
@@ -2116,7 +2612,6 @@ function renderHome() {
   else if (totalDailyAll > comf) { fb.className = "badge badge-okay"; fb.textContent = "Slightly Overloaded"; }
   else { fb.className = "badge badge-strong"; fb.textContent = "Comfortable"; }
 
-  // Slim per-subject readiness bars
   document.getElementById("readinessBars").innerHTML = active.map(s => {
     const rd = getSubjectReadiness(s);
     return `
@@ -2132,7 +2627,6 @@ function renderHome() {
     `;
   }).join("");
 
-  // Separate target date pickers
   const dpBox = document.getElementById("targetDatePickers");
   dpBox.innerHTML = active.map(s => {
     const minD = getMinValidDateForSubject(s);
@@ -2167,15 +2661,12 @@ function renderHome() {
     };
   });
 
-  // Plan filter chips only if >1 subject
   const pfRow = document.getElementById("planFilterRow");
   pfRow.classList.toggle("hidden", active.length <= 1);
   if (active.length === 1) planFilter = "all";
 
-  // Lock today's snapshot so completing tasks shrinks today instead of refilling
   ensureDailySnapshot(schedules, false);
 
-  // Merge all dates (today uses locked snapshot; future days come from live schedule)
   const allDatesSet = new Set();
   for (const s of active) {
     if (planFilter !== "all" && planFilter !== s) continue;
@@ -2620,14 +3111,12 @@ document.getElementById("logoutBtn").onclick = () => {
   localStorage.removeItem("isc_maths_session");
   currentUser = null;
   userData = null;
-  document.getElementById("mainApp").classList.add("hidden");
+  hideAllTopScreens();
   document.getElementById("authScreen").classList.remove("hidden");
   document.getElementById("authPass").value = "";
 };
 
 /* ==================== AUTO UPDATE CHECK ==================== */
-const APP_VERSION = "2026.12.24.1";
-
 async function checkForAppUpdate() {
   if (!navigator.onLine || location.protocol === "file:") return;
   try {
@@ -2663,7 +3152,7 @@ document.addEventListener("visibilitychange", () => {
     userData = normalizeData(JSON.parse(localRaw));
     ensureValidActiveSubject();
     applyTheme(userData.theme);
-    if (userData.onboardingDone) openMainApp();
+    if (userData.onboardingDone) openLauncher();
     else openOnboarding();
   }
   if (db) {
@@ -2677,7 +3166,7 @@ document.addEventListener("visibilitychange", () => {
           ensureValidActiveSubject();
           cacheLocal();
           applyTheme(userData.theme);
-          if (userData.onboardingDone) openMainApp();
+          if (userData.onboardingDone) openLauncher();
           else openOnboarding();
         }
       }
