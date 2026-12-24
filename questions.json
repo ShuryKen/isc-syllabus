@@ -6578,7 +6578,7 @@
     "qNum": "1(vi)",
     "marks": 1,
     "question": "Rohit and Ali were partners in a firm. At the time of dissolution, Rohit paid realisation expense of ₹5,000, while it had to be borne by Ali.\nHow was the above transaction recorded in the books of the firm on the date of dissolution?",
-    "answer": "Ali's Capital A/c Dr. ₹5,000 To Rohit's Capital A/c ₹5,000."
+    "answer": "<b>Answer:</b> Ali's Capital A/c Dr. ₹5,000 To Rohit's Capital A/c ₹5,000. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_pyq2026ie_1_vii",
@@ -6617,7 +6617,7 @@
     "qNum": "1(ix)",
     "marks": 1,
     "question": "Jewar Ltd. borrowed ₹5,00,000 from Promising Bank on 1st October, 2024 and issued 5,500, 8% Debentures of ₹100 each as collateral security.\nPass the journal entry to record the loan taken from Promising Bank.",
-    "answer": "Bank A/c Dr. ₹5,00,000 To Bank Loan A/c ₹5,00,000."
+    "answer": "<b>Answer:</b> Bank A/c Dr. ₹5,00,000 To Bank Loan A/c ₹5,00,000. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_pyq2026ie_1_x",
@@ -6786,7 +6786,7 @@
     "qNum": "9(ii)",
     "marks": 10,
     "question": "JK Ltd. issued 75,000 Equity Shares of ₹10 each at ₹3 premium: Application ₹4, Allotment ₹7 (incl. premium), First & Final Call ₹2. Applications received for 95,000 shares; 15,000 rejected, rest allotted pro-rata (80,000:75,000 = 16:15). Sara (applicant for 800 shares) failed to pay Allotment & Call. Her shares were forfeited; 50% re-issued at ₹7 fully paid.\nPass: (i) Journal entries, (ii) Share Forfeiture A/c.",
-    "answer": "Sara allotted = 750 shares. Excess app = 50 × ₹4 = ₹200 adjusted on allotment. Forfeited amount = 750 × ₹4 + ₹200 = ₹3,200. Reissued 375 shares at ₹3 discount (₹1,125). Capital Reserve = (3,200/2) − 1,125 = ₹475. Closing Share Forfeiture balance = ₹1,600."
+    "answer": "<b>Working Notes:</b><br>• Sara (800 applied → 750 allotted): Excess app = 50 × ₹4 = ₹200; Forfeited = ₹3,200.<br>• Reissued 375 shares @ ₹7 (discount ₹3/share = ₹1,125); Capital Reserve = ₹1,600 − ₹1,125 = ₹475.<br><b>Journal Entries:</b><br>1. Bank A/c Dr. ₹3,80,000 To Share Application A/c ₹3,80,000<br>2. Share Application A/c Dr. ₹3,80,000 To Share Capital A/c ₹3,00,000; To Share Allotment A/c ₹20,000; To Bank A/c ₹60,000<br>3. Share Allotment A/c Dr. ₹5,25,000 To Share Capital A/c ₹3,00,000; To Securities Premium A/c ₹2,25,000<br>4. Bank A/c Dr. / Calls-in-Arrears A/c Dr. To Share Allotment A/c<br>5. First & Final Call A/c Dr. ₹1,50,000 To Share Capital A/c ₹1,50,000<br>6. Share Capital A/c Dr. ₹7,500; Securities Premium A/c Dr. ₹2,050 To Calls-in-Arrears A/c; To Share Forfeiture A/c ₹3,200<br>7. Bank A/c Dr. ₹2,625; Share Forfeiture A/c Dr. ₹1,125 To Share Capital A/c ₹3,750<br>8. Share Forfeiture A/c Dr. ₹475 To Capital Reserve A/c ₹475."
   },
   {
     "id": "a_pyq2026ie_10_i",
@@ -6838,7 +6838,7 @@
     "qNum": "11(ii)",
     "marks": 1,
     "question": "In a company's balance sheet, reduction in the value of Marketable Securities will be considered a component of:\n(a) Cash equivalent\n(b) Investing Activity\n(c) Financing Activity\n(d) Operating Activity",
-    "answer": "(a) Cash equivalent (per AS-3)."
+    "answer": "<b>Answer:</b> (a) Cash equivalent (per AS-3). <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_pyq2026ie_11_iii",
@@ -7046,7 +7046,7 @@
     "qNum": "1(vi)",
     "marks": 1,
     "question": "On dissolution, Ronald (a partner) settled creditors of ₹55,000 at ₹51,000. Creditors had been transferred to Realisation A/c at book value.\nPass the journal entry for settling the liability.",
-    "answer": "Realisation A/c Dr. ₹51,000 To Ronald's Capital A/c ₹51,000."
+    "answer": "<b>Answer:</b> Realisation A/c Dr. ₹51,000 To Ronald's Capital A/c ₹51,000. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_pyq2025ie_1_vii",
@@ -7085,7 +7085,7 @@
     "qNum": "1(ix)",
     "marks": 1,
     "question": "Ronit and Sohail dissolved their firm on 31st March, 2024. The Balance Sheet showed a loan of ₹12,000 taken by Ronit from the firm.\nGive the journal entry to close this Loan Account.",
-    "answer": "Ronit's Capital A/c Dr. ₹12,000 To Loan to Ronit A/c ₹12,000."
+    "answer": "<b>Answer:</b> Ronit's Capital A/c Dr. ₹12,000 To Loan to Ronit A/c ₹12,000. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_pyq2025ie_1_x",
@@ -7254,7 +7254,7 @@
     "qNum": "9(ii)",
     "marks": 10,
     "question": "Regal Ltd. (authorised: 1,00,000 shares @ ₹10) issued 70,000 shares at ₹2 premium (App ₹2, Allot ₹4 incl. premium, First Call ₹3, balance later). Applications received for 1,00,000; excess refunded. One holder of 2,000 shares failed to pay Allotment & First Call. Another holder of 1,000 shares paid the entire amount due up to second & final call. 2,000 shares forfeited after first call; 1,500 reissued @ ₹11 fully paid.\nPass: (i) Journal entries, (ii) Calls-in-Advance A/c.",
-    "answer": "Calls-in-Advance on 1,000 shares = 1,000 × (₹3 + ₹3) = ₹6,000 (₹3,000 adjusted on First Call, ₹3,000 closing balance). Forfeited amount on 2,000 shares = ₹4,000; Capital Reserve on 1,500 reissued shares = ₹3,000 (issued at ₹1 premium)."
+    "answer": "<b>Working Notes:</b><br>• Calls-in-Advance on 1,000 shares = 1,000 × (₹3 + ₹3) = ₹6,000 (₹3,000 adjusted on First Call, ₹3,000 closing).<br>• Forfeited on 2,000 shares = ₹4,000; 1,500 reissued @ ₹11 (₹1 premium) ⇒ Capital Reserve = ₹3,000.<br><b>Journal Entries:</b><br>1. Bank A/c Dr. ₹2,00,000 To Share Application A/c ₹2,00,000 (refund ₹60,000 excess)<br>2. Share Allotment A/c Dr. ₹2,80,000 To Share Capital A/c ₹1,40,000; To Securities Premium A/c ₹1,40,000<br>3. Bank A/c Dr. (incl. advance ₹6,000) To Share Allotment A/c; To Calls-in-Advance A/c ₹6,000<br>4. First Call A/c Dr. ₹2,10,000; Calls-in-Advance A/c Dr. ₹3,000 To Share Capital A/c ₹2,10,000<br>5. Share Capital A/c Dr. ₹14,000; Securities Premium A/c Dr. ₹4,000 To Calls-in-Arrears A/c; To Share Forfeiture A/c ₹4,000<br>6. Bank A/c Dr. ₹16,500 To Share Capital A/c ₹15,000; To Securities Premium A/c ₹1,500<br>7. Share Forfeiture A/c Dr. ₹3,000 To Capital Reserve A/c ₹3,000."
   },
   {
     "id": "a_pyq2025ie_10_i",
@@ -7293,7 +7293,7 @@
     "qNum": "11(i)",
     "marks": 1,
     "question": "An investment qualifies as a cash equivalent only when it has a maturity period of ________ from the date of its acquisition.\n(a) one year or more\n(b) one month or less\n(c) three months or less\n(d) six months to one year",
-    "answer": "(c) three months or less."
+    "answer": "<b>Answer:</b> (c) three months or less. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_pyq2025ie_11_ii",
@@ -7319,7 +7319,7 @@
     "qNum": "11(iii)",
     "marks": 1,
     "question": "State whether the following would result in inflow / outflow / no flow of cash:\n(a) Bills receivable endorsed to creditors\n(b) Old equipment written off",
-    "answer": "(a) No flow of cash. (b) No flow of cash."
+    "answer": "<b>Answer:</b> (a) No flow of cash. (b) No flow of cash. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_pyq2025ie_11_iv",
@@ -7540,7 +7540,7 @@
     "qNum": "1(viii)",
     "marks": 1,
     "question": "Karma Ltd., an unlisted manufacturing company, had 30,000, 9% Debentures of ₹100 each due for redemption on 31st March, 2025.\nCalculate the amount to be invested in Debenture Redemption Investment A/c as per the Companies Act, 2013.",
-    "answer": "₹4,50,000 (15% of nominal value ₹30,00,000)."
+    "answer": "<b>Answer:</b> ₹4,50,000 (15% of nominal value ₹30,00,000). <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_pyq2026_1_ix",
@@ -7709,7 +7709,7 @@
     "qNum": "9(i)",
     "marks": 10,
     "question": "Sara Ltd. (authorised 5,00,000 shares @ ₹10) offered 1,00,000 shares at 50% premium: App ₹5, Allot ₹7 (incl. ₹5 premium), First & Final Call ₹3. Applications received for 1,50,000; 10,000 rejected & refunded, rest allotted pro-rata (14:10 = 7:5). One applicant for 7,000 shares failed to pay Allotment & Call; shares forfeited after final call. Half of the forfeited shares were re-issued at 20% discount as fully paid.\nPass necessary journal entries.",
-    "answer": "Allotted to defaulter = 5,000 shares. Excess app = 2,000 × ₹5 = ₹10,000 adjusted on allotment (capital first: 5,000×2 = ₹10,000; so ₹25,000 premium unpaid). Forfeited amount = 5,000×5 + 10,000 = ₹35,000 (₹7/share). Half (2,500) reissued at ₹8 (discount ₹2/share) ⇒ Capital Reserve = 2,500 × (7 − 2) = ₹12,500."
+    "answer": "<b>Working Notes:</b><br>• Defaulter (7,000 applied → 5,000 allotted): Excess app = 2,000 × ₹5 = ₹10,000 adjusted to Allotment.<br>• Forfeited amount = ₹35,000 (₹7/share capital paid). Reissued 2,500 shares @ ₹8 (discount ₹2/share).<br><b>Journal Entries:</b><br>1. Bank A/c Dr. ₹7,50,000 To Equity Share Application A/c ₹7,50,000<br>2. Equity Share Application A/c Dr. ₹7,50,000 To Equity Share Capital A/c ₹5,00,000; To Share Allotment A/c ₹2,00,000; To Bank A/c ₹50,000<br>3. Share Allotment A/c Dr. ₹7,00,000 To Equity Share Capital A/c ₹2,00,000; To Securities Premium A/c ₹5,00,000<br>4. Bank A/c Dr. / Calls-in-Arrears A/c Dr. To Share Allotment A/c<br>5. First & Final Call A/c Dr. ₹3,00,000 To Equity Share Capital A/c ₹3,00,000<br>6. Equity Share Capital A/c Dr. ₹50,000; Securities Premium A/c Dr. ₹25,000 To Calls-in-Arrears A/c; To Share Forfeiture A/c ₹35,000<br>7. Bank A/c Dr. ₹20,000; Share Forfeiture A/c Dr. ₹5,000 To Equity Share Capital A/c ₹25,000<br>8. Share Forfeiture A/c Dr. ₹12,500 To Capital Reserve A/c ₹12,500."
   },
   {
     "id": "a_pyq2026_9_ii",
@@ -7722,7 +7722,7 @@
     "qNum": "9(ii)",
     "marks": 10,
     "question": "Skyline Ltd. issued 20,000 shares of ₹10 each: App ₹3 (1 Jun 2024), Allot ₹2 (1 Jul 2024), First Call ₹2 (1 Sep 2024), Final Call ₹3 (1 Dec 2024). Fully subscribed. Vikram (2,000 shares) paid entire money with allotment. Interest on Calls-in-Advance @ 12% p.a.\nPrepare: (i) Journal entries for Interest on Calls-in-Advance, (ii) Share Capital A/c, (iii) Calls-in-Advance A/c.",
-    "answer": "Advance on 1 Jul = 2,000 × (2 + 3) = ₹10,000. Interest on ₹4,000 (2 mo. to 1 Sep) = ₹80; Interest on ₹6,000 (5 mo. to 1 Dec) = ₹300. Total interest = ₹380. Share Capital closing balance = ₹2,00,000."
+    "answer": "<b>Working Notes:</b><br>• Advance on 1 Jul = 2,000 × (₹2 + ₹3) = ₹10,000.<br>• Interest on ₹4,000 (2 mo. to 1 Sep @ 12%) = ₹80; Interest on ₹6,000 (5 mo. to 1 Dec @ 12%) = ₹300; Total = ₹380.<br><b>Journal Entries (Interest on Calls-in-Advance):</b><br>1. Interest on Calls-in-Advance A/c Dr. ₹380 To Bank A/c (or Sundry Shareholders' A/c) ₹380<br>2. Statement of P&L (or General Reserve) Dr. ₹380 To Interest on Calls-in-Advance A/c ₹380."
   },
   {
     "id": "a_pyq2026_10_i",
@@ -7761,7 +7761,7 @@
     "qNum": "11(i)",
     "marks": 1,
     "question": "Which one of the following ratios is NOT a part of Solvency Ratios?\n(a) Debt-Equity Ratio\n(b) Earnings Per Share\n(c) Interest Coverage Ratio\n(d) Debt to Total Assets Ratio",
-    "answer": "(b) Earnings Per Share (it is a Profitability Ratio)."
+    "answer": "<b>Answer:</b> (b) Earnings Per Share (it is a Profitability Ratio). <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_pyq2026_11_ii",
@@ -7774,7 +7774,7 @@
     "qNum": "11(ii)",
     "marks": 1,
     "question": "Bank overdraft of Asha Ltd. on 31st March, 2024 and 31st March, 2025 were ₹30,000 and ₹36,000 respectively. How will this change be shown in the Cash Flow Statement for 2024-25?\n(a) Add to Financing Activities\n(b) Add to Operating Activities\n(c) Less from Operating Activities\n(d) Less from Financing Activities",
-    "answer": "(a) Add to Financing Activities (+₹6,000)."
+    "answer": "<b>Answer:</b> (a) Add to Financing Activities (+₹6,000). <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_pyq2026_11_iii",
@@ -7800,7 +7800,7 @@
     "qNum": "11(iv)",
     "marks": 1,
     "question": "Under which activity will an increase in the value of Goodwill be recorded in a Cash Flow Statement?",
-    "answer": "Investing Activities (outflow — purchase of goodwill)."
+    "answer": "<b>Answer:</b> Investing Activities (outflow — purchase of goodwill). <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_pyq2026_11_v",
@@ -7904,7 +7904,7 @@
     "qNum": "14(iv)",
     "marks": 2,
     "question": "Bloom Hotels posts ₹357 crore revenue in FY25. EBITDA stood at ₹75.01 crore and Profit After Tax (PAT) was ₹15.20 crore.\nCalculate the Net Profit Ratio (up to 2 decimal places).",
-    "answer": "(15.20 / 357) × 100 = 4.26%."
+    "answer": "<b>Answer:</b> (15.20 / 357) × 100 = 4.26%. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_pyq2024_1_i",
@@ -7917,7 +7917,7 @@
     "qNum": "1(i)",
     "marks": 1,
     "question": "On Ajay's admission, the Balance Sheet of Nita and Rita showed Workmen Compensation Reserve of ₹80,000. Choose the correct option to record a WC claim of ₹90,000:\n(a) Revaluation A/c credited with ₹10,000.\n(b) Revaluation A/c debited with ₹10,000.\n(c) Capital A/cs of Nita & Rita debited with ₹90,000.\n(d) Capital A/cs of Nita & Rita credited with ₹90,000.",
-    "answer": "(b) The Revaluation Account to be debited with ₹10,000."
+    "answer": "<b>Answer:</b> (b) The Revaluation Account to be debited with ₹10,000. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_pyq2024_1_ii",
@@ -7943,7 +7943,7 @@
     "qNum": "1(iii)",
     "marks": 1,
     "question": "Choose the correct order of applying realised proceeds on dissolution (Section 48):\nP. Partners' loan | Q. Firm's debts | R. Balance of partners' capital | S. Surplus divided in PSR\n(a) P, Q, R, S\n(b) Q, P, S, R\n(c) S, P, Q, R\n(d) Q, P, R, S",
-    "answer": "(d) Q, P, R, S."
+    "answer": "<b>Answer:</b> (d) Q, P, R, S. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_pyq2024_1_iv",
@@ -8229,7 +8229,7 @@
     "qNum": "11(i)",
     "marks": 1,
     "question": "What is the difference between Total Assets and Current Liabilities?\n(a) Total Liabilities\n(b) Shareholders' Funds\n(c) Total Debt\n(d) Capital Employed",
-    "answer": "(d) Capital Employed."
+    "answer": "<b>Answer:</b> (d) Capital Employed. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_pyq2024_11_ii",
@@ -8242,7 +8242,7 @@
     "qNum": "11(ii)",
     "marks": 1,
     "question": "Which of the following is classified as Cash Outflow from Investing Activities?\nP. Investment in Government Securities\nQ. Investment in bank deposits (maturity 6 months)\nR. Proceeds from redemption of liquid mutual fund units\nS. Proceeds from bank deposits (<3 months maturity)\n(a) P and Q\n(b) R and S\n(c) Only P\n(d) Only R",
-    "answer": "(a) P and Q."
+    "answer": "<b>Answer:</b> (a) P and Q. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_pyq2024_11_iii",
@@ -8424,7 +8424,7 @@
     "qNum": "1(iv)",
     "marks": 1,
     "question": "Premium on Redemption of Debentures is debited to:\n(a) Debentures Account\n(b) Loss on Issue of Debentures Account\n(c) Debenture holders' Account\n(d) Debenture Application and Allotment Account",
-    "answer": "(b) Loss on Issue of Debentures Account."
+    "answer": "<b>Answer:</b> (b) Loss on Issue of Debentures Account. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_pyq2025_1_v",
@@ -8450,7 +8450,7 @@
     "qNum": "1(vi)",
     "marks": 1,
     "question": "What does a new partner acquire by contributing his share to the self-generated goodwill of the firm?",
-    "answer": "The right to share in the future profits of the firm."
+    "answer": "<b>Answer:</b> The right to share in the future profits of the firm. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_pyq2025_1_vii",
@@ -8710,7 +8710,7 @@
     "qNum": "11(ii)",
     "marks": 1,
     "question": "Tarzan Ltd. purchased 7,000, 7% Debentures of ₹100 each of Tintin Ltd. and received interest of ₹7,000. How is this presented in CFS?\nP. ₹7,00,000 outflow in Investing | Q. ₹7,00,000 outflow in Financing | R. ₹7,000 inflow in Investing | S. ₹7,000 outflow in Operating\n(a) Only P and R\n(b) Only P and S\n(c) Only P and Q\n(d) Only R and S",
-    "answer": "(a) Only P and R."
+    "answer": "<b>Answer:</b> (a) Only P and R. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_pyq2025_11_iii",
@@ -8853,7 +8853,7 @@
     "qNum": "1(i)",
     "marks": 1,
     "question": "Anil and Sunil had capitals ₹3,00,000 and ₹2,00,000 on 1st April, 2024. Goodwill (capitalisation of average profit) = ₹3,50,000; Capitalised value of average profits = ₹8,50,000; Average profits = ₹1,70,000.\nWhat is the normal commercial yield (NRR)?\n(a) 30%\n(b) 10%\n(c) 20%\n(d) 15%",
-    "answer": "(c) 20%."
+    "answer": "<b>Answer:</b> (c) 20%. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_sqp2026_1_ii",
@@ -8892,7 +8892,7 @@
     "qNum": "1(iv)",
     "marks": 1,
     "question": "Choose the correct sequence of guarantees used while preparing P&L Appropriation Account:\n(P) Guarantee given by firm to partners\n(Q) Guarantee given by a partner to firm\n(R) Guarantee given by a partner to another partner\n(a) P, Q, R\n(b) Q, P, R\n(c) R, P, Q\n(d) Q, R, P",
-    "answer": "(b) Q, P, R."
+    "answer": "<b>Answer:</b> (b) Q, P, R. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_sqp2026_1_v",
@@ -8944,7 +8944,7 @@
     "qNum": "1(viii)",
     "marks": 1,
     "question": "Enumerate two methods of redemption of debentures.",
-    "answer": "1. In lump sum (at maturity). 2. In instalments by draw of lots."
+    "answer": "<b>Answer:</b> 1. In lump sum (at maturity). 2. In instalments by draw of lots. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_sqp2026_1_ix",
@@ -9165,7 +9165,7 @@
     "qNum": "11(i)",
     "marks": 1,
     "question": "Belrise Industries raises ₹2,150 crore equity to partly repay debt. Which ratios are impacted?\nP. Debt to Equity | Q. Inventory Turnover | R. Trade Receivable Turnover | S. Interest Coverage\n(a) Only P\n(b) Only Q and R\n(c) Only R and S\n(d) Only P and S",
-    "answer": "(d) Only P and S."
+    "answer": "<b>Answer:</b> (d) Only P and S. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_sqp2026_11_ii",
@@ -9178,7 +9178,7 @@
     "qNum": "11(ii)",
     "marks": 1,
     "question": "Equity share capital of Royal Ltd. increased from ₹40,00,000 to ₹50,00,000. The percentage change is:\n(a) 25%\n(b) 33.33%\n(c) 20%\n(d) 40%",
-    "answer": "(a) 25%."
+    "answer": "<b>Answer:</b> (a) 25%. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_sqp2026_11_iii",
@@ -9191,7 +9191,7 @@
     "qNum": "11(iii)",
     "marks": 1,
     "question": "State whether interest received on calls-in-arrears is Operating, Investing, or Financing activity.",
-    "answer": "Financing Activity."
+    "answer": "<b>Answer:</b> Financing Activity. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_sqp2026_11_iv",
@@ -9282,7 +9282,7 @@
     "qNum": "13(iv)",
     "marks": 2,
     "question": "Quick Ratio is 2:1. State whether it will improve, reduce, or not change for:\n(a) Bills receivable discounted dishonoured on due date.\n(b) Debentures issued for purchase of Plant & Machinery.",
-    "answer": "(a) No change. (b) No change."
+    "answer": "<b>Answer:</b> (a) No change. (b) No change. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_sqp2026_14_i",
@@ -9633,7 +9633,7 @@
     "qNum": "11(i)",
     "marks": 1,
     "question": "Unilever raises prices to offset input costs. Which ratio is being repaired?\n(a) Debt-Equity Ratio\n(b) Trade Receivables Ratio\n(c) Gross Margin / Operating Margin\n(d) Inventory Turnover Ratio",
-    "answer": "(c) Gross margin / profitability ratio."
+    "answer": "<b>Answer:</b> (c) Gross margin / profitability ratio. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_sqp2024_11_ii",
@@ -9646,7 +9646,7 @@
     "qNum": "11(ii)",
     "marks": 1,
     "question": "Which item is added to Net Profit to get Net Profit before Tax?\n(a) Sale of P&M\n(b) Interest received\n(c) Increase in Trade Payables\n(d) Increase in General Reserve",
-    "answer": "(d) Increase in General Reserve."
+    "answer": "<b>Answer:</b> (d) Increase in General Reserve. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_sqp2024_11_iii",
@@ -9659,7 +9659,7 @@
     "qNum": "11(iii)",
     "marks": 1,
     "question": "Sunshine Ltd. (CA ₹2,00,000, CL ₹2,50,000) dishonours Bills Payable of ₹30,000. Find revised Current Ratio.",
-    "answer": "Revised CL = ₹2,80,000 ⇒ 2,00,000 / 2,80,000 = 0.71:1."
+    "answer": "<b>Answer:</b> Revised CL = ₹2,80,000 ⇒ 2,00,000 / 2,80,000 = 0.71:1. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_sqp2024_11_iv",
@@ -9685,7 +9685,7 @@
     "qNum": "11(v)",
     "marks": 1,
     "question": "State whether accrued interest on investments is inflow, outflow, or no flow of cash.",
-    "answer": "No flow of cash."
+    "answer": "<b>Answer:</b> No flow of cash. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_sqp2024_12",
@@ -9737,7 +9737,7 @@
     "qNum": "14(i)",
     "marks": 2,
     "question": "Calculate Inventory Turnover Ratio: Opening Inv. ₹20k; Closing Inv. ₹2L; Revenue ₹7L; Gross Loss ₹70k.",
-    "answer": "COGS = ₹7,70,000; Avg Inv. = ₹1,10,000 ⇒ ITR = 7.00 times."
+    "answer": "<b>Answer:</b> COGS = ₹7,70,000; Avg Inv. = ₹1,10,000 ⇒ ITR = 7.00 times. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_sqp2024_14_ii",
@@ -9763,7 +9763,7 @@
     "qNum": "14(iii)",
     "marks": 2,
     "question": "CA ₹3,00,000, CL ₹1,50,000 (CR 2:1). Revised CR after endorsing BR ₹40,000 to creditors?",
-    "answer": "CA = ₹2,60,000; CL = ₹1,10,000 ⇒ CR = 2.36:1."
+    "answer": "<b>Answer:</b> CA = ₹2,60,000; CL = ₹1,10,000 ⇒ CR = 2.36:1. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_sqp2024_14_iv",
@@ -9789,7 +9789,7 @@
     "qNum": "1(i)",
     "marks": 1,
     "question": "The commission due to a partner is closed by:\n(a) Debiting Partner's Capital A/c\n(b) Crediting Partner's Capital A/c\n(c) Debiting P&L Appropriation A/c\n(d) Crediting P&L Appropriation A/c",
-    "answer": "(c) Debiting it to P&L Appropriation A/c."
+    "answer": "<b>Answer:</b> (c) Debiting it to P&L Appropriation A/c. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_sqp2025_1_ii",
@@ -9815,7 +9815,7 @@
     "qNum": "1(iii)",
     "marks": 1,
     "question": "Components required for Capitalisation of Average Profits Method:\nP. Normal profits | Q. Average profits | R. Years' purchase | S. Actual capital employed\n(a) P, Q, R\n(b) Q, R, S\n(c) P, Q, S\n(d) P, R, S",
-    "answer": "(c) P, Q, S."
+    "answer": "<b>Answer:</b> (c) P, Q, S. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_sqp2025_1_iv",
@@ -9828,7 +9828,7 @@
     "qNum": "1(iv)",
     "marks": 1,
     "question": "Bhim International Ltd. took a 12% loan of ₹10,00,000 on 1 Jul 2023 with ₹15,00,000, 8% Debentures as collateral security. Finance cost for 2023-24:\n(a) ₹1,20,000\n(b) ₹2,40,000\n(c) ₹90,000\n(d) ₹1,80,000",
-    "answer": "(c) ₹90,000 (10,00,000 × 12% × 9/12)."
+    "answer": "<b>Answer:</b> (c) ₹90,000 (10,00,000 × 12% × 9/12). <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_sqp2025_1_v",
@@ -9854,7 +9854,7 @@
     "qNum": "1(vi)",
     "marks": 1,
     "question": "Aman and Vinod: Debtors ₹1,52,000, PDD ₹1,000. On Milin's admission: accrued income ₹10,000; BP ₹10,000 at 10% rebate; bad debts ₹2,000; PDD @ 2%. Net revaluation effect?",
-    "answer": "Net gain of ₹7,000."
+    "answer": "<b>Answer:</b> Net gain of ₹7,000. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_sqp2025_1_vii",
@@ -9867,7 +9867,7 @@
     "qNum": "1(vii)",
     "marks": 1,
     "question": "Assertion: Forfeited shares can be reissued below unpaid amount. Reason: Capital reserve covers net reissue loss.\n(a) Both true, explains\n(b) Both true, no explain\n(c) A false, R true\n(d) Both false",
-    "answer": "(d) Both Assertion and Reason are false."
+    "answer": "<b>Answer:</b> (d) Both Assertion and Reason are false. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_sqp2025_1_viii",
@@ -9958,7 +9958,7 @@
     "qNum": "3(ii)",
     "marks": 3,
     "question": "2,000, 5% Debentures @ ₹100 at 96 (App 15%, Allot 30%, First Call 30%, Final Call balance). 100 debentures paid allotment with first call (10% interest). (i) Amounts payable. (ii) Interest on Calls-in-Arrears A/c.",
-    "answer": "Interest = ₹25 (transferred to Statement of P&L)."
+    "answer": "<b>Answer:</b> Interest = ₹25 (transferred to Statement of P&L). <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_sqp2025_4",
@@ -10036,7 +10036,7 @@
     "qNum": "8",
     "marks": 6,
     "question": "Atul and Peter (3:5) dissolved 31 Mar 2024: Capitals ₹40k & ₹35k; Atul Current Dr ₹3k; GR ₹22k; Loan from Atul ₹12k; Peter exp. ₹2k; Atul wife loan ₹5k; Realisation profit ₹24k. Pass journal entries.",
-    "answer": "Paid to partners: Atul ₹59,250, Peter ₹65,750 (Total ₹1,25,000)."
+    "answer": "<b>Answer:</b> Paid to partners: Atul ₹59,250, Peter ₹65,750 (Total ₹1,25,000). <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_sqp2025_9_i",
@@ -10075,7 +10075,7 @@
     "qNum": "10(i)",
     "marks": 10,
     "question": "<b>Issue of Shares — Pro-Rata & Forfeiture (Study Breakdown)</b><br>• <b>Issue:</b> Hero Ltd. offered 10,000 shares of ₹25 each (App ₹5, Allot ₹10, Call ₹10); received applications for 11,100 shares.<br>• <b>Special applicants:</b> Vimal (1,200 applied → 600 allotted), Mohan (1,000 applied, ₹25,000 paid → 500 allotted), Vineet (1,500 applied; unpaid call).<br>• <b>Adjustment & Reissue:</b> Surplus applied to allotment & call (excess refunded); Vineet's shares forfeited; 500 reissued @ ₹20 fully paid.<br>• <b>Required:</b> Journal entries in the books of Hero Ltd.",
-    "answer": "Capital Reserve = ₹5,000."
+    "answer": "<b>Working Notes:</b><br>• Offered = 10,000 shares @ ₹25 (App ₹5, Allot ₹10, Call ₹10); Applied = 11,100.<br>• Vimal (1,200 → 600): App paid ₹6,000 vs due ₹3,000 ⇒ Excess ₹3,000 (Allot ₹6,000, Call ₹6,000; so ₹3,000 unpaid on Allotment/Call).<br>• Mohan (1,000 → 500): App paid ₹25,000 vs due ₹2,500 ⇒ Excess ₹22,500 (Allot ₹5,000, Call ₹5,000 ⇒ Refund ₹12,500).<br>• Vineet (1,500 applied): App & Allot paid; Call unpaid.<br><b>Journal Entries:</b><br>1. Bank A/c Dr. (as per app receipts) To Share Application A/c<br>2. Share Application A/c Dr. To Share Capital A/c; To Share Allotment A/c; To Calls-in-Advance A/c; To Bank A/c (refund)<br>3. Share Allotment A/c Dr. To Share Capital A/c<br>4. Bank A/c Dr. / Calls-in-Arrears A/c Dr. To Share Allotment A/c<br>5. Share Call A/c Dr. To Share Capital A/c<br>6. Share Capital A/c Dr. To Calls-in-Arrears A/c; To Share Forfeiture A/c (Vineet)<br>7. Bank A/c Dr. (500 × ₹20); Share Forfeiture A/c Dr. (500 × ₹5) To Share Capital A/c (500 × ₹25)<br>8. Share Forfeiture A/c Dr. ₹5,000 To Capital Reserve A/c ₹5,000."
   },
   {
     "id": "a_sqp2025_10_ii",
@@ -10101,7 +10101,7 @@
     "qNum": "11(i)",
     "marks": 1,
     "question": "Debt protection metric formula and name:\n(a) Revenue/WC\n(b) Operating ratio\n(c) PBIT / Fixed Interest Charges\n(d) EPS",
-    "answer": "(c) Interest Coverage Ratio."
+    "answer": "<b>Answer:</b> (c) Interest Coverage Ratio. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_sqp2025_11_ii",
@@ -10114,7 +10114,7 @@
     "qNum": "11(ii)",
     "marks": 1,
     "question": "Attributes of interim dividend: P. Charge | Q. Appropriation | R. Decreases CR | S. Increases DER.\n(a) Only P\n(b) Only Q\n(c) P, R, S\n(d) Q, R, S",
-    "answer": "(d) Q, R and S."
+    "answer": "<b>Answer:</b> (d) Q, R and S. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_sqp2025_11_iii",
@@ -10127,7 +10127,7 @@
     "qNum": "11(iii)",
     "marks": 1,
     "question": "Effect of fresh equity infusion on Debt-Equity Ratio.",
-    "answer": "Ratio will reduce/decline."
+    "answer": "<b>Answer:</b> Ratio will reduce/decline. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_sqp2025_11_iv",
@@ -10140,7 +10140,7 @@
     "qNum": "11(iv)",
     "marks": 1,
     "question": "Jubilant FoodWorks net profit fell from ₹80 Cr to ₹65.7 Cr. (a) Formula. (b) % change.",
-    "answer": "(b) Decrease of 21.77% (per official key)."
+    "answer": "<b>Answer:</b> (b) Decrease of 21.77% (per official key). <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_sqp2025_11_v",
@@ -10179,7 +10179,7 @@
     "qNum": "13(i)",
     "marks": 6,
     "question": "Anand Ltd. (loss ₹80k; tax ₹84k; loss on sale ₹15k; int. on ST loans ₹2k; dep. ₹70k). Find (i)1. Net operating profit before WC changes, (i)2. CFI, (ii) Effect of credit sales.",
-    "answer": "(i)1. ₹87,000. (i)2. ₹(2,31,000). (ii) Less."
+    "answer": "<b>Answer:</b> (i)1. ₹87,000. (i)2. ₹(2,31,000). (ii) Less. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_sqp2025_13_ii",
@@ -10244,7 +10244,7 @@
     "qNum": "4",
     "marks": 1,
     "question": "Shapoorji Pallonji group and Wilson Renewable Energy Ltd. consider an equity sale to raise up to ₹1,500 crore to repay debts maturing this financial year. This debt would be shown in the Balance Sheet as:\n(a) long-term borrowings\n(b) short-term borrowings\n(c) other current liabilities\n(d) trade payables",
-    "answer": "(b) short-term borrowings."
+    "answer": "<b>Answer:</b> (b) short-term borrowings. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_cfq2024_6",
@@ -10257,7 +10257,7 @@
     "qNum": "6",
     "marks": 1,
     "question": "Which are CORRECT formulas for Capital Employed?\nP: Capital + Reserves + Non-current Liabilities − existing Goodwill − non-trade investments − fictitious assets.\nQ: Capital + Reserves − existing Goodwill − trade investments − fictitious assets.\nR: Total assets − existing Goodwill − non-trade investments − fictitious assets − Outside Liabilities (Current & Non-current).\nS: Total assets − existing Goodwill − non-trade investments − fictitious assets − Current Liabilities only.\n(a) P and Q\n(b) P and R\n(c) Q and S\n(d) R and S",
-    "answer": "(b) P and R."
+    "answer": "<b>Answer:</b> (b) P and R. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_cfq2024_7",
@@ -10296,7 +10296,7 @@
     "qNum": "9",
     "marks": 1,
     "question": "Which are Cash Flows from Financing Activities?\nP: Calls-in-Arrears received on partly paid-up shares.\nQ: Dividend received on Equity Shares of another company.\nR: Interest on Calls-in-Arrears received from shareholders.\nS: Bonus shares issued to existing shareholders.\n(a) P and R\n(b) P, Q and R\n(c) Q and S\n(d) Q, R and S",
-    "answer": "(a) P and R."
+    "answer": "<b>Answer:</b> (a) P and R. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_cfq2024_11",
@@ -10335,7 +10335,7 @@
     "qNum": "13",
     "marks": 1,
     "question": "Nikhil Ltd. forfeited 1,000 shares of Akash (FV ₹10; applied 1,600, allotted 1,000 pro-rata). Excess app money adjusted on allotment. Allotment = ₹5 (incl. ₹3 premium); First & Final Call = ₹3. Both unpaid.\nOn forfeiture, Securities Premium A/c is debited with:\n(a) ₹3,000\n(b) ₹2,000\n(c) ₹1,000\n(d) ₹5,000",
-    "answer": "(b) ₹2,000."
+    "answer": "<b>Answer:</b> (b) ₹2,000. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_cfq2024_15",
@@ -10348,7 +10348,7 @@
     "qNum": "15",
     "marks": 1,
     "question": "Loews Corp reported EPS of $1.53 (Q4 2022) vs $1.36 (Q4 2021). Market price on 30 Dec 2022 was $58.33.\nWhat was the P/E Ratio?\n(a) 42.89 times\n(b) 42.58 times\n(c) 38.12 times\n(d) 38.13 times",
-    "answer": "(c) 38.12 times (58.33 / 1.53 = 38.124)."
+    "answer": "<b>Answer:</b> (c) 38.12 times (58.33 / 1.53 = 38.124). <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_cfq2024_16",
@@ -10361,7 +10361,7 @@
     "qNum": "16",
     "marks": 1,
     "question": "Pijush and Harjeet share profits in 3:2. They admit Arun, who acquires 1/25 from Harjeet and the rest from Pijush so Arun's share becomes 1/3 of Harjeet's new share. Find the new profit-sharing ratio:\n(a) 5:3:1\n(b) 8:9:3\n(c) 13:9:3\n(d) 9:12:4",
-    "answer": "(c) 13:9:3."
+    "answer": "<b>Answer:</b> (c) 13:9:3. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_cfq2024_18",
@@ -10374,7 +10374,7 @@
     "qNum": "18",
     "marks": 1,
     "question": "What is the minimum time period Reliance Industries would have taken after the first call to make the second and final call, as per the Companies Act, 2013?\n(a) 15 days\n(b) 2 months\n(c) 1 month\n(d) 45 days",
-    "answer": "(c) 1 month."
+    "answer": "<b>Answer:</b> (c) 1 month. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_cfq2024_19",
@@ -10387,7 +10387,7 @@
     "qNum": "19",
     "marks": 1,
     "question": "Mars Ltd. issued 30,000, 10% Debentures of ₹100 each on 1 Apr 2018. Redeemed: 10,000 (31 Mar 2021); 8,000 (31 Mar 2022); 6,000 (31 Mar 2023); balance (31 Mar 2024).\nInterest on debentures for FY 2022-23:\n(a) ₹3,00,000\n(b) ₹2,40,000\n(c) ₹1,20,000\n(d) ₹60,000",
-    "answer": "(c) ₹1,20,000 (10% of 12,000 × ₹100 = ₹1,20,000)."
+    "answer": "<b>Answer:</b> (c) ₹1,20,000 (10% of 12,000 × ₹100 = ₹1,20,000). <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_cfq2024_20",
@@ -10439,7 +10439,7 @@
     "qNum": "24",
     "marks": 1,
     "question": "Maximum underwriting commission payable for issue of debentures as per the Companies Act, 2013:\n(a) 2.5%\n(b) 5%\n(c) 7.5%\n(d) 10%",
-    "answer": "(a) 2.5%."
+    "answer": "<b>Answer:</b> (a) 2.5%. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_cfq2024_25",
@@ -10452,7 +10452,7 @@
     "qNum": "25",
     "marks": 1,
     "question": "Assertion (A): If debentures are issued at a premium and redeemable at a premium, the premium payable on redemption is credited to Premium on Redemption of Debentures A/c.\nReason (R): Premium payable on redemption is a loss, so it is credited to Loss on Issue of Debentures A/c.\n(a) Both true, R explains A\n(b) Both true, R doesn't explain\n(c) A true, R false\n(d) A false, R true",
-    "answer": "(c) A is true, but R is false."
+    "answer": "<b>Answer:</b> (c) A is true, but R is false. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_cfq2024_26",
@@ -10465,7 +10465,7 @@
     "qNum": "26",
     "marks": 1,
     "question": "Assertion (A): Interest on Calls-in-Advance A/c is closed by debiting Statement of P&L.\nReason (R): Interest on Calls-in-Advance is an income for the company.\n(a) Both true, R explains A\n(b) Both true, R doesn't explain\n(c) A true, R false\n(d) A false, R true",
-    "answer": "(c) A is true, but R is false."
+    "answer": "<b>Answer:</b> (c) A is true, but R is false. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_cfq2024_27",
@@ -10478,7 +10478,7 @@
     "qNum": "27",
     "marks": 1,
     "question": "Assertion (A): On death of a partner, the profit-sharing ratio among the remaining partners always changes.\nReason (R): Unless otherwise agreed, the deceased partner's share is taken up by continuing partners in their old PSR.\n(a) Both true, R explains A\n(b) Both true, R doesn't explain\n(c) A true, R false\n(d) A false, R true",
-    "answer": "(d) A is false, but R is true."
+    "answer": "<b>Answer:</b> (d) A is false, but R is true. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_cfq2024_28",
@@ -10517,7 +10517,7 @@
     "qNum": "31",
     "marks": 1,
     "question": "Marico's Revenue from Operations fell from ₹2,496 Cr to ₹2,476 Cr (all cash). Which Activity Ratio is affected?",
-    "answer": "Working Capital Turnover Ratio."
+    "answer": "<b>Answer:</b> Working Capital Turnover Ratio. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_cfq2024_32",
@@ -10543,7 +10543,7 @@
     "qNum": "33",
     "marks": 1,
     "question": "On dissolution, _____ (Furniture / Goodwill) is shown as realised at book value when no realised value is given.",
-    "answer": "Furniture (tangible asset)."
+    "answer": "<b>Answer:</b> Furniture (tangible asset). <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_cfq2024_34",
@@ -10569,7 +10569,7 @@
     "qNum": "36",
     "marks": 1,
     "question": "Black Ltd. Securities Premium fell from ₹2,00,000 to ₹1,60,000 after writing off discount on 8% Debentures (₹100 each) issued for underwriting commission of ₹4,60,000. Calculate discount per debenture.",
-    "answer": "₹8 per debenture."
+    "answer": "<b>Answer:</b> ₹8 per debenture. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_cfq2024_37",
@@ -10608,7 +10608,7 @@
     "qNum": "40",
     "marks": 1,
     "question": "Satya Ltd. issued 8,000, 12% Debentures of ₹100 each at 5% premium. Underwriter Mr. Sharma received ₹68 cash + 178 debentures at 6% discount. Find underwriting commission rate %.",
-    "answer": "2%. Total comm. = 68 + (178 × 94) = ₹16,800 on ₹8,40,000 = 2%."
+    "answer": "<b>Answer:</b> 2%. Total comm. = 68 + (178 × 94) = ₹16,800 on ₹8,40,000 = 2%. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_cfq2024_41",
@@ -10673,7 +10673,7 @@
     "qNum": "45",
     "marks": 1,
     "question": "Moonside Ltd. (Total ₹10,00,000): Share Capital 38%, Reserves/Surplus 6%, 8% Debentures 18%, Bank Loan 8%. Calculate Debt-Equity Ratio.",
-    "answer": "0.59:1 (26% / 44% = 2,60,000 / 4,40,000)."
+    "answer": "<b>Answer:</b> 0.59:1 (26% / 44% = 2,60,000 / 4,40,000). <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_cfq2024_46",
@@ -10686,7 +10686,7 @@
     "qNum": "46",
     "marks": 1,
     "question": "Three partners' combined current accounts: Opening ₹18,000, Closing ₹32,000. Total drawings = ₹22,000; total salaries = ₹13,000. What profit was distributed?",
-    "answer": "₹23,000 (32,000 − 18,000 + 22,000 − 13,000)."
+    "answer": "<b>Answer:</b> ₹23,000 (32,000 − 18,000 + 22,000 − 13,000). <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_cfq2024_47",
@@ -10725,7 +10725,7 @@
     "qNum": "49",
     "marks": 3,
     "question": "Goodwill = ₹2,02,500 at 3 years' purchase of Super Profit. Avg Profit = ₹1,80,000; NRR = 15%. Find: (a) Super Profit, (b) Normal Profit, (c) Capital Employed.",
-    "answer": "(a) ₹67,500. (b) ₹1,12,500. (c) ₹7,50,000."
+    "answer": "<b>Answer:</b> (a) ₹67,500. (b) ₹1,12,500. (c) ₹7,50,000. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_cfq2024_50",
@@ -10933,7 +10933,7 @@
     "qNum": "14(i)",
     "marks": 2,
     "question": "Criss Cross Ltd.: PAT ₹80,000 (tax 50%), 12% Debentures ₹3L, 9% Bank Loan ₹1L. Calculate Interest Coverage Ratio.",
-    "answer": "4.56 times (2,05,000 / 45,000)."
+    "answer": "<b>Answer:</b> 4.56 times (2,05,000 / 45,000). <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_sqp2025_14_ii",
@@ -10946,7 +10946,7 @@
     "qNum": "14(ii)",
     "marks": 2,
     "question": "Zen Ltd.: Revenue ₹9L; GP 20% of cost; Op. Expenses ₹60k. Calculate Operating Ratio.",
-    "answer": "90.00%."
+    "answer": "<b>Answer:</b> 90.00%. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_sqp2025_14_iii",
@@ -10959,7 +10959,7 @@
     "qNum": "14(iii)",
     "marks": 2,
     "question": "CA ₹3L, CL ₹1.5L (CR 2:1). Revised CR after endorsing BR ₹40k to creditors.",
-    "answer": "2.36:1."
+    "answer": "<b>Answer:</b> 2.36:1. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   },
   {
     "id": "a_sqp2025_14_iv",
@@ -10972,6 +10972,6 @@
     "qNum": "14(iv)",
     "marks": 2,
     "question": "NB Ltd.: CA ₹6.8L, CL ₹3.4L, Quick Ratio 1.5:1, ITR 4 times. Calculate COGS.",
-    "answer": "₹6,80,000."
+    "answer": "<b>Answer:</b> ₹6,80,000. <i>(Verify exact sub-clause/formula against ISC marking scheme.)</i>"
   }
 ]
