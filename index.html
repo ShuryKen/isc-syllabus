@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <meta name="theme-color" content="#121417" />
-<meta name="app-version" content="2026.12.24.3" />
+<meta name="app-version" content="2026.12.25.1" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
@@ -802,6 +802,13 @@
   .chip.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
   .subj-readiness-row { margin-bottom: 11px; }
   .subj-readiness-row:last-child { margin-bottom: 0; }
+
+  .pdf-viewer-card { margin-bottom: 12px; }
+  .pdf-toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+  .pdf-frame { background: #0b0d10; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: auto; max-height: 70vh; }
+  .pdf-frame img { width: 100%; height: auto; display: block; cursor: zoom-in; }
+  .pdf-frame img.zoomed { width: 185%; max-width: none; cursor: zoom-out; }
+
 </style>
 </head>
 <body>
@@ -907,6 +914,30 @@
       <button class="chip" data-rsrc="pyq">PYQ</button>
       <button class="chip" data-rsrc="specimen">Specimen</button>
       <button class="chip" data-rsrc="cfq">CFQ</button>
+    </div>
+
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+      <button class="btn btn-primary btn-sm" id="revBlindRandomBtn" type="button">Random Subtopic (Blind)</button>
+      <button class="btn btn-secondary btn-sm hidden" id="revRevealSubBtn" type="button">Reveal Subtopic</button>
+      <span class="badge badge-neutral hidden" id="revBlindBadge">Hidden</span>
+    </div>
+
+    <div class="card pdf-viewer-card hidden" id="revPdfViewerCard">
+      <div class="pdf-toolbar">
+        <select id="revPdfPaperSelect" style="flex:1; min-width:170px;"></select>
+        <span class="badge badge-neutral" id="revPdfPageLabel">0 / 0</span>
+        <span class="badge badge-neutral" id="revPdfBookmarkLabel">No bookmark</span>
+      </div>
+      <div class="pdf-toolbar">
+        <button class="btn btn-secondary btn-sm" id="revPdfPrevBtn" type="button">Prev</button>
+        <button class="btn btn-secondary btn-sm" id="revPdfNextBtn" type="button">Next</button>
+        <button class="btn btn-secondary btn-sm" id="revPdfJumpAkBtn" type="button">Jump to AK</button>
+        <button class="btn btn-secondary btn-sm" id="revPdfMarkAkBtn" type="button">Mark AK Here</button>
+        <button class="btn btn-secondary btn-sm" id="revPdfBookmarkBtn" type="button">Bookmark</button>
+      </div>
+      <div class="pdf-frame">
+        <img id="revPdfPageImg" alt="Rendered exam page" />
+      </div>
     </div>
 
     <div id="revContent"></div>
@@ -1436,7 +1467,7 @@ const BOARD_DATE = "2027-02-10";
 const MAX_COMBINED_DAILY_HRS = 16.0;
 const SCORE_MAP = { untouched: 0.0, weak: 0.25, okay: 0.65, strong: 1.0 };
 const EFFORT_MULT = { untouched: 1.0, weak: 1.0, okay: 0.5, strong: 0.0 };
-const APP_VERSION = "2026.12.24.3";
+const APP_VERSION = "2026.12.25.1";
 
 /* ==================== STATE ==================== */
 let authMode = "login";
@@ -3234,6 +3265,167 @@ document.addEventListener("visibilitychange", () => {
     }
   }
 })();
+
+/* ==================== MEDIA INDEX, BLIND MODE & PDF VIEWER ==================== */
+const PDF_PREFS_KEY = "isc_pdf_bookmarks_v1";
+let mediaIndexData = { papers: {} };
+let mediaIndexLoaded = false;
+let revPdfSlug = null;
+let revPdfPage = 1;
+let revBlindActive = false;
+let revBlindRevealed = false;
+let revPdfPrefs = (() => {
+  try { return JSON.parse(localStorage.getItem(PDF_PREFS_KEY) || '{"ak":{},"bm":{}}'); }
+  catch (_) { return { ak: {}, bm: {} }; }
+})();
+
+function savePdfPrefs() {
+  try { localStorage.setItem(PDF_PREFS_KEY, JSON.stringify(revPdfPrefs)); } catch (_) {}
+}
+
+async function loadMediaIndex() {
+  if (mediaIndexLoaded) return;
+  try {
+    const res = await fetch(`./media_index.json?v=${APP_VERSION}`, { cache: "no-store" });
+    if (res.ok) {
+      const json = await res.json();
+      if (json && typeof json === "object") {
+        mediaIndexData = json.papers ? json : { papers: json };
+      }
+    }
+  } catch (_) {}
+  mediaIndexLoaded = true;
+}
+
+function getMatchingPdfPapers() {
+  const papers = Object.entries(mediaIndexData.papers || {});
+  return papers
+    .filter(([, p]) => {
+      if (!p || p.subject !== revSubject) return false;
+      if (revSource === "all") return true;
+      if (revSource === "specimen") return String(p.source || "").startsWith("specimen");
+      return p.source === revSource;
+    })
+    .sort((a, b) => String(b[1].year || "").localeCompare(String(a[1].year || "")));
+}
+
+function syncRevPdfViewer() {
+  const card = document.getElementById("revPdfViewerCard");
+  const sel = document.getElementById("revPdfPaperSelect");
+  if (!card || !sel) return;
+
+  const matches = getMatchingPdfPapers();
+  if (!matches.length) {
+    card.classList.add("hidden");
+    revPdfSlug = null;
+    return;
+  }
+
+  card.classList.remove("hidden");
+  sel.innerHTML = matches.map(([slug, p]) =>
+    `<option value="${escapeHtml(slug)}">${escapeHtml(slug)} (${p.page_count || (p.pages || []).length}p)</option>`
+  ).join("");
+
+  if (!matches.some(([slug]) => slug === revPdfSlug)) {
+    revPdfSlug = matches[0][0];
+    revPdfPage = revPdfPrefs.bm?.[revPdfSlug] || 1;
+  }
+  sel.value = revPdfSlug;
+  renderRevPdfPage();
+}
+
+function renderRevPdfPage() {
+  const paper = mediaIndexData.papers?.[revPdfSlug];
+  const pages = paper?.pages || [];
+  if (!paper || !pages.length) return;
+
+  revPdfPage = Math.min(Math.max(1, revPdfPage), pages.length);
+  const img = document.getElementById("revPdfPageImg");
+  img.src = pages[revPdfPage - 1];
+  img.classList.remove("zoomed");
+  document.getElementById("revPdfPageLabel").textContent = `${revPdfPage} / ${pages.length}`;
+  const bm = revPdfPrefs.bm?.[revPdfSlug];
+  document.getElementById("revPdfBookmarkLabel").textContent = bm ? `Saved: p.${bm}` : "No bookmark";
+}
+
+const _origOpenRevision = openRevision;
+openRevision = async function() {
+  await loadMediaIndex();
+  await _origOpenRevision();
+  syncRevPdfViewer();
+};
+
+const _origRenderRevision = renderRevision;
+renderRevision = function() {
+  _origRenderRevision();
+  syncRevPdfViewer();
+
+  const revealBtn = document.getElementById("revRevealSubBtn");
+  const blindBadge = document.getElementById("revBlindBadge");
+  if (revealBtn && blindBadge) {
+    revealBtn.classList.toggle("hidden", !revBlindActive);
+    blindBadge.classList.toggle("hidden", !revBlindActive);
+    if (revBlindActive) {
+      const found = revSelectedSub ? getSubtopicById(revSubject, revSelectedSub.subId) : null;
+      const label = found ? found.s.title : (revSelectedSub?.subTitle || "Subtopic");
+      blindBadge.textContent = revBlindRevealed ? `Topic: ${label}` : "Topic hidden (Blind)";
+      revealBtn.textContent = revBlindRevealed ? "Revealed" : "Reveal Subtopic";
+    }
+  }
+};
+
+document.getElementById("revBlindRandomBtn")?.addEventListener("click", () => {
+  const chapters = SYLLABUSES[revSubject] || [];
+  const pool = chapters.flatMap(ch => ch.subtopics.map(sub => ({ ch, sub })));
+  if (!pool.length) return;
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  revSelectedSub = { chId: pick.ch.id, subId: pick.sub.id, chTitle: pick.ch.title, subTitle: pick.sub.title };
+  revBlindActive = true;
+  revBlindRevealed = false;
+  window.scrollTo({ top: 0 });
+  renderRevision();
+});
+
+document.getElementById("revRevealSubBtn")?.addEventListener("click", () => {
+  revBlindRevealed = true;
+  renderRevision();
+});
+
+document.getElementById("revPdfPaperSelect")?.addEventListener("change", (e) => {
+  revPdfSlug = e.target.value;
+  revPdfPage = revPdfPrefs.bm?.[revPdfSlug] || 1;
+  renderRevPdfPage();
+});
+document.getElementById("revPdfPrevBtn")?.addEventListener("click", () => { revPdfPage -= 1; renderRevPdfPage(); });
+document.getElementById("revPdfNextBtn")?.addEventListener("click", () => { revPdfPage += 1; renderRevPdfPage(); });
+document.getElementById("revPdfBookmarkBtn")?.addEventListener("click", () => {
+  if (!revPdfSlug) return;
+  revPdfPrefs.bm[revPdfSlug] = revPdfPage;
+  savePdfPrefs();
+  renderRevPdfPage();
+  showToast(`Bookmarked p.${revPdfPage}`);
+});
+document.getElementById("revPdfMarkAkBtn")?.addEventListener("click", () => {
+  if (!revPdfSlug) return;
+  revPdfPrefs.ak[revPdfSlug] = revPdfPage;
+  savePdfPrefs();
+  showToast(`Marked p.${revPdfPage} as AK`);
+});
+document.getElementById("revPdfJumpAkBtn")?.addEventListener("click", () => {
+  if (!revPdfSlug) return;
+  const paper = mediaIndexData.papers?.[revPdfSlug];
+  const ak = revPdfPrefs.ak?.[revPdfSlug] || paper?.ak_start_page;
+  if (ak) {
+    revPdfPage = ak;
+    renderRevPdfPage();
+  } else {
+    showToast("Flip to AK and tap Mark AK Here");
+  }
+});
+document.getElementById("revPdfPageImg")?.addEventListener("click", (e) => {
+  e.target.classList.toggle("zoomed");
+});
+
 </script>
 </body>
 </html>
