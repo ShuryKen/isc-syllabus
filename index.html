@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <meta name="theme-color" content="#121417" />
-<meta name="app-version" content="2026.12.24.3" />
+<meta name="app-version" content="2026.12.25.1" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
@@ -1436,7 +1436,7 @@ const BOARD_DATE = "2027-02-10";
 const MAX_COMBINED_DAILY_HRS = 16.0;
 const SCORE_MAP = { untouched: 0.0, weak: 0.25, okay: 0.65, strong: 1.0 };
 const EFFORT_MULT = { untouched: 1.0, weak: 1.0, okay: 0.5, strong: 0.0 };
-const APP_VERSION = "2026.12.24.3";
+const APP_VERSION = "2026.12.25.1";
 
 /* ==================== STATE ==================== */
 let authMode = "login";
@@ -1869,6 +1869,16 @@ function sourceLabel(src) {
   return src;
 }
 
+function qHasSubtopic(q, subId) {
+  if (Array.isArray(q.subtopicIds)) return q.subtopicIds.includes(subId);
+  return q.subtopicId === subId;
+}
+
+function qMatchesAnySubtopic(q, subIdSet) {
+  if (Array.isArray(q.subtopicIds)) return q.subtopicIds.some(id => subIdSet.has(id));
+  return subIdSet.has(q.subtopicId);
+}
+
 function renderRevision() {
   const showSw = !revSelectedSub && userData.enabledSubjects.length > 1;
   const sw = document.getElementById("revSubjSwitcher");
@@ -1912,7 +1922,7 @@ function renderRevision() {
 
     const matches = bank.filter(q =>
       q.subject === revSubject &&
-      q.subtopicId === subId &&
+      qHasSubtopic(q, subId) &&
       (revSource === "all" || q.source === revSource)
     );
     countBadge.textContent = `${matches.length} Q${matches.length === 1 ? "" : "s"}`;
@@ -1965,7 +1975,7 @@ function renderRevision() {
     (revSource === "all" || q.source === revSource)
   );
   const activeSubIds = new Set(statusGroups.flatMap(g => g.subs.map(s => s.id)));
-  const totalQsInView = allSubjMatching.filter(q => activeSubIds.has(q.subtopicId)).length;
+  const totalQsInView = allSubjMatching.filter(q => qMatchesAnySubtopic(q, activeSubIds)).length;
   countBadge.textContent = `${totalQsInView} Q${totalQsInView === 1 ? "" : "s"}`;
 
   if (!statusGroups.length) {
@@ -1991,7 +2001,7 @@ function renderRevision() {
         <span class="subtle">~${ch.marks}m</span>
       </div>
       ${subs.map(sub => {
-        const cnt = allSubjMatching.filter(q => q.subtopicId === sub.id).length;
+        const cnt = allSubjMatching.filter(q => qHasSubtopic(q, sub.id)).length;
         return `
           <button class="rev-topic-btn" data-revch="${ch.id}" data-revsub="${sub.id}">
             <div style="min-width:0;">
