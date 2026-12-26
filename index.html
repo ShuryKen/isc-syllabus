@@ -802,7 +802,14 @@
   .chip.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
   .subj-readiness-row { margin-bottom: 11px; }
   .subj-readiness-row:last-child { margin-bottom: 0; }
+
+  .q-svg { margin: 12px 0; text-align: center; }
+  .q-svg svg { max-width: 100%; height: auto; border-radius: 10px; background: var(--surface-2); padding: 8px; }
+
 </style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 </head>
 <body>
 
@@ -1961,6 +1968,15 @@ function renderRevision() {
         renderRevision();
       };
     });
+    if (window.renderMathInElement) {
+      renderMathInElement(box, {
+        delimiters: [
+          {left: "$$", right: "$$", display: true},
+          {left: "$", right: "$", display: false}
+        ],
+        throwOnError: false
+      });
+    }
     return;
   }
 
