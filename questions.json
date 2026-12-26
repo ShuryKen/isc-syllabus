@@ -3323,7 +3323,8 @@
       "afsa_cfq",
       "afsa_comp",
       "afsa_cs"
-    ]
+    ],
+    "svg": "<svg viewBox=\"0 0 360 155\" width=\"340\" height=\"146\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"10\">\n  <!-- Liabilities Composition: Beginning (Total 3100) vs End (Total 3600) -->\n  <text x=\"85\" y=\"16\" fill=\"currentColor\" font-weight=\"700\" text-anchor=\"middle\">Beginning Liabilities</text>\n  <g transform=\"translate(85,82)\">\n    <!-- ST Debt 1400/3100=45.2%, TP 100/3100=3.2%, OAL 500/3100=16.1%, LT Debt 1100/3100=35.5% -->\n    <path d=\"M0,0 L0,-52 A52,52 0 0,1 15.6,49.6 Z\" fill=\"#3b82f6\"/>\n    <path d=\"M0,0 L15.6,49.6 A52,52 0 0,1 5.4,51.7 Z\" fill=\"#f59e0b\"/>\n    <path d=\"M0,0 L5.4,51.7 A52,52 0 0,1 -41.1,31.9 Z\" fill=\"#10b981\"/>\n    <path d=\"M0,0 L-41.1,31.9 A52,52 0 0,1 0,-52 Z\" fill=\"#ef4444\"/>\n  </g>\n  <text x=\"275\" y=\"16\" fill=\"currentColor\" font-weight=\"700\" text-anchor=\"middle\">End Liabilities</text>\n  <g transform=\"translate(275,82)\">\n    <!-- ST Debt 600/3600=16.7%, TP 550/3600=15.3%, OAL 800/3600=22.2%, LT Debt 1650/3600=45.8% -->\n    <path d=\"M0,0 L0,-52 A52,52 0 0,1 45.0,-26.0 Z\" fill=\"#3b82f6\"/>\n    <path d=\"M0,0 L45.0,-26.0 A52,52 0 0,1 47.2,21.8 Z\" fill=\"#f59e0b\"/>\n    <path d=\"M0,0 L47.2,21.8 A52,52 0 0,1 -13.5,50.2 Z\" fill=\"#10b981\"/>\n    <path d=\"M0,0 L-13.5,50.2 A52,52 0 0,1 0,-52 Z\" fill=\"#ef4444\"/>\n  </g>\n  <g transform=\"translate(25,146)\" fill=\"currentColor\" font-size=\"9.5\">\n    <rect x=\"0\" y=\"-8\" width=\"8\" height=\"8\" fill=\"#3b82f6\"/><text x=\"11\" y=\"0\">ST Debt</text>\n    <rect x=\"65\" y=\"-8\" width=\"8\" height=\"8\" fill=\"#f59e0b\"/><text x=\"76\" y=\"0\">Trade Payables</text>\n    <rect x=\"165\" y=\"-8\" width=\"8\" height=\"8\" fill=\"#10b981\"/><text x=\"176\" y=\"0\">Other Accrued</text>\n    <rect x=\"260\" y=\"-8\" width=\"8\" height=\"8\" fill=\"#ef4444\"/><text x=\"271\" y=\"0\">LT Debt</text>\n  </g>\n</svg>"
   },
   {
     "id": "a_cfq2024_22",
@@ -3676,7 +3677,8 @@
     "subtopicIds": [
       "arat_sol",
       "arat_cfq"
-    ]
+    ],
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"320\" height=\"188\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"10.5\">\n  <!-- Moonside Ltd. Equity & Liabilities Pie Chart: SC 38%, RS 6%, STB 10%, BL 8%, OL 8%, Deb 18%, TP 12% -->\n  <g transform=\"translate(95,100)\">\n    <path d=\"M0,0 L0,-75 A75,75 0 0,1 51.3,54.6 Z\" fill=\"#3b82f6\"/>\n    <path d=\"M0,0 L51.3,54.6 A75,75 0 0,1 27.6,69.7 Z\" fill=\"#6366f1\"/>\n    <path d=\"M0,0 L27.6,69.7 A75,75 0 0,1 -18.7,72.6 Z\" fill=\"#f59e0b\"/>\n    <path d=\"M0,0 L-18.7,72.6 A75,75 0 0,1 -51.3,54.6 Z\" fill=\"#10b981\"/>\n    <path d=\"M0,0 L-51.3,54.6 A75,75 0 0,1 -71.3,23.2 Z\" fill=\"#ef4444\"/>\n    <path d=\"M0,0 L-71.3,23.2 A75,75 0 0,1 -51.3,-54.6 Z\" fill=\"#06b6d4\"/>\n    <path d=\"M0,0 L-51.3,-54.6 A75,75 0 0,1 0,-75 Z\" fill=\"#a855f7\"/>\n  </g>\n  <g transform=\"translate(190,26)\" fill=\"currentColor\">\n    <rect x=\"0\" y=\"0\" width=\"10\" height=\"10\" fill=\"#3b82f6\"/><text x=\"16\" y=\"9\">Share Capital (38%)</text>\n    <rect x=\"0\" y=\"21\" width=\"10\" height=\"10\" fill=\"#6366f1\"/><text x=\"16\" y=\"30\">Reserves &amp; Surplus (6%)</text>\n    <rect x=\"0\" y=\"42\" width=\"10\" height=\"10\" fill=\"#f59e0b\"/><text x=\"16\" y=\"51\">Short-Term Borrowings (10%)</text>\n    <rect x=\"0\" y=\"63\" width=\"10\" height=\"10\" fill=\"#10b981\"/><text x=\"16\" y=\"72\">Bank Loan (8%)</text>\n    <rect x=\"0\" y=\"84\" width=\"10\" height=\"10\" fill=\"#ef4444\"/><text x=\"16\" y=\"93\">Outstanding Liab. (8%)</text>\n    <rect x=\"0\" y=\"105\" width=\"10\" height=\"10\" fill=\"#06b6d4\"/><text x=\"16\" y=\"114\">8% Debentures (18%)</text>\n    <rect x=\"0\" y=\"126\" width=\"10\" height=\"10\" fill=\"#a855f7\"/><text x=\"16\" y=\"135\">Trade Payables (12%)</text>\n  </g>\n</svg>"
   },
   {
     "id": "a_cfq2024_46",
@@ -4539,7 +4541,8 @@
     "subtopicIds": [
       "afsa_cs",
       "afsa_cfq"
-    ]
+    ],
+    "svg": "<svg viewBox=\"0 0 340 200\" width=\"320\" height=\"188\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"10.5\">\n  <!-- Moonside Ltd. Equity & Liabilities Pie Chart: SC 38%, RS 6%, STB 8%, BL 8%, OL 10%, Deb 18%, TP 12% -->\n  <g transform=\"translate(95,100)\">\n    <!-- Share Capital 38% (0 to 136.8 deg) -->\n    <path d=\"M0,0 L0,-75 A75,75 0 0,1 51.3,54.6 Z\" fill=\"#3b82f6\"/>\n    <!-- Reserves/Surplus 6% (136.8 to 158.4 deg) -->\n    <path d=\"M0,0 L51.3,54.6 A75,75 0 0,1 27.6,69.7 Z\" fill=\"#6366f1\"/>\n    <!-- Short Term Borrowings 8% (158.4 to 187.2 deg) -->\n    <path d=\"M0,0 L27.6,69.7 A75,75 0 0,1 -9.4,74.4 Z\" fill=\"#f59e0b\"/>\n    <!-- Bank Loan 8% (187.2 to 216 deg) -->\n    <path d=\"M0,0 L-9.4,74.4 A75,75 0 0,1 -44.1,60.7 Z\" fill=\"#10b981\"/>\n    <!-- Outstanding Liabilities 10% (216 to 252 deg) -->\n    <path d=\"M0,0 L-44.1,60.7 A75,75 0 0,1 -71.3,23.2 Z\" fill=\"#ef4444\"/>\n    <!-- 8% Debentures 18% (252 to 316.8 deg) -->\n    <path d=\"M0,0 L-71.3,23.2 A75,75 0 0,1 -51.3,-54.6 Z\" fill=\"#06b6d4\"/>\n    <!-- Trade Payables 12% (316.8 to 360 deg) -->\n    <path d=\"M0,0 L-51.3,-54.6 A75,75 0 0,1 0,-75 Z\" fill=\"#a855f7\"/>\n  </g>\n  <g transform=\"translate(190,26)\" fill=\"currentColor\">\n    <rect x=\"0\" y=\"0\" width=\"10\" height=\"10\" fill=\"#3b82f6\"/><text x=\"16\" y=\"9\">Share Capital (38%)</text>\n    <rect x=\"0\" y=\"21\" width=\"10\" height=\"10\" fill=\"#6366f1\"/><text x=\"16\" y=\"30\">Reserves &amp; Surplus (6%)</text>\n    <rect x=\"0\" y=\"42\" width=\"10\" height=\"10\" fill=\"#f59e0b\"/><text x=\"16\" y=\"51\">Short-Term Borrowings (8%)</text>\n    <rect x=\"0\" y=\"63\" width=\"10\" height=\"10\" fill=\"#10b981\"/><text x=\"16\" y=\"72\">Bank Loan (8%)</text>\n    <rect x=\"0\" y=\"84\" width=\"10\" height=\"10\" fill=\"#ef4444\"/><text x=\"16\" y=\"93\">Outstanding Liab. (10%)</text>\n    <rect x=\"0\" y=\"105\" width=\"10\" height=\"10\" fill=\"#06b6d4\"/><text x=\"16\" y=\"114\">8% Debentures (18%)</text>\n    <rect x=\"0\" y=\"126\" width=\"10\" height=\"10\" fill=\"#a855f7\"/><text x=\"16\" y=\"135\">Trade Payables (12%)</text>\n  </g>\n</svg>"
   },
   {
     "id": "a_sqp2026_13_i",
@@ -6125,7 +6128,8 @@
       "rf_comp",
       "rf_rel",
       "rf_cfq"
-    ]
+    ],
+    "svg": "<svg viewBox=\"0 0 280 240\" width=\"260\" height=\"223\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"11\">\n  <line x1=\"20\" y1=\"120\" x2=\"260\" y2=\"120\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <line x1=\"140\" y1=\"220\" x2=\"140\" y2=\"20\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <line x1=\"45\" y1=\"215\" x2=\"235\" y2=\"25\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\" opacity=\"0.65\"/>\n  <!-- y = x^3 (approx) -->\n  <path d=\"M 90,210 C 110,160 120,120 140,120 C 160,120 170,80 190,30\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <!-- y = x^(1/3) (approx) -->\n  <path d=\"M 50,170 C 100,150 140,140 140,120 C 140,100 180,90 230,70\" fill=\"none\" stroke=\"#10b981\" stroke-width=\"2.2\"/>\n  <circle cx=\"95\" cy=\"165\" r=\"3\" fill=\"currentColor\"/>\n  <circle cx=\"140\" cy=\"120\" r=\"3\" fill=\"currentColor\"/>\n  <circle cx=\"185\" cy=\"75\" r=\"3\" fill=\"currentColor\"/>\n  <text x=\"238\" y=\"34\" fill=\"currentColor\" font-style=\"italic\">y = x</text>\n  <text x=\"192\" y=\"42\" fill=\"#3b82f6\" font-style=\"italic\">f(x)</text>\n  <text x=\"210\" y=\"65\" fill=\"#10b981\" font-style=\"italic\">f⁻¹(x)</text>\n  <text x=\"128\" y=\"133\" fill=\"currentColor\">O</text>\n</svg>"
   },
   {
     "id": "m_sqp2027_1_xvii",
@@ -6277,7 +6281,8 @@
       "cnd_cont",
       "cnd_diff",
       "cnd_cfq"
-    ]
+    ],
+    "svg": "<svg viewBox=\"0 0 320 200\" width=\"300\" height=\"188\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"11\">\n  <line x1=\"20\" y1=\"115\" x2=\"300\" y2=\"115\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <line x1=\"160\" y1=\"185\" x2=\"160\" y2=\"15\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <!-- Left branch with open circle at x=-2 -->\n  <path d=\"M 45,95 Q 75,78 100,72\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <path d=\"M 100,72 Q 130,63 160,60\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <circle cx=\"100\" cy=\"72\" r=\"4\" fill=\"var(--surface,#1b1e23)\" stroke=\"#3b82f6\" stroke-width=\"2\"/>\n  <circle cx=\"160\" cy=\"60\" r=\"4\" fill=\"var(--surface,#1b1e23)\" stroke=\"#3b82f6\" stroke-width=\"2\"/>\n  <!-- Middle branch from x=0 (solid) to x=2 (solid) -->\n  <path d=\"M 160,72 Q 195,75 220,170\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <circle cx=\"160\" cy=\"72\" r=\"3.5\" fill=\"#3b82f6\"/>\n  <circle cx=\"220\" cy=\"170\" r=\"3.5\" fill=\"#3b82f6\"/>\n  <!-- Right branch from x=2 (open) -->\n  <path d=\"M 220,104 Q 250,100 280,68\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <circle cx=\"220\" cy=\"104\" r=\"4\" fill=\"var(--surface,#1b1e23)\" stroke=\"#3b82f6\" stroke-width=\"2\"/>\n  <text x=\"92\" y=\"129\" fill=\"currentColor\">-2</text>\n  <text x=\"150\" y=\"129\" fill=\"currentColor\">0</text>\n  <text x=\"217\" y=\"129\" fill=\"currentColor\">2</text>\n</svg>"
   },
   {
     "id": "m_sqp2027_6_i",
@@ -6379,7 +6384,8 @@
     "subtopicIds": [
       "lpp_graph",
       "lpp_cfq"
-    ]
+    ],
+    "svg": "<svg viewBox=\"0 0 300 240\" width=\"280\" height=\"224\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"11\">\n  <!-- Shaded feasible triangle A(1,1), B(3,3), C(1,7) -->\n  <polygon points=\"80,180 120,140 80,60\" fill=\"rgba(59,130,246,0.28)\" stroke=\"none\"/>\n  <line x1=\"25\" y1=\"200\" x2=\"270\" y2=\"200\" stroke=\"currentColor\" stroke-width=\"1.4\"/>\n  <line x1=\"60\" y1=\"220\" x2=\"60\" y2=\"15\" stroke=\"currentColor\" stroke-width=\"1.4\"/>\n  <!-- x = 1 -->\n  <line x1=\"80\" y1=\"215\" x2=\"80\" y2=\"20\" stroke=\"currentColor\" stroke-width=\"1.6\"/>\n  <!-- y = x -->\n  <line x1=\"40\" y1=\"220\" x2=\"220\" y2=\"40\" stroke=\"currentColor\" stroke-width=\"1.6\"/>\n  <!-- 2x + y = 9 -->\n  <line x1=\"55\" y1=\"10\" x2=\"155\" y2=\"210\" stroke=\"currentColor\" stroke-width=\"1.6\"/>\n  <circle cx=\"80\" cy=\"180\" r=\"3\" fill=\"#3b82f6\"/>\n  <circle cx=\"120\" cy=\"140\" r=\"3\" fill=\"#3b82f6\"/>\n  <circle cx=\"80\" cy=\"60\" r=\"3\" fill=\"#3b82f6\"/>\n  <text x=\"86\" y=\"183\" fill=\"currentColor\">A(1,1)</text>\n  <text x=\"125\" y=\"143\" fill=\"currentColor\">B(3,3)</text>\n  <text x=\"86\" y=\"63\" fill=\"currentColor\">C(1,7)</text>\n  <text x=\"32\" y=\"25\" fill=\"currentColor\">(0,9)</text>\n  <text x=\"148\" y=\"216\" fill=\"currentColor\">(9/2,0)</text>\n  <text x=\"42\" y=\"213\" fill=\"currentColor\">O</text>\n</svg>"
   },
   {
     "id": "m_sqp2027_10",
@@ -6513,7 +6519,8 @@
       "aoi_simple",
       "aoi_two",
       "aoi_cfq"
-    ]
+    ],
+    "svg": "<svg viewBox=\"0 0 300 200\" width=\"280\" height=\"187\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"11\">\n  <line x1=\"25\" y1=\"115\" x2=\"275\" y2=\"115\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <line x1=\"130\" y1=\"185\" x2=\"130\" y2=\"15\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <!-- Curve f(x) -->\n  <path d=\"M 75,148 Q 100,158 130,115 Q 170,58 190,115\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <!-- Tangent L at origin -->\n  <line x1=\"85\" y1=\"175\" x2=\"205\" y2=\"25\" stroke=\"currentColor\" stroke-width=\"1.6\"/>\n  <!-- Vertical dashed from P(a,b) to Q(a,0) -->\n  <line x1=\"190\" y1=\"44\" x2=\"190\" y2=\"115\" stroke=\"currentColor\" stroke-dasharray=\"4 3\" stroke-width=\"1.2\"/>\n  <circle cx=\"190\" cy=\"44\" r=\"3\" fill=\"currentColor\"/>\n  <circle cx=\"190\" cy=\"115\" r=\"3\" fill=\"currentColor\"/>\n  <text x=\"195\" y=\"45\" fill=\"currentColor\">P(a, b)</text>\n  <text x=\"176\" y=\"130\" fill=\"currentColor\">Q(a, 0)</text>\n  <text x=\"118\" y=\"128\" fill=\"currentColor\">O</text>\n  <text x=\"155\" y=\"65\" fill=\"currentColor\" font-style=\"italic\">L</text>\n  <text x=\"192\" y=\"92\" fill=\"#3b82f6\" font-style=\"italic\">f</text>\n</svg>"
   },
   {
     "id": "m_sqp2027_15_ii",
@@ -6530,7 +6537,8 @@
     "subtopicIds": [
       "aoi_simple",
       "aoi_two"
-    ]
+    ],
+    "svg": "<svg viewBox=\"0 0 280 210\" width=\"260\" height=\"195\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"11\">\n  <!-- Axes -->\n  <line x1=\"25\" y1=\"165\" x2=\"260\" y2=\"165\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <line x1=\"130\" y1=\"195\" x2=\"130\" y2=\"15\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <!-- Shaded region between parabola y=-x^2+9 and line y=-3x+9 -->\n  <path d=\"M 130,45 Q 175,68 205,165 L 130,45 Z\" fill=\"rgba(59,130,246,0.28)\" stroke=\"none\"/>\n  <!-- Parabola -->\n  <path d=\"M 55,165 Q 130,-75 205,165\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <!-- Line PQ -->\n  <line x1=\"115\" y1=\"21\" x2=\"220\" y2=\"189\" stroke=\"currentColor\" stroke-width=\"1.6\"/>\n  <circle cx=\"130\" cy=\"45\" r=\"3\" fill=\"currentColor\"/>\n  <circle cx=\"205\" cy=\"165\" r=\"3\" fill=\"currentColor\"/>\n  <text x=\"108\" y=\"46\" fill=\"currentColor\">P</text>\n  <text x=\"208\" y=\"180\" fill=\"currentColor\">Q</text>\n</svg>"
   },
   {
     "id": "m_sqp2027_16",
@@ -6547,7 +6555,8 @@
     "subtopicIds": [
       "rf_comp",
       "rf_fun"
-    ]
+    ],
+    "svg": "<svg viewBox=\"0 0 300 200\" width=\"280\" height=\"187\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"11\">\n  <line x1=\"20\" y1=\"90\" x2=\"280\" y2=\"90\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <line x1=\"50\" y1=\"185\" x2=\"50\" y2=\"15\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <!-- f(x) = x - 6*sqrt(x) + 1 -->\n  <path d=\"M 50,82 Q 70,155 110,155 Q 165,155 255,30\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <line x1=\"110\" y1=\"90\" x2=\"110\" y2=\"155\" stroke=\"currentColor\" stroke-dasharray=\"4 3\" stroke-width=\"1.2\"/>\n  <circle cx=\"50\" cy=\"82\" r=\"3\" fill=\"currentColor\"/>\n  <text x=\"105\" y=\"83\" fill=\"currentColor\">9</text>\n  <text x=\"135\" y=\"45\" fill=\"currentColor\" font-style=\"italic\">f(x) = x - 6√x + 1</text>\n</svg>"
   },
   {
     "id": "m_sqp2027_17_i",
@@ -6786,7 +6795,8 @@
       "cnd_diff",
       "cnd_cont",
       "cnd_cfq"
-    ]
+    ],
+    "svg": "<svg viewBox=\"0 0 340 165\" width=\"320\" height=\"155\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"10\">\n  <!-- (a) y = x^2 smooth -->\n  <g transform=\"translate(10,10)\">\n    <rect x=\"0\" y=\"0\" width=\"70\" height=\"115\" rx=\"6\" fill=\"var(--surface,#1b1e23)\" stroke=\"currentColor\" stroke-opacity=\"0.2\"/>\n    <line x1=\"8\" y1=\"75\" x2=\"62\" y2=\"75\" stroke=\"currentColor\" stroke-width=\"1\"/>\n    <line x1=\"35\" y1=\"18\" x2=\"35\" y2=\"95\" stroke=\"currentColor\" stroke-width=\"1\"/>\n    <path d=\"M 14,32 Q 35,98 56,32\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"1.8\"/>\n    <text x=\"29\" y=\"132\" fill=\"currentColor\">(a)</text>\n  </g>\n  <!-- (b) step/discontinuous -->\n  <g transform=\"translate(92,10)\">\n    <rect x=\"0\" y=\"0\" width=\"70\" height=\"115\" rx=\"6\" fill=\"var(--surface,#1b1e23)\" stroke=\"currentColor\" stroke-opacity=\"0.2\"/>\n    <line x1=\"8\" y1=\"75\" x2=\"62\" y2=\"75\" stroke=\"currentColor\" stroke-width=\"1\"/>\n    <line x1=\"35\" y1=\"18\" x2=\"35\" y2=\"95\" stroke=\"currentColor\" stroke-width=\"1\"/>\n    <line x1=\"12\" y1=\"80\" x2=\"35\" y2=\"80\" stroke=\"#3b82f6\" stroke-width=\"1.8\"/>\n    <line x1=\"35\" y1=\"45\" x2=\"58\" y2=\"45\" stroke=\"#3b82f6\" stroke-width=\"1.8\"/>\n    <text x=\"29\" y=\"132\" fill=\"currentColor\">(b)</text>\n  </g>\n  <!-- (c) y = |x| continuous not differentiable at origin -->\n  <g transform=\"translate(174,10)\">\n    <rect x=\"0\" y=\"0\" width=\"70\" height=\"115\" rx=\"6\" fill=\"var(--surface,#1b1e23)\" stroke=\"currentColor\" stroke-opacity=\"0.2\"/>\n    <line x1=\"8\" y1=\"75\" x2=\"62\" y2=\"75\" stroke=\"currentColor\" stroke-width=\"1\"/>\n    <line x1=\"35\" y1=\"18\" x2=\"35\" y2=\"95\" stroke=\"currentColor\" stroke-width=\"1\"/>\n    <polyline points=\"12,38 35,75 58,38\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2\"/>\n    <circle cx=\"35\" cy=\"75\" r=\"2.5\" fill=\"#3b82f6\"/>\n    <text x=\"29\" y=\"132\" fill=\"currentColor\">(c)</text>\n  </g>\n  <!-- (d) y = x^3 smooth -->\n  <g transform=\"translate(256,10)\">\n    <rect x=\"0\" y=\"0\" width=\"70\" height=\"115\" rx=\"6\" fill=\"var(--surface,#1b1e23)\" stroke=\"currentColor\" stroke-opacity=\"0.2\"/>\n    <line x1=\"8\" y1=\"58\" x2=\"62\" y2=\"58\" stroke=\"currentColor\" stroke-width=\"1\"/>\n    <line x1=\"35\" y1=\"18\" x2=\"35\" y2=\"98\" stroke=\"currentColor\" stroke-width=\"1\"/>\n    <path d=\"M 15,92 C 25,75 30,58 35,58 C 40,58 45,41 55,24\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"1.8\"/>\n    <text x=\"29\" y=\"132\" fill=\"currentColor\">(d)</text>\n  </g>\n</svg>"
   },
   {
     "id": "m_sqp2026_1_viii",
@@ -6901,7 +6911,8 @@
     "answer": "The curve crosses x-axis at three different points. That shows, for different values of $x$, the value of $y$ is zero. That is more than one element in the domain is mapped to the same point 'zero'.",
     "subtopicIds": [
       "rf_fun"
-    ]
+    ],
+    "svg": "<svg viewBox=\"0 0 280 175\" width=\"260\" height=\"162\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"11\">\n  <line x1=\"20\" y1=\"90\" x2=\"260\" y2=\"90\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <line x1=\"140\" y1=\"160\" x2=\"140\" y2=\"15\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <!-- Cubic crossing x-axis 3 times -->\n  <path d=\"M 45,150 Q 85,20 140,90 Q 195,160 235,30\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <text x=\"250\" y=\"103\" fill=\"currentColor\">X</text>\n  <text x=\"145\" y=\"24\" fill=\"currentColor\">Y</text>\n</svg>"
   },
   {
     "id": "m_sqp2026_1_xv",
@@ -7545,7 +7556,8 @@
     "qNum": "1(vii)",
     "marks": 1,
     "question": "Consider the graph $y = x^{1/3}$.\nStatement 1: The above graph is continuous at $x = 0$.\nStatement 2: The above graph is differentiable at $x = 0$.\nWhich of the following is correct?\n(a) Statement 1 is true, and Statement 2 is false.\n(b) Statement 2 is true, and Statement 1 is false.\n(c) Both the statements are true.\n(d) Both the statements are false.\n(Application)",
-    "answer": "(a) Statement 1 is true, and Statement 2 is false."
+    "answer": "(a) Statement 1 is true, and Statement 2 is false.",
+    "svg": "<svg viewBox=\"0 0 280 175\" width=\"260\" height=\"162\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"11\">\n  <line x1=\"20\" y1=\"90\" x2=\"260\" y2=\"90\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <line x1=\"140\" y1=\"160\" x2=\"140\" y2=\"15\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <!-- y = x^(1/3) vertical tangent at origin -->\n  <path d=\"M 40,145 C 105,125 140,115 140,90 C 140,65 175,55 240,35\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <text x=\"195\" y=\"45\" fill=\"currentColor\" font-style=\"italic\">y = x^(1/3)</text>\n</svg>"
   },
   {
     "id": "m_sqp2025_1_viii",
@@ -7663,7 +7675,8 @@
     "qNum": "1(xiv)",
     "marks": 1,
     "question": "The given function $f:\\mathbb{R}\\to\\mathbb{R}$ (whose graph is shown with a horizontal line in the co-domain not cutting the curve) is not an 'onto' function. Give reason.\n(Understanding)",
-    "answer": "Since every line in the co-domain of the function parallel to the $x$-axis does not cut the graph of the function at least at one point, therefore $f(x)$ is not an onto function."
+    "answer": "Since every line in the co-domain of the function parallel to the $x$-axis does not cut the graph of the function at least at one point, therefore $f(x)$ is not an onto function.",
+    "svg": "<svg viewBox=\"0 0 280 175\" width=\"260\" height=\"162\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"11\">\n  <line x1=\"20\" y1=\"120\" x2=\"260\" y2=\"120\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <line x1=\"140\" y1=\"160\" x2=\"140\" y2=\"15\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <!-- Parabola y = x^2 (not onto R) -->\n  <path d=\"M 65,25 Q 140,210 215,25\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <line x1=\"35\" y1=\"142\" x2=\"245\" y2=\"142\" stroke=\"#ef4444\" stroke-dasharray=\"5 4\" stroke-width=\"1.3\"/>\n  <text x=\"190\" y=\"156\" fill=\"#ef4444\" font-size=\"10\">y = c (no pre-image)</text>\n</svg>"
   },
   {
     "id": "m_sqp2025_1_xv",
@@ -8287,7 +8300,8 @@
     "qNum": "1(vii)",
     "marks": 1,
     "question": "Given are four graphs of $f(x)$ at $x = x_{0}$ along with statements. Which one of the following statements is NOT correct about the graphs?\n(a) Graph shows a jump discontinuity at $x_{0}$: $\\lim_{x \\to x_{0}^{+}} f(x) \\ne \\lim_{x \\to x_{0}^{-}} f(x)$\n(b) Graph shows a removable hole at $x_{0}$: $f(x)$ is not defined at $x = x_{0}$\n(c) Graph shows a vertical asymptote at $x_{0}$ (left $-\\infty$, right $+\\infty$): $f(x)$ is not continuous at $x = x_{0}$\n(d) Graph shows a vertical asymptote at $x_{0}$ (both sides $-\\infty$): $f(x)$ is continuous at $x = x_{0}$",
-    "answer": ""
+    "answer": "",
+    "svg": "<svg viewBox=\"0 0 340 165\" width=\"320\" height=\"155\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"10\">\n  <!-- (a) Smooth continuous -->\n  <g transform=\"translate(8,8)\">\n    <rect x=\"0\" y=\"0\" width=\"72\" height=\"115\" rx=\"6\" fill=\"var(--surface,#1b1e23)\" stroke=\"currentColor\" stroke-opacity=\"0.2\"/>\n    <line x1=\"8\" y1=\"88\" x2=\"64\" y2=\"88\" stroke=\"currentColor\" stroke-width=\"1\"/>\n    <line x1=\"36\" y1=\"16\" x2=\"36\" y2=\"100\" stroke=\"currentColor\" stroke-width=\"1\"/>\n    <path d=\"M 12,72 Q 36,20 60,72\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"1.8\"/>\n    <circle cx=\"36\" cy=\"46\" r=\"2.8\" fill=\"#3b82f6\"/>\n    <text x=\"31\" y=\"102\" fill=\"currentColor\" font-size=\"9\">x₀</text>\n    <text x=\"29\" y=\"132\" fill=\"currentColor\">(a)</text>\n  </g>\n  <!-- (b) Removable discontinuity (hole + dot) -->\n  <g transform=\"translate(90,8)\">\n    <rect x=\"0\" y=\"0\" width=\"72\" height=\"115\" rx=\"6\" fill=\"var(--surface,#1b1e23)\" stroke=\"currentColor\" stroke-opacity=\"0.2\"/>\n    <line x1=\"8\" y1=\"88\" x2=\"64\" y2=\"88\" stroke=\"currentColor\" stroke-width=\"1\"/>\n    <line x1=\"36\" y1=\"16\" x2=\"36\" y2=\"100\" stroke=\"currentColor\" stroke-width=\"1\"/>\n    <line x1=\"12\" y1=\"68\" x2=\"60\" y2=\"38\" stroke=\"#3b82f6\" stroke-width=\"1.8\"/>\n    <circle cx=\"36\" cy=\"53\" r=\"3\" fill=\"var(--surface,#1b1e23)\" stroke=\"#3b82f6\" stroke-width=\"1.6\"/>\n    <circle cx=\"36\" cy=\"30\" r=\"2.8\" fill=\"#3b82f6\"/>\n    <text x=\"31\" y=\"102\" fill=\"currentColor\" font-size=\"9\">x₀</text>\n    <text x=\"29\" y=\"132\" fill=\"currentColor\">(b)</text>\n  </g>\n  <!-- (c) Jump discontinuity -->\n  <g transform=\"translate(172,8)\">\n    <rect x=\"0\" y=\"0\" width=\"72\" height=\"115\" rx=\"6\" fill=\"var(--surface,#1b1e23)\" stroke=\"currentColor\" stroke-opacity=\"0.2\"/>\n    <line x1=\"8\" y1=\"88\" x2=\"64\" y2=\"88\" stroke=\"currentColor\" stroke-width=\"1\"/>\n    <line x1=\"36\" y1=\"16\" x2=\"36\" y2=\"100\" stroke=\"currentColor\" stroke-width=\"1\"/>\n    <line x1=\"12\" y1=\"72\" x2=\"36\" y2=\"72\" stroke=\"#3b82f6\" stroke-width=\"1.8\"/>\n    <circle cx=\"36\" cy=\"72\" r=\"2.8\" fill=\"#3b82f6\"/>\n    <line x1=\"36\" y1=\"36\" x2=\"60\" y2=\"36\" stroke=\"#3b82f6\" stroke-width=\"1.8\"/>\n    <circle cx=\"36\" cy=\"36\" r=\"3\" fill=\"var(--surface,#1b1e23)\" stroke=\"#3b82f6\" stroke-width=\"1.6\"/>\n    <text x=\"31\" y=\"102\" fill=\"currentColor\" font-size=\"9\">x₀</text>\n    <text x=\"29\" y=\"132\" fill=\"currentColor\">(c)</text>\n  </g>\n  <!-- (d) Sharp corner (continuous, not differentiable) -->\n  <g transform=\"translate(254,8)\">\n    <rect x=\"0\" y=\"0\" width=\"72\" height=\"115\" rx=\"6\" fill=\"var(--surface,#1b1e23)\" stroke=\"currentColor\" stroke-opacity=\"0.2\"/>\n    <line x1=\"8\" y1=\"88\" x2=\"64\" y2=\"88\" stroke=\"currentColor\" stroke-width=\"1\"/>\n    <line x1=\"36\" y1=\"16\" x2=\"36\" y2=\"100\" stroke=\"currentColor\" stroke-width=\"1\"/>\n    <polyline points=\"12,38 36,75 60,38\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"1.8\"/>\n    <circle cx=\"36\" cy=\"75\" r=\"2.8\" fill=\"#3b82f6\"/>\n    <text x=\"31\" y=\"102\" fill=\"currentColor\" font-size=\"9\">x₀</text>\n    <text x=\"29\" y=\"132\" fill=\"currentColor\">(d)</text>\n  </g>\n</svg>"
   },
   {
     "id": "m_sqp2024_1_viii",
@@ -8305,7 +8319,8 @@
     "qNum": "1(viii)",
     "marks": 1,
     "question": "For the given graph of $g(x)$ (which approaches $y = 7$ from both sides at $x = 2$ with an open circle at $(2, 7)$ and a solid dot at $(2, 3)$), which of the following is true?\n(a) $g(x)$ is continuous and differentiable at $x = 2$\n(b) $g(x)$ is continuous but not differentiable at $x = 2$\n(c) $g(x)$ is not continuous but differentiable at $x = 2$\n(d) $g(x)$ is neither continuous nor differentiable at $x = 2$",
-    "answer": ""
+    "answer": "",
+    "svg": "<svg viewBox=\"0 0 280 185\" width=\"260\" height=\"172\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"11\">\n  <line x1=\"25\" y1=\"150\" x2=\"260\" y2=\"150\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <line x1=\"65\" y1=\"170\" x2=\"65\" y2=\"15\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <path d=\"M 40,125 Q 95,55 150,62 Q 205,68 245,115\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <circle cx=\"150\" cy=\"62\" r=\"4\" fill=\"var(--surface,#1b1e23)\" stroke=\"#3b82f6\" stroke-width=\"2\"/>\n  <circle cx=\"150\" cy=\"115\" r=\"3.5\" fill=\"#3b82f6\"/>\n  <line x1=\"150\" y1=\"62\" x2=\"150\" y2=\"150\" stroke=\"currentColor\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/>\n  <text x=\"48\" y=\"66\" fill=\"currentColor\">7</text>\n  <text x=\"48\" y=\"119\" fill=\"currentColor\">3</text>\n  <text x=\"147\" y=\"165\" fill=\"currentColor\">2</text>\n</svg>"
   },
   {
     "id": "m_sqp2024_1_ix",
@@ -8357,7 +8372,8 @@
     "qNum": "1(xi)",
     "marks": 1,
     "question": "The function $f: X \\to Y$ shown in the arrow diagram (where $X = \\{a, b, c, d, e\\}$, $Y = \\{p, q, r, s\\}$, with $a \\to q$, $b \\to s$, $c \\to p$, $d \\to r$, $e \\to q$) is not invertible. State the reason.",
-    "answer": ""
+    "answer": "",
+    "svg": "<svg viewBox=\"0 0 280 180\" width=\"260\" height=\"167\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"11\">\n  <ellipse cx=\"75\" cy=\"90\" rx=\"38\" ry=\"72\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/>\n  <ellipse cx=\"205\" cy=\"90\" rx=\"38\" ry=\"62\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/>\n  <text x=\"70\" y=\"14\" fill=\"currentColor\" font-weight=\"700\">X</text>\n  <text x=\"200\" y=\"22\" fill=\"currentColor\" font-weight=\"700\">Y</text>\n  <text x=\"68\" y=\"42\" fill=\"currentColor\">a</text><text x=\"68\" y=\"68\" fill=\"currentColor\">b</text>\n  <text x=\"68\" y=\"94\" fill=\"currentColor\">c</text><text x=\"68\" y=\"120\" fill=\"currentColor\">d</text>\n  <text x=\"68\" y=\"146\" fill=\"currentColor\">e</text>\n  <text x=\"202\" y=\"54\" fill=\"currentColor\">p</text><text x=\"202\" y=\"80\" fill=\"currentColor\">q</text>\n  <text x=\"202\" y=\"106\" fill=\"currentColor\">r</text><text x=\"202\" y=\"132\" fill=\"currentColor\">s</text>\n  <line x1=\"82\" y1=\"39\" x2=\"194\" y2=\"77\" stroke=\"#3b82f6\" stroke-width=\"1.5\"/>\n  <line x1=\"82\" y1=\"65\" x2=\"194\" y2=\"51\" stroke=\"#3b82f6\" stroke-width=\"1.5\"/>\n  <line x1=\"82\" y1=\"91\" x2=\"194\" y2=\"77\" stroke=\"#3b82f6\" stroke-width=\"1.5\"/>\n  <line x1=\"82\" y1=\"117\" x2=\"194\" y2=\"103\" stroke=\"#3b82f6\" stroke-width=\"1.5\"/>\n  <line x1=\"82\" y1=\"143\" x2=\"194\" y2=\"129\" stroke=\"#3b82f6\" stroke-width=\"1.5\"/>\n</svg>"
   },
   {
     "id": "m_sqp2024_1_xii",
@@ -8754,7 +8770,8 @@
     "qNum": "15(i)",
     "marks": 1,
     "question": "Observe the vector star diagram ($O \\to P \\to Q \\to R \\to S$) and the expressions that follow:\n(1) $\\vec{SO}$\n(2) $\\vec{OS}$\n(3) $-\\vec{SO}$\n(4) $-\\vec{OS}$\nWhich of the above represents $\\vec{OP} + \\vec{PQ} + \\vec{QR} + \\vec{RS}$?\n(a) only (1)\n(b) only (2)\n(c) only (1) and (4)\n(d) only (2) and (3)",
-    "answer": ""
+    "answer": "",
+    "svg": "<svg viewBox=\"0 0 280 185\" width=\"260\" height=\"172\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"11\">\n  <!-- Vector polygon O -> P -> Q -> R -> S -->\n  <defs>\n    <marker id=\"arrB\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\">\n      <polygon points=\"0,0 7,3.5 0,7\" fill=\"#3b82f6\"/>\n    </marker>\n    <marker id=\"arrR\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\">\n      <polygon points=\"0,0 7,3.5 0,7\" fill=\"#ef4444\"/>\n    </marker>\n  </defs>\n  <line x1=\"50\" y1=\"145\" x2=\"115\" y2=\"155\" stroke=\"#3b82f6\" stroke-width=\"2\" marker-end=\"url(#arrB)\"/>\n  <line x1=\"115\" y1=\"155\" x2=\"210\" y2=\"110\" stroke=\"#3b82f6\" stroke-width=\"2\" marker-end=\"url(#arrB)\"/>\n  <line x1=\"210\" y1=\"110\" x2=\"180\" y2=\"35\" stroke=\"#3b82f6\" stroke-width=\"2\" marker-end=\"url(#arrB)\"/>\n  <line x1=\"180\" y1=\"35\" x2=\"75\" y2=\"48\" stroke=\"#3b82f6\" stroke-width=\"2\" marker-end=\"url(#arrB)\"/>\n  <line x1=\"75\" y1=\"48\" x2=\"50\" y2=\"145\" stroke=\"#ef4444\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\" marker-end=\"url(#arrR)\"/>\n  <circle cx=\"50\" cy=\"145\" r=\"3\" fill=\"currentColor\"/>\n  <circle cx=\"115\" cy=\"155\" r=\"3\" fill=\"currentColor\"/>\n  <circle cx=\"210\" cy=\"110\" r=\"3\" fill=\"currentColor\"/>\n  <circle cx=\"180\" cy=\"35\" r=\"3\" fill=\"currentColor\"/>\n  <circle cx=\"75\" cy=\"48\" r=\"3\" fill=\"currentColor\"/>\n  <text x=\"34\" y=\"150\" fill=\"currentColor\" font-weight=\"700\">O</text>\n  <text x=\"112\" y=\"172\" fill=\"currentColor\" font-weight=\"700\">P</text>\n  <text x=\"218\" y=\"114\" fill=\"currentColor\" font-weight=\"700\">Q</text>\n  <text x=\"184\" y=\"30\" fill=\"currentColor\" font-weight=\"700\">R</text>\n  <text x=\"61\" y=\"42\" fill=\"currentColor\" font-weight=\"700\">S</text>\n</svg>"
   },
   {
     "id": "m_sqp2024_15_ii",
@@ -9268,7 +9285,8 @@
     "subject": "maths",
     "source": "cfq",
     "year": 2024,
-    "paper": "ISC CFQ 2024"
+    "paper": "ISC CFQ 2024",
+    "svg": "<svg viewBox=\"0 0 300 185\" width=\"280\" height=\"173\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"11\">\n  <line x1=\"20\" y1=\"125\" x2=\"280\" y2=\"125\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <line x1=\"150\" y1=\"170\" x2=\"150\" y2=\"15\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <!-- Corner at x=-1, jump at x=0, corner at x=1 -->\n  <polyline points=\"45,45 100,100 150,50\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <circle cx=\"150\" cy=\"50\" r=\"3.5\" fill=\"var(--surface,#1b1e23)\" stroke=\"#3b82f6\" stroke-width=\"2\"/>\n  <polyline points=\"150,95 200,125 255,40\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <circle cx=\"150\" cy=\"95\" r=\"3.5\" fill=\"#3b82f6\"/>\n  <text x=\"91\" y=\"140\" fill=\"currentColor\">-1</text>\n  <text x=\"139\" y=\"140\" fill=\"currentColor\">0</text>\n  <text x=\"197\" y=\"140\" fill=\"currentColor\">1</text>\n</svg>"
   },
   {
     "id": "m_cfq2024_23",
@@ -10249,7 +10267,8 @@
     "subject": "maths",
     "source": "cfq",
     "year": 2024,
-    "paper": "ISC CFQ 2024"
+    "paper": "ISC CFQ 2024",
+    "svg": "<svg viewBox=\"0 0 280 185\" width=\"260\" height=\"172\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"11\">\n  <line x1=\"20\" y1=\"135\" x2=\"260\" y2=\"135\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <line x1=\"65\" y1=\"170\" x2=\"65\" y2=\"15\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <!-- Parabola f(x) = -(x-h)^2 + 2k -->\n  <path d=\"M 80,155 Q 150,15 220,155\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <!-- Exponential g(x) = e^(x-2) + k -->\n  <path d=\"M 40,102 Q 145,100 185,68 Q 212,45 232,18\" fill=\"none\" stroke=\"#10b981\" stroke-width=\"2.2\"/>\n  <circle cx=\"150\" cy=\"85\" r=\"3\" fill=\"currentColor\"/>\n  <text x=\"108\" y=\"38\" fill=\"#3b82f6\" font-style=\"italic\">f(x)</text>\n  <text x=\"200\" y=\"30\" fill=\"#10b981\" font-style=\"italic\">g(x)</text>\n</svg>"
   },
   {
     "id": "m_cfq2024_92",
@@ -10388,7 +10407,8 @@
     "subject": "maths",
     "source": "cfq",
     "year": 2024,
-    "paper": "ISC CFQ 2024"
+    "paper": "ISC CFQ 2024",
+    "svg": "<svg viewBox=\"0 0 300 175\" width=\"280\" height=\"163\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"11\">\n  <line x1=\"20\" y1=\"95\" x2=\"280\" y2=\"95\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <line x1=\"45\" y1=\"160\" x2=\"45\" y2=\"15\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <!-- Shaded area under sine-like arch -->\n  <path d=\"M 45,95 Q 105,10 165,95 Q 225,180 265,95\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <path d=\"M 45,95 Q 105,10 165,95 L 45,95 Z\" fill=\"rgba(59,130,246,0.22)\" stroke=\"none\"/>\n  <text x=\"34\" y=\"109\" fill=\"currentColor\">O</text>\n  <text x=\"160\" y=\"110\" fill=\"currentColor\">π</text>\n  <text x=\"258\" y=\"110\" fill=\"currentColor\">2π</text>\n  <text x=\"27\" y=\"36\" fill=\"currentColor\">y</text>\n</svg>"
   },
   {
     "id": "m_cfq2024_100",
@@ -11191,7 +11211,8 @@
     "source": "pyq",
     "year": 2026,
     "paper": "ISC 2026 Improvement",
-    "answer": ""
+    "answer": "",
+    "svg": "<svg viewBox=\"0 0 280 175\" width=\"260\" height=\"162\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"11\">\n  <line x1=\"20\" y1=\"125\" x2=\"260\" y2=\"125\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <line x1=\"140\" y1=\"160\" x2=\"140\" y2=\"15\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <line x1=\"25\" y1=\"80\" x2=\"105\" y2=\"80\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <circle cx=\"105\" cy=\"80\" r=\"3\" fill=\"#3b82f6\"/>\n  <polyline points=\"105,80 140,125 175,80\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <line x1=\"175\" y1=\"80\" x2=\"255\" y2=\"80\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <text x=\"95\" y=\"140\" fill=\"currentColor\">-1</text>\n  <text x=\"172\" y=\"140\" fill=\"currentColor\">1</text>\n  <text x=\"128\" y=\"75\" fill=\"currentColor\">1</text>\n  <text x=\"128\" y=\"140\" fill=\"currentColor\">0</text>\n</svg>"
   },
   {
     "id": "m_pyq2026ie_2_i",
@@ -13013,7 +13034,8 @@
     "source": "pyq",
     "year": 2025,
     "paper": "ISC 2025 Improvement",
-    "answer": ""
+    "answer": "",
+    "svg": "<svg viewBox=\"0 0 280 180\" width=\"260\" height=\"167\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"11\">\n  <line x1=\"60\" y1=\"35\" x2=\"230\" y2=\"150\" stroke=\"currentColor\" stroke-width=\"1.8\"/>\n  <line x1=\"185\" y1=\"30\" x2=\"70\" y2=\"155\" stroke=\"currentColor\" stroke-width=\"1.8\"/>\n  <circle cx=\"129\" cy=\"81\" r=\"3.5\" fill=\"#3b82f6\"/>\n  <text x=\"35\" y=\"34\" fill=\"currentColor\">A(a)</text>\n  <text x=\"190\" y=\"32\" fill=\"currentColor\">B(b)</text>\n  <text x=\"233\" y=\"154\" fill=\"currentColor\">C(c)</text>\n  <text x=\"45\" y=\"160\" fill=\"currentColor\">D(d)</text>\n  <text x=\"135\" y=\"79\" fill=\"#3b82f6\" font-weight=\"700\">P</text>\n  <text x=\"95\" y=\"54\" fill=\"currentColor\">2</text>\n  <text x=\"180\" y=\"112\" fill=\"currentColor\">3</text>\n  <text x=\"155\" y=\"50\" fill=\"currentColor\">1</text>\n  <text x=\"95\" y=\"118\" fill=\"currentColor\">4</text>\n</svg>"
   },
   {
     "id": "m_pyq2025ie_15_ii",
@@ -13573,7 +13595,8 @@
     "source": "pyq",
     "year": 2025,
     "paper": "ISC 2025 Board",
-    "answer": ""
+    "answer": "",
+    "svg": "<svg viewBox=\"0 0 280 190\" width=\"260\" height=\"176\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"11\">\n  <line x1=\"20\" y1=\"95\" x2=\"260\" y2=\"95\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <line x1=\"140\" y1=\"180\" x2=\"140\" y2=\"15\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <path d=\"M 45,25 Q 95,210 140,95 Q 185,-20 235,165\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <circle cx=\"95\" cy=\"148\" r=\"3\" fill=\"currentColor\"/>\n  <circle cx=\"185\" cy=\"42\" r=\"3\" fill=\"currentColor\"/>\n  <text x=\"72\" y=\"166\" fill=\"currentColor\">A(a, b)</text>\n  <text x=\"172\" y=\"32\" fill=\"currentColor\">B(c, d)</text>\n  <text x=\"115\" y=\"90\" fill=\"currentColor\">(0,0)</text>\n</svg>"
   },
   {
     "id": "m_pyq2025_10",
@@ -13672,7 +13695,8 @@
     "source": "pyq",
     "year": 2025,
     "paper": "ISC 2025 Board",
-    "answer": ""
+    "answer": "",
+    "svg": "<svg viewBox=\"0 0 320 160\" width=\"300\" height=\"150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"11\">\n  <g transform=\"translate(10,5)\">\n    <line x1=\"15\" y1=\"70\" x2=\"135\" y2=\"70\" stroke=\"currentColor\" stroke-width=\"1.2\"/>\n    <line x1=\"75\" y1=\"125\" x2=\"75\" y2=\"15\" stroke=\"currentColor\" stroke-width=\"1.2\"/>\n    <path d=\"M 35,112 C 55,110 65,90 75,70 C 85,50 95,30 115,28\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n    <circle cx=\"35\" cy=\"112\" r=\"2.5\" fill=\"currentColor\"/><circle cx=\"115\" cy=\"28\" r=\"2.5\" fill=\"currentColor\"/>\n    <text x=\"52\" y=\"144\" fill=\"currentColor\">Graph 1</text>\n  </g>\n  <g transform=\"translate(170,5)\">\n    <line x1=\"15\" y1=\"70\" x2=\"135\" y2=\"70\" stroke=\"currentColor\" stroke-width=\"1.2\"/>\n    <line x1=\"75\" y1=\"125\" x2=\"75\" y2=\"15\" stroke=\"currentColor\" stroke-width=\"1.2\"/>\n    <path d=\"M 35,115 C 36,92 58,82 75,70 C 92,58 114,48 115,25\" fill=\"none\" stroke=\"#10b981\" stroke-width=\"2.2\"/>\n    <circle cx=\"35\" cy=\"115\" r=\"2.5\" fill=\"currentColor\"/><circle cx=\"115\" cy=\"25\" r=\"2.5\" fill=\"currentColor\"/>\n    <text x=\"52\" y=\"144\" fill=\"currentColor\">Graph 2</text>\n  </g>\n</svg>"
   },
   {
     "id": "m_pyq2025_14",
@@ -13922,7 +13946,8 @@
     "source": "pyq",
     "year": 2024,
     "paper": "ISC 2024 Board",
-    "answer": ""
+    "answer": "",
+    "svg": "<svg viewBox=\"0 0 300 175\" width=\"280\" height=\"163\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"11\">\n  <line x1=\"20\" y1=\"95\" x2=\"280\" y2=\"95\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <line x1=\"110\" y1=\"160\" x2=\"110\" y2=\"15\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <path d=\"M 40,65 Q 55,130 110,130\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <circle cx=\"110\" cy=\"130\" r=\"3.5\" fill=\"var(--surface,#1b1e23)\" stroke=\"#3b82f6\" stroke-width=\"2\"/>\n  <path d=\"M 110,95 A 35 35 0 0 0 180,95\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <path d=\"M 180,95 A 35 35 0 0 1 250,95\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <text x=\"100\" y=\"110\" fill=\"currentColor\">0</text>\n  <text x=\"176\" y=\"112\" fill=\"currentColor\">2</text>\n  <text x=\"247\" y=\"112\" fill=\"currentColor\">4</text>\n</svg>"
   },
   {
     "id": "m_pyq2024_1_v",
@@ -14069,7 +14094,8 @@
     "source": "pyq",
     "year": 2024,
     "paper": "ISC 2024 Board",
-    "answer": ""
+    "answer": "",
+    "svg": "<svg viewBox=\"0 0 320 155\" width=\"300\" height=\"145\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"11\">\n  <g transform=\"translate(10,5)\">\n    <line x1=\"15\" y1=\"65\" x2=\"135\" y2=\"65\" stroke=\"currentColor\" stroke-width=\"1.2\"/>\n    <line x1=\"75\" y1=\"120\" x2=\"75\" y2=\"12\" stroke=\"currentColor\" stroke-width=\"1.2\"/>\n    <path d=\"M 20,22 Q 45,25 55,75 Q 75,115 100,65 Q 115,28 135,32\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n    <text x=\"52\" y=\"138\" fill=\"currentColor\">Graph A</text>\n  </g>\n  <g transform=\"translate(170,5)\">\n    <line x1=\"15\" y1=\"65\" x2=\"135\" y2=\"65\" stroke=\"currentColor\" stroke-width=\"1.2\"/>\n    <line x1=\"75\" y1=\"120\" x2=\"75\" y2=\"12\" stroke=\"currentColor\" stroke-width=\"1.2\"/>\n    <path d=\"M 105,22 C 45,25 45,55 75,65 C 105,75 105,105 45,108\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"2.2\"/>\n    <text x=\"52\" y=\"138\" fill=\"currentColor\">Graph B</text>\n  </g>\n</svg>"
   },
   {
     "id": "m_pyq2024_1_xiv",
@@ -14460,7 +14486,8 @@
     "source": "pyq",
     "year": 2024,
     "paper": "ISC 2024 Board",
-    "answer": ""
+    "answer": "",
+    "svg": "<svg viewBox=\"0 0 280 200\" width=\"260\" height=\"186\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"11\">\n  <!-- Axes -->\n  <line x1=\"90\" y1=\"130\" x2=\"255\" y2=\"130\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <line x1=\"90\" y1=\"130\" x2=\"90\" y2=\"18\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <line x1=\"90\" y1=\"130\" x2=\"35\" y2=\"175\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <!-- Cuboid edges -->\n  <rect x=\"90\" y=\"55\" width=\"120\" height=\"75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" opacity=\"0.7\"/>\n  <rect x=\"52\" y=\"88\" width=\"120\" height=\"75\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"1.6\"/>\n  <line x1=\"90\" y1=\"55\" x2=\"52\" y2=\"88\" stroke=\"currentColor\" stroke-width=\"1.2\"/>\n  <line x1=\"210\" y1=\"55\" x2=\"172\" y2=\"88\" stroke=\"currentColor\" stroke-width=\"1.2\"/>\n  <line x1=\"210\" y1=\"130\" x2=\"172\" y2=\"163\" stroke=\"currentColor\" stroke-width=\"1.2\"/>\n  <line x1=\"90\" y1=\"130\" x2=\"52\" y2=\"163\" stroke=\"currentColor\" stroke-width=\"1.2\"/>\n  <circle cx=\"172\" cy=\"88\" r=\"3.5\" fill=\"#3b82f6\"/>\n  <text x=\"176\" y=\"85\" fill=\"#3b82f6\" font-weight=\"700\">P(a, b, c)</text>\n  <text x=\"76\" y=\"130\" fill=\"currentColor\">O</text>\n  <text x=\"25\" y=\"182\" fill=\"currentColor\">X</text>\n  <text x=\"258\" y=\"133\" fill=\"currentColor\">Y</text>\n  <text x=\"80\" y=\"22\" fill=\"currentColor\">Z</text>\n</svg>"
   },
   {
     "id": "m_pyq2024_15_iv",

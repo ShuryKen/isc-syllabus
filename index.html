@@ -892,6 +892,14 @@
     text-align: center;
   }
 
+
+  .ana-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 6px; }
+  .ana-table th, .ana-table td { padding: 7px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+  .ana-table th { color: var(--text-muted); font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.03em; }
+  .ana-table td:last-child, .ana-table th:last-child { text-align: right; }
+  .ana-bar { height: 6px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+  .ana-bar-fill { height: 100%; border-radius: 999px; }
+
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -962,6 +970,13 @@
       <div>
         <div class="launcher-btn-title">Revision</div>
         <div class="launcher-btn-sub" id="launcherStrongCount">Strong topics · PYQ, Specimen & CFQ</div>
+      </div>
+      <span class="launcher-arrow">→</span>
+    </button>
+    <button class="launcher-btn secondary" id="goSettingsBtn">
+      <div>
+        <div class="launcher-btn-title">Settings</div>
+        <div class="launcher-btn-sub">Theme, active subjects, chapter order & account</div>
       </div>
       <span class="launcher-arrow">→</span>
     </button>
@@ -1234,10 +1249,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
       <span>Mistakes</span>
     </button>
-    <button class="nav-btn" data-view="settings">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      <span>Settings</span>
-    </button>
+
   </nav>
 </div>
 
@@ -1599,6 +1611,7 @@ function makeDefaultUserData(username, passwordHash) {
     },
     onboardingDone: false,
     dailySnapshot: null,
+    testHistory: [],
     updatedAt: Date.now()
   };
 }
@@ -1618,6 +1631,7 @@ function normalizeData(d) {
     },
     onboardingDone: !!d.onboardingDone,
     dailySnapshot: d.dailySnapshot && typeof d.dailySnapshot === "object" ? d.dailySnapshot : null,
+    testHistory: Array.isArray(d.testHistory) ? d.testHistory : [],
     updatedAt: d.updatedAt || Date.now()
   };
 
@@ -1890,8 +1904,15 @@ function openLauncher() {
   window.scrollTo({ top: 0 });
 }
 
-document.getElementById("goTrackerBtn").onclick = () => openMainApp();
+document.getElementById("goTrackerBtn").onclick = () => {
+  activeView = "home";
+  openMainApp("home");
+};
 document.getElementById("goRevisionBtn").onclick = () => openRevision();
+document.getElementById("goSettingsBtn").onclick = () => {
+  activeView = "settings";
+  openMainApp("settings");
+};
 document.getElementById("trackerHomeBtn").onclick = () => openLauncher();
 document.getElementById("revBackBtn").onclick = () => {
   if (revSelectedSub) {
@@ -2120,10 +2141,10 @@ function getUnitOfChapter(subj, chId) {
   return ch ? ch.unit : "";
 }
 
-function renderPreparedness(scored, maxMarks, totalSec) {
+function renderPreparedness(scored, maxMarks, totalSec, targetMinutes = 180) {
   const pct = maxMarks > 0 ? (scored / maxMarks) * 100 : 0;
   const paceMinPerMark = maxMarks > 0 ? (totalSec / 60) / maxMarks : 0;
-  const boardPace = 180 / 80; // 2.25 min/mark
+  const boardPace = targetMinutes / 80;
   let speedLabel = "On Board Pace", speedKey = "strong";
   if (paceMinPerMark > boardPace * 1.25) { speedLabel = "Needs Speed"; speedKey = "weak"; }
   else if (paceMinPerMark > boardPace * 1.02) { speedLabel = "Slightly Slow"; speedKey = "okay"; }
@@ -2359,6 +2380,41 @@ function renderRevision() {
     box.querySelector("#goRevPyq").onclick = () => { revMode = "pyq"; revSelectedSub = null; renderRevision(); };
     box.querySelector("#goRevTest").onclick = () => { revMode = "test_setup"; testCfg.subject = revSubject; renderRevision(); };
     box.querySelector("#goRevMock").onclick = () => { revMode = "mock_setup"; mockCfg.subject = revSubject; renderRevision(); };
+
+    // Saved Test & Mock History
+    const hist = (userData && Array.isArray(userData.testHistory)) ? userData.testHistory : [];
+    if (hist.length) {
+      const hHtml = `
+        <div class="card" style="margin-top:14px;">
+          <div class="card-title">
+            <span>Saved Test &amp; Mock History</span>
+            <span class="subtle">${hist.length} saved</span>
+          </div>
+          ${hist.slice(0, 15).map((h, i) => `
+            <div class="entry-row">
+              <div style="min-width:0;">
+                <div style="font-size:13.5px; font-weight:700;">${escapeHtml(h.kind === "mock" ? "Mock Paper" : "Q-wise Test")} · ${escapeHtml(SUBJECT_META[h.subject]?.short || h.subject)}</div>
+                <div class="subtle">${escapeHtml(formatShortDate(h.date))} · ${h.scored}/${h.maxMarks} (${h.pct.toFixed(0)}%) · ${fmtClock(h.elapsedSec)}</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+                <span class="badge badge-${h.prepKey || "okay"}">${escapeHtml(h.prepLabel || "")}</span>
+                <button class="btn btn-danger btn-sm" data-delth="${i}" style="min-height:28px; padding:4px 8px; font-size:11px;">×</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      box.insertAdjacentHTML("beforeend", hHtml);
+      box.querySelectorAll("[data-delth]").forEach(btn => {
+        btn.onclick = () => {
+          const idx = Number(btn.dataset.delth);
+          userData.testHistory.splice(idx, 1);
+          scheduleSave();
+          renderRevision();
+          showToast("Entry removed");
+        };
+      });
+    }
     return;
   }
 
@@ -2672,8 +2728,13 @@ function renderRevision() {
     box.querySelector("#testStopBtn").onclick = () => { stopRevTimer(); clearTestDraft(); revMode = "test_summary"; renderRevision(); };
     if (box.querySelector("#testAnsBtn")) {
       box.querySelector("#testAnsBtn").onclick = () => {
-        if (!testState.showAns) testState.paused = true;
-        testState.showAns = !testState.showAns;
+        if (!testState.showAns) {
+          testState.paused = true;
+          testState.showAns = true;
+        } else {
+          testState.showAns = false;
+          testState.paused = false;
+        }
         saveTestDraft();
         renderRevision();
       };
@@ -2690,37 +2751,184 @@ function renderRevision() {
   }
 
   if (revMode === "test_summary" && testState) {
+    const subj = testState.cfg.subject;
     titleEl.textContent = "Test Analysis";
-    subEl.textContent = SUBJECT_META[testState.cfg.subject].name;
+    subEl.textContent = SUBJECT_META[subj].name;
     const res = testState.results;
     const maxTotal = res.reduce((a, r) => a + r.marks, 0);
     const scoredTotal = res.reduce((a, r) => a + r.scored, 0);
-    const prep = renderPreparedness(scoredTotal, maxTotal, testState.elapsedSec);
+    const prep = renderPreparedness(scoredTotal, maxTotal, testState.elapsedSec, 180);
     const cOk = res.filter(r => r.status === "correct").length;
     const cPart = res.filter(r => r.status === "partial").length;
     const cWr = res.filter(r => r.status === "wrong").length;
     const cSk = res.filter(r => r.status === "unattempted").length;
+    const attempted = cOk + cPart + cWr;
+    const attemptMarks = res.filter(r => r.status !== "unattempted").reduce((a, r) => a + r.marks, 0);
+    const accuracyPct = attemptMarks > 0 ? (scoredTotal / attemptMarks) * 100 : 0;
+    const avgTimePerQ = res.length ? testState.elapsedSec / res.length : 0;
     countBadge.textContent = `${prep.pct.toFixed(0)}%`;
+
+    // Chapter-wise breakdown
+    const chMap = {};
+    res.forEach(r => {
+      if (!chMap[r.chapterId]) chMap[r.chapterId] = { scored: 0, max: 0, count: 0, timeSec: 0 };
+      chMap[r.chapterId].scored += r.scored;
+      chMap[r.chapterId].max += r.marks;
+      chMap[r.chapterId].count++;
+      chMap[r.chapterId].timeSec += (r.timeSec || 0);
+    });
+    const chRows = Object.entries(chMap).map(([cid, d]) => {
+      const ch = getChapterById(subj, cid);
+      const pct = d.max > 0 ? (d.scored / d.max) * 100 : 0;
+      const key = pct >= 75 ? "strong" : pct >= 45 ? "okay" : "weak";
+      return { cid, title: ch ? ch.title : cid, ...d, pct, key };
+    }).sort((a, b) => a.pct - b.pct);
+
+    // Marks-wise breakdown
+    const mMap = {};
+    res.forEach(r => {
+      if (!mMap[r.marks]) mMap[r.marks] = { scored: 0, max: 0, count: 0, timeSec: 0 };
+      mMap[r.marks].scored += r.scored;
+      mMap[r.marks].max += r.marks;
+      mMap[r.marks].count++;
+      mMap[r.marks].timeSec += (r.timeSec || 0);
+    });
+    const mRows = Object.keys(mMap).map(Number).sort((a,b) => a - b).map(m => ({
+      m, ...mMap[m],
+      pct: mMap[m].max > 0 ? (mMap[m].scored / mMap[m].max) * 100 : 0,
+      avgMin: mMap[m].count > 0 ? (mMap[m].timeSec / 60) / mMap[m].count : 0,
+      targetMin: m * 2.25
+    }));
+
+    const missed = res.filter(r => r.status === "wrong" || r.status === "partial" || r.status === "unattempted");
 
     box.innerHTML = `
       <div class="stats-grid">
         <div class="stat-box">
-          <div class="stat-label">Score</div>
+          <div class="stat-label">Score &amp; Readiness</div>
           <div class="stat-value">${scoredTotal}/${maxTotal}</div>
           <div class="stat-sub">${prep.pct.toFixed(1)}% · <span class="badge badge-${prep.prepKey}">${prep.prepLabel}</span></div>
         </div>
         <div class="stat-box">
-          <div class="stat-label">Time & Pace</div>
+          <div class="stat-label">Time &amp; Pace</div>
           <div class="stat-value">${fmtClock(testState.elapsedSec)}</div>
-          <div class="stat-sub">${prep.paceMinPerMark.toFixed(2)}m/mark · <span class="badge badge-${prep.speedKey}">${prep.speedLabel}</span></div>
+          <div class="stat-sub">${prep.paceMinPerMark.toFixed(2)}m/m · <span class="badge badge-${prep.speedKey}">${prep.speedLabel}</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Accuracy (Attempted)</div>
+          <div class="stat-value">${accuracyPct.toFixed(0)}%</div>
+          <div class="stat-sub">${attempted}/${res.length} attempted</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Avg Time / Question</div>
+          <div class="stat-value">${fmtClock(avgTimePerQ)}</div>
+          <div class="stat-sub">Board: 2.25 min/mark</div>
         </div>
       </div>
+
       <div class="card">
-        <div class="card-title"><span>Breakdown</span><span class="subtle">Board pace: 2.25 min/mark</span></div>
+        <div class="card-title"><span>Question Outcome</span><span class="subtle">${res.length} Qs</span></div>
         <div class="muted">Correct: <strong>${cOk}</strong> · Partial: <strong>${cPart}</strong> · Wrong: <strong>${cWr}</strong> · Unattempted: <strong>${cSk}</strong></div>
+      </div>
+
+      ${chRows.length ? `
+      <div class="card">
+        <div class="card-title"><span>Chapter-wise Performance</span><span class="subtle">Weakest first</span></div>
+        ${chRows.map(c => `
+          <div style="margin-bottom:9px;">
+            <div style="display:flex; justify-content:space-between; font-size:13px;">
+              <strong>${escapeHtml(c.title)}</strong>
+              <span class="muted">${c.scored}/${c.max} (${c.pct.toFixed(0)}%) · ${fmtClock(c.timeSec)}</span>
+            </div>
+            <div class="ana-bar"><div class="ana-bar-fill" style="width:${c.pct}%; background:var(--${c.key});"></div></div>
+          </div>
+        `).join("")}
+      </div>` : ""}
+
+      ${mRows.length ? `
+      <div class="card">
+        <div class="card-title"><span>Marks-wise Speed &amp; Accuracy</span></div>
+        <table class="ana-table">
+          <thead><tr><th>Type</th><th>Score</th><th>Avg Time</th><th>Target</th></tr></thead>
+          <tbody>
+            ${mRows.map(r => `
+              <tr>
+                <td><strong>${r.m}m</strong> (${r.count})</td>
+                <td>${r.scored}/${r.max} (${r.pct.toFixed(0)}%)</td>
+                <td>${r.avgMin.toFixed(1)}m</td>
+                <td class="subtle">${r.targetMin.toFixed(1)}m</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>` : ""}
+
+      ${missed.length ? `
+      <div class="card">
+        <div class="card-title"><span>Review Needed (${missed.length})</span><span class="subtle">Wrong / Partial / Skipped</span></div>
+        ${missed.map(r => {
+          const ch = getChapterById(subj, r.chapterId);
+          return `
+            <div class="entry-row">
+              <div style="min-width:0;">
+                <div style="font-size:13px; font-weight:700;">${escapeHtml(r.paper)}${r.qNum ? " · Q" + escapeHtml(r.qNum) : ""}</div>
+                <div class="subtle">${escapeHtml(ch?.title || "")} · ${r.scored}/${r.marks}m · ${fmtClock(r.timeSec || 0)}</div>
+              </div>
+              <span class="badge badge-${r.status === "partial" ? "okay" : r.status === "wrong" ? "weak" : "untouched"}">${r.status}</span>
+            </div>
+          `;
+        }).join("")}
+      </div>` : ""}
+
+      <div style="display:flex; gap:8px; margin-bottom:9px;">
+        <button class="btn btn-secondary" id="saveTestHistBtn" style="flex:1;" ${testState._saved ? "disabled" : ""}>${testState._saved ? "✓ Saved to History" : "Save Test to History"}</button>
+        <button class="btn btn-secondary" id="logTestSumsBtn" style="flex:1;" ${testState._logged ? "disabled" : ""}>${testState._logged ? "✓ Logged to Practice" : "Log to Practice"}</button>
       </div>
       <button class="btn btn-primary btn-block" id="testNewBtn">Start Another Test</button>
     `;
+
+    box.querySelector("#saveTestHistBtn").onclick = () => {
+      if (testState._saved) return;
+      userData.testHistory = userData.testHistory || [];
+      userData.testHistory.unshift({
+        id: "th_" + Date.now(),
+        kind: "test",
+        subject: subj,
+        date: todayISO(),
+        scored: scoredTotal,
+        maxMarks: maxTotal,
+        pct: prep.pct,
+        elapsedSec: testState.elapsedSec,
+        prepLabel: prep.prepLabel,
+        prepKey: prep.prepKey,
+        counts: { ok: cOk, partial: cPart, wrong: cWr, skipped: cSk }
+      });
+      testState._saved = true;
+      scheduleSave(true);
+      showToast("Test saved to History");
+      renderRevision();
+    };
+
+    box.querySelector("#logTestSumsBtn").onclick = () => {
+      if (testState._logged) return;
+      const st = getSubjState(subj);
+      const today = todayISO();
+      let totalLogged = 0;
+      Object.entries(chMap).forEach(([cid, d]) => {
+        if (d.count > 0) {
+          st.sumLogs.unshift({
+            id: "l_" + Date.now() + "_" + Math.random().toString(36).slice(2,6),
+            chapterId: cid, subtopicId: "", count: d.count, date: today, createdAt: Date.now()
+          });
+          totalLogged += d.count;
+        }
+      });
+      testState._logged = true;
+      scheduleSave(true);
+      showToast(`Logged ${totalLogged} question${totalLogged === 1 ? "" : "s"} to Practice`);
+      renderRevision();
+    };
+
     box.querySelector("#testNewBtn").onclick = () => { revMode = "test_setup"; renderRevision(); };
     return;
   }
@@ -2787,7 +2995,7 @@ function renderRevision() {
 
   if (revMode === "mock_run" && mockState) {
     titleEl.textContent = `${SUBJECT_META[mockState.cfg.subject].short} Mock Paper`;
-    subEl.textContent = "80 Marks · 3 Hours Target";
+    subEl.textContent = "80 Marks · 3h 15m Target (incl. 15m reading)";
     countBadge.textContent = "80m";
 
     const renderQBlock = (q, slotKey, isOr) => {
@@ -2814,7 +3022,7 @@ function renderRevision() {
     box.innerHTML = `
       <div class="timer-bar">
         <div>
-          <div class="subtle">Elapsed Time (Board: 3:00:00)</div>
+          <div class="subtle">Elapsed Time (Board: 3:15:00)</div>
           <div class="timer-clock ${mockState.paused ? "paused" : ""}" id="mockTotalClock">${fmtClock(mockState.elapsedSec)}</div>
         </div>
         <div style="display:flex; gap:6px;">
@@ -2838,7 +3046,9 @@ function renderRevision() {
               <div class="mark-chip-row">
                 <button class="btn btn-sm ${g.status === "correct" ? "badge-strong" : "btn-secondary"}" data-mgrade="${sl.key}" data-mstat="correct" data-mmax="${sl.marks}">Full (${sl.marks})</button>
                 <button class="btn btn-sm ${g.status === "wrong" ? "badge-weak" : "btn-secondary"}" data-mgrade="${sl.key}" data-mstat="wrong" data-mmax="${sl.marks}">0</button>
-                <input type="number" class="partial-input" data-mpart="${sl.key}" data-mmax="${sl.marks}" min="0" max="${sl.marks}" step="0.5" placeholder="Marks" value="${g.status === "partial" ? g.scored : ""}" />
+                <input type="number" class="partial-input" id="mpart_${sl.key}" min="0" max="${sl.marks}" step="0.5" placeholder="Marks" value="${g.status === "partial" ? g.scored : ""}" />
+                <button class="btn btn-secondary btn-sm" data-msavepart="${sl.key}" data-mmax="${sl.marks}">Save</button>
+                ${g.status === "partial" ? `<span class="badge badge-okay">Saved: ${g.scored}/${sl.marks}</span>` : ""}
               </div>
             </div>
           `;
@@ -2855,8 +3065,13 @@ function renderRevision() {
     box.querySelectorAll("[data-mans]").forEach(btn => {
       btn.onclick = () => {
         const k = btn.dataset.mans;
-        if (!revRevealed.has(k)) { mockState.paused = true; revRevealed.add(k); }
-        else revRevealed.delete(k);
+        if (!revRevealed.has(k)) {
+          mockState.paused = true;
+          revRevealed.add(k);
+        } else {
+          revRevealed.delete(k);
+          mockState.paused = false;
+        }
         saveMockDraft();
         renderRevision();
       };
@@ -2869,12 +3084,17 @@ function renderRevision() {
         renderRevision();
       };
     });
-    box.querySelectorAll("[data-mpart]").forEach(inp => {
-      inp.onchange = () => {
-        const k = inp.dataset.mpart, mx = Number(inp.dataset.mmax);
-        const v = Math.max(0, Math.min(mx, parseFloat(inp.value) || 0));
+    box.querySelectorAll("[data-msavepart]").forEach(btn => {
+      btn.onclick = () => {
+        const k = btn.dataset.msavepart, mx = Number(btn.dataset.mmax);
+        const inp = document.getElementById("mpart_" + k);
+        const raw = inp ? parseFloat(inp.value) : NaN;
+        if (Number.isNaN(raw)) { showToast("Enter marks first"); return; }
+        const v = Math.max(0, Math.min(mx, raw));
         mockState.grades[k] = { status: "partial", scored: v, maxMarks: mx };
         saveMockDraft();
+        showToast(`Saved ${v}/${mx}`);
+        renderRevision();
       };
     });
     renderMathNow(box);
@@ -2882,15 +3102,47 @@ function renderRevision() {
   }
 
   if (revMode === "mock_summary" && mockState) {
+    const subj = mockState.cfg.subject;
     titleEl.textContent = "Mock Paper Analysis";
-    subEl.textContent = `${SUBJECT_META[mockState.cfg.subject].name} · 80 Marks`;
-    let scored = 0, maxM = 80;
-    mockState.sections.forEach(sec => sec.slots.forEach(sl => {
-      const g = mockState.grades[sl.key];
-      if (g) scored += Number(g.scored || 0);
-    }));
-    const prep = renderPreparedness(scored, maxM, mockState.elapsedSec);
+    subEl.textContent = `${SUBJECT_META[subj].name} · 80 Marks`;
+    let scored = 0, maxM = 80, cOk = 0, cPart = 0, cWr = 0, cSk = 0;
+    const secRows = [];
+    const chMap = {};
+    const missed = [];
+
+    mockState.sections.forEach(sec => {
+      let sScored = 0, sMax = 0;
+      sec.slots.forEach(sl => {
+        const g = mockState.grades[sl.key] || { scored: 0, status: "unattempted" };
+        const sc = Number(g.scored || 0);
+        scored += sc; sScored += sc; sMax += sl.marks;
+        if (g.status === "correct") cOk++;
+        else if (g.status === "partial") cPart++;
+        else if (g.status === "wrong") cWr++;
+        else cSk++;
+
+        const qRef = sl.q;
+        if (qRef && qRef.chapterId) {
+          if (!chMap[qRef.chapterId]) chMap[qRef.chapterId] = { scored: 0, max: 0, count: 0 };
+          chMap[qRef.chapterId].scored += sc;
+          chMap[qRef.chapterId].max += sl.marks;
+          chMap[qRef.chapterId].count++;
+        }
+        if (g.status !== "correct") {
+          missed.push({ label: sl.label, marks: sl.marks, scored: sc, status: g.status, chId: qRef?.chapterId });
+        }
+      });
+      const spct = sMax > 0 ? (sScored / sMax) * 100 : 0;
+      secRows.push({ name: sec.name.split("—")[0].trim(), scored: sScored, max: sMax, pct: spct, key: spct >= 75 ? "strong" : spct >= 45 ? "okay" : "weak" });
+    });
+
+    const prep = renderPreparedness(scored, maxM, mockState.elapsedSec, 195);
     countBadge.textContent = `${prep.pct.toFixed(0)}%`;
+    const chRows = Object.entries(chMap).map(([cid, d]) => {
+      const ch = getChapterById(subj, cid);
+      const pct = d.max > 0 ? (d.scored / d.max) * 100 : 0;
+      return { cid, title: ch ? ch.title : cid, ...d, pct, key: pct >= 75 ? "strong" : pct >= 45 ? "okay" : "weak" };
+    }).sort((a, b) => a.pct - b.pct);
 
     box.innerHTML = `
       <div class="stats-grid">
@@ -2900,17 +3152,110 @@ function renderRevision() {
           <div class="stat-sub">${prep.pct.toFixed(1)}% · <span class="badge badge-${prep.prepKey}">${prep.prepLabel}</span></div>
         </div>
         <div class="stat-box">
-          <div class="stat-label">Time & Pace</div>
+          <div class="stat-label">Time &amp; Pace</div>
           <div class="stat-value">${fmtClock(mockState.elapsedSec)}</div>
-          <div class="stat-sub">${prep.paceMinPerMark.toFixed(2)}m/mark · <span class="badge badge-${prep.speedKey}">${prep.speedLabel}</span></div>
+          <div class="stat-sub">${prep.paceMinPerMark.toFixed(2)}m/m · <span class="badge badge-${prep.speedKey}">${prep.speedLabel}</span></div>
         </div>
       </div>
+
       <div class="card">
-        <div class="card-title">Board Pace Benchmark</div>
-        <div class="muted">ISC boards give <strong>3h 00m</strong> for <strong>80 marks</strong> (<strong>2.25 min/mark</strong>). You took <strong>${fmtClock(mockState.elapsedSec)}</strong>.</div>
+        <div class="card-title"><span>Slot Outcome</span><span class="subtle">Board: 3h 15m (2.44m/mark)</span></div>
+        <div class="muted">Full: <strong>${cOk}</strong> · Partial: <strong>${cPart}</strong> · Zero: <strong>${cWr}</strong> · Ungraded/Skipped: <strong>${cSk}</strong></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Section-wise Breakdown</span></div>
+        ${secRows.map(r => `
+          <div style="margin-bottom:9px;">
+            <div style="display:flex; justify-content:space-between; font-size:13px;">
+              <strong>${escapeHtml(r.name)}</strong>
+              <span class="muted">${r.scored}/${r.max} (${r.pct.toFixed(0)}%)</span>
+            </div>
+            <div class="ana-bar"><div class="ana-bar-fill" style="width:${r.pct}%; background:var(--${r.key});"></div></div>
+          </div>
+        `).join("")}
+      </div>
+
+      ${chRows.length ? `
+      <div class="card">
+        <div class="card-title"><span>Chapter-wise Performance</span><span class="subtle">Weakest first</span></div>
+        ${chRows.map(c => `
+          <div style="margin-bottom:9px;">
+            <div style="display:flex; justify-content:space-between; font-size:13px;">
+              <strong>${escapeHtml(c.title)}</strong>
+              <span class="muted">${c.scored}/${c.max} (${c.pct.toFixed(0)}%)</span>
+            </div>
+            <div class="ana-bar"><div class="ana-bar-fill" style="width:${c.pct}%; background:var(--${c.key});"></div></div>
+          </div>
+        `).join("")}
+      </div>` : ""}
+
+      ${missed.length ? `
+      <div class="card">
+        <div class="card-title"><span>Questions to Review (${missed.length})</span></div>
+        ${missed.map(m => {
+          const ch = m.chId ? getChapterById(subj, m.chId) : null;
+          return `
+            <div class="entry-row">
+              <div style="min-width:0;">
+                <div style="font-size:13px; font-weight:700;">Q${escapeHtml(m.label)} · ${m.scored}/${m.marks}m</div>
+                <div class="subtle">${escapeHtml(ch?.title || "")}</div>
+              </div>
+              <span class="badge badge-${m.status === "partial" ? "okay" : m.status === "wrong" ? "weak" : "untouched"}">${m.status}</span>
+            </div>
+          `;
+        }).join("")}
+      </div>` : ""}
+
+      <div style="display:flex; gap:8px; margin-bottom:9px;">
+        <button class="btn btn-secondary" id="saveMockHistBtn" style="flex:1;" ${mockState._saved ? "disabled" : ""}>${mockState._saved ? "✓ Saved to History" : "Save Paper to History"}</button>
+        <button class="btn btn-secondary" id="logMockSumsBtn" style="flex:1;" ${mockState._logged ? "disabled" : ""}>${mockState._logged ? "✓ Logged to Practice" : "Log to Practice"}</button>
       </div>
       <button class="btn btn-primary btn-block" id="mockNewBtn">Generate Another Paper</button>
     `;
+
+    box.querySelector("#saveMockHistBtn").onclick = () => {
+      if (mockState._saved) return;
+      userData.testHistory = userData.testHistory || [];
+      userData.testHistory.unshift({
+        id: "mh_" + Date.now(),
+        kind: "mock",
+        subject: subj,
+        date: todayISO(),
+        scored,
+        maxMarks: maxM,
+        pct: prep.pct,
+        elapsedSec: mockState.elapsedSec,
+        prepLabel: prep.prepLabel,
+        prepKey: prep.prepKey,
+        counts: { ok: cOk, partial: cPart, wrong: cWr, skipped: cSk }
+      });
+      mockState._saved = true;
+      scheduleSave(true);
+      showToast("Mock paper saved to History");
+      renderRevision();
+    };
+
+    box.querySelector("#logMockSumsBtn").onclick = () => {
+      if (mockState._logged) return;
+      const st = getSubjState(subj);
+      const today = todayISO();
+      let totalLogged = 0;
+      Object.entries(chMap).forEach(([cid, d]) => {
+        if (d.count > 0) {
+          st.sumLogs.unshift({
+            id: "l_" + Date.now() + "_" + Math.random().toString(36).slice(2,6),
+            chapterId: cid, subtopicId: "", count: d.count, date: today, createdAt: Date.now()
+          });
+          totalLogged += d.count;
+        }
+      });
+      mockState._logged = true;
+      scheduleSave(true);
+      showToast(`Logged ${totalLogged} question${totalLogged === 1 ? "" : "s"} to Practice`);
+      renderRevision();
+    };
+
     box.querySelector("#mockNewBtn").onclick = () => { revMode = "mock_setup"; renderRevision(); };
   }
 }
@@ -3353,17 +3698,17 @@ function renderOrderList(container, subj, onChange) {
 }
 
 /* ==================== MAIN APP & NAV ==================== */
-function openMainApp() {
+function openMainApp(startView = "home") {
   ensureValidActiveSubject();
   hideAllTopScreens();
   document.getElementById("mainApp").classList.remove("hidden");
   applyTheme(userData.theme);
   const name = userData.displayName?.trim() || userData.username;
-  document.getElementById("appGreeting").textContent = `Hi, ${name}`;
+  document.getElementById("appGreeting").textContent = startView === "settings" ? "Settings" : `Hi, ${name}`;
   document.getElementById("settingsUsername").textContent = userData.username;
   document.getElementById("setDisplayName").value = userData.displayName || "";
   document.getElementById("logDate").value = todayISO();
-  renderAll();
+  switchView(startView);
   setSyncStatus(db ? "online" : "offline", db ? "Synced" : "Local");
 }
 
@@ -3395,6 +3740,8 @@ function switchView(view) {
   document.querySelectorAll(".view-section").forEach(sec => sec.classList.add("hidden"));
   document.getElementById("view-" + view).classList.remove("hidden");
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === view));
+  const nav = document.querySelector(".bottom-nav");
+  if (nav) nav.classList.toggle("hidden", view === "settings");
   updateSubjectSwitcherVisibility();
   window.scrollTo({ top: 0, behavior: "smooth" });
   renderAll();
