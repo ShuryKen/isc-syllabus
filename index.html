@@ -806,6 +806,92 @@
   .q-svg { margin: 12px 0; text-align: center; }
   .q-svg svg { max-width: 100%; height: auto; border-radius: 10px; background: var(--surface-2); padding: 8px; }
 
+
+  /* Revision Hub & Modes */
+  .rev-hub-grid { display: flex; flex-direction: column; gap: 11px; margin-top: 4px; }
+  .rev-mode-card {
+    width: 100%;
+    text-align: left;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+  .rev-mode-title { font-size: 15.5px; font-weight: 800; margin-bottom: 3px; letter-spacing: -0.01em; }
+  .rev-mode-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.38; }
+
+  .timer-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    box-shadow: var(--shadow);
+  }
+  .timer-clock { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+  .timer-clock.paused { color: var(--okay); }
+  .mark-chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
+  .paper-sec-head {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 9px 12px;
+    margin: 14px 0 9px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13.5px;
+    font-weight: 800;
+  }
+  .or-divider {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--text-subtle);
+    margin: 10px 0;
+    position: relative;
+  }
+  .or-divider::before, .or-divider::after {
+    content: "";
+    display: inline-block;
+    width: 28%;
+    height: 1px;
+    background: var(--border);
+    vertical-align: middle;
+    margin: 0 8px;
+  }
+  .resume-banner {
+    background: var(--okay-bg);
+    border: 1px solid var(--okay);
+    border-radius: var(--radius-sm);
+    padding: 11px 12px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .partial-input {
+    width: 72px !important;
+    min-height: 34px !important;
+    padding: 5px 8px !important;
+    font-size: 13px !important;
+    text-align: center;
+  }
+
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -890,10 +976,10 @@
         <button class="icon-back-btn" id="revBackBtn" aria-label="Back">←</button>
         <div class="brand">
           <h1 id="revTitle">Revision</h1>
-          <span id="revSubtitle">Strong topics only</span>
+          <span id="revSubtitle">Choose a practice mode</span>
         </div>
       </div>
-      <span class="badge badge-neutral" id="revQCountBadge">0 Qs</span>
+      <span class="badge badge-neutral" id="revQCountBadge">Hub</span>
     </header>
 
     <div id="revSubjSwitcher" class="subj-switcher hidden">
@@ -901,19 +987,24 @@
       <button class="subj-btn" data-rsubj="accounts">Accountancy</button>
     </div>
 
-    <div class="chip-row" id="revStatusRow" style="margin-bottom:8px;">
-      <button class="chip active" data-rstatus="all">All</button>
-      <button class="chip" data-rstatus="untouched">Untouched</button>
-      <button class="chip" data-rstatus="weak">Weak</button>
-      <button class="chip" data-rstatus="okay">Okay</button>
-      <button class="chip" data-rstatus="strong">Strong</button>
-    </div>
-
-    <div class="chip-row" id="revSourceRow" style="margin-bottom:12px;">
-      <button class="chip active" data-rsrc="all">All Sources</button>
-      <button class="chip" data-rsrc="pyq">PYQ</button>
-      <button class="chip" data-rsrc="specimen">Specimen</button>
-      <button class="chip" data-rsrc="cfq">CFQ</button>
+    <div id="revFiltersWrap" class="hidden">
+      <div class="chip-row" id="revSortRow" style="margin-bottom:8px;">
+        <button class="chip active" data-rsort="subtopic">By Sub-topic</button>
+        <button class="chip" data-rsort="marks">By Marks (Asc)</button>
+      </div>
+      <div class="chip-row" id="revStatusRow" style="margin-bottom:8px;">
+        <button class="chip active" data-rstatus="all">All</button>
+        <button class="chip" data-rstatus="untouched">Untouched</button>
+        <button class="chip" data-rstatus="weak">Weak</button>
+        <button class="chip" data-rstatus="okay">Okay</button>
+        <button class="chip" data-rstatus="strong">Strong</button>
+      </div>
+      <div class="chip-row" id="revSourceRow" style="margin-bottom:12px;">
+        <button class="chip active" data-rsrc="all">All Sources</button>
+        <button class="chip" data-rsrc="pyq">PYQ</button>
+        <button class="chip" data-rsrc="specimen">Specimen</button>
+        <button class="chip" data-rsrc="cfq">CFQ</button>
+      </div>
     </div>
 
     <div id="revContent"></div>
@@ -1811,10 +1902,98 @@ document.getElementById("revBackBtn").onclick = () => {
   }
 };
 
-/* ==================== REVISION ENGINE ==================== */
+/* ==================== REVISION ENGINE (HUB + A + B + C) ==================== */
+let revMode = "hub"; // "hub" | "pyq" | "test_setup" | "test_run" | "test_summary" | "mock_setup" | "mock_run" | "mock_summary"
+let revSort = "subtopic"; // "subtopic" | "marks"
+let revTimerId = null;
+
+// Option B (Question-wise Test) state
+let testCfg = { subject: "maths", scope: "all", chapterId: "", onlyWithAns: false };
+let testState = null; // { cfg, queue: [q], idx, elapsedSec, qElapsedSec, paused, results: [{qId, marks, scored, status, timeSec}] }
+
+// Option C (Random Mock Paper) state
+let mockCfg = { subject: "maths", onlyWithAns: false };
+let mockState = null; // { cfg, sections, elapsedSec, paused, grades: { slotKey: { status, scored, maxMarks, pickedIdx } } }
+
+function fmtClock(sec) {
+  const s = Math.max(0, Math.floor(sec || 0));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const r = s % 60;
+  if (h > 0) return `${h}:${String(m).padStart(2,"0")}:${String(r).padStart(2,"0")}`;
+  return `${String(m).padStart(2,"0")}:${String(r).padStart(2,"0")}`;
+}
+
+function stopRevTimer() {
+  if (revTimerId) {
+    clearInterval(revTimerId);
+    revTimerId = null;
+  }
+}
+
+function startRevTimer() {
+  stopRevTimer();
+  revTimerId = setInterval(() => {
+    if (revMode === "test_run" && testState && !testState.paused) {
+      testState.elapsedSec++;
+      testState.qElapsedSec++;
+      const el = document.getElementById("testTotalClock");
+      const qel = document.getElementById("testQClock");
+      if (el) el.textContent = fmtClock(testState.elapsedSec);
+      if (qel) qel.textContent = fmtClock(testState.qElapsedSec);
+      if (testState.elapsedSec % 5 === 0) saveTestDraft();
+    } else if (revMode === "mock_run" && mockState && !mockState.paused) {
+      mockState.elapsedSec++;
+      const el = document.getElementById("mockTotalClock");
+      if (el) el.textContent = fmtClock(mockState.elapsedSec);
+      if (mockState.elapsedSec % 5 === 0) saveMockDraft();
+    }
+  }, 1000);
+}
+
+function saveTestDraft() {
+  if (!testState) return;
+  try { localStorage.setItem("isc_draft_test_" + (currentUser || "anon"), JSON.stringify(testState)); } catch(e){}
+}
+function loadTestDraft() {
+  try {
+    const raw = localStorage.getItem("isc_draft_test_" + (currentUser || "anon"));
+    return raw ? JSON.parse(raw) : null;
+  } catch(e){ return null; }
+}
+function clearTestDraft() {
+  try { localStorage.removeItem("isc_draft_test_" + (currentUser || "anon")); } catch(e){}
+}
+
+function saveMockDraft() {
+  if (!mockState) return;
+  try { localStorage.setItem("isc_draft_mock_" + (currentUser || "anon"), JSON.stringify(mockState)); } catch(e){}
+}
+function loadMockDraft() {
+  try {
+    const raw = localStorage.getItem("isc_draft_mock_" + (currentUser || "anon"));
+    return raw ? JSON.parse(raw) : null;
+  } catch(e){ return null; }
+}
+function clearMockDraft() {
+  try { localStorage.removeItem("isc_draft_mock_" + (currentUser || "anon")); } catch(e){}
+}
+
+function renderMathNow(el) {
+  if (!el) return;
+  if (window.renderMathInElement) {
+    renderMathInElement(el, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+}
+
 async function loadQuestionBank() {
-  if (questionBank) return;
-  if (qBankLoading) return;
+  if (questionBank || qBankLoading) return;
   qBankLoading = true;
   qBankError = null;
   try {
@@ -1836,7 +2015,9 @@ async function openRevision() {
   hideAllTopScreens();
   applyTheme(userData.theme);
   document.getElementById("revisionScreen").classList.remove("hidden");
+  revMode = "hub";
   revSelectedSub = null;
+  stopRevTimer();
   renderRevision();
   if (!questionBank && !qBankLoading) {
     await loadQuestionBank();
@@ -1844,10 +2025,44 @@ async function openRevision() {
   }
 }
 
+document.getElementById("revBackBtn").onclick = () => {
+  if (revMode === "pyq" && revSelectedSub) {
+    revSelectedSub = null;
+    renderRevision();
+  } else if (revMode === "test_run") {
+    saveTestDraft();
+    stopRevTimer();
+    revMode = "test_setup";
+    renderRevision();
+  } else if (revMode === "mock_run") {
+    saveMockDraft();
+    stopRevTimer();
+    revMode = "mock_setup";
+    renderRevision();
+  } else if (revMode !== "hub") {
+    stopRevTimer();
+    revMode = "hub";
+    revSelectedSub = null;
+    renderRevision();
+  } else {
+    stopRevTimer();
+    openLauncher();
+  }
+};
+
 document.querySelectorAll("#revSubjSwitcher .subj-btn").forEach(btn => {
   btn.onclick = () => {
     revSubject = btn.dataset.rsubj;
     revSelectedSub = null;
+    renderRevision();
+  };
+});
+
+document.querySelectorAll("#revSortRow .chip").forEach(chip => {
+  chip.onclick = () => {
+    revSort = chip.dataset.rsort;
+    revSelectedSub = null;
+    document.querySelectorAll("#revSortRow .chip").forEach(c => c.classList.toggle("active", c === chip));
     renderRevision();
   };
 });
@@ -1886,16 +2101,209 @@ function qMatchesAnySubtopic(q, subIdSet) {
   return subIdSet.has(q.subtopicId);
 }
 
-function renderRevision() {
-  const showSw = !revSelectedSub && userData.enabledSubjects.length > 1;
-  const sw = document.getElementById("revSubjSwitcher");
-  sw.classList.toggle("hidden", !showSw);
-  sw.querySelectorAll(".subj-btn").forEach(b => b.classList.toggle("active", b.dataset.rsubj === revSubject));
+function pickRandom(arr) {
+  if (!arr.length) return null;
+  return arr[Math.floor(Math.random() * arr.length)];
+}
 
+function shuffleArr(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function getUnitOfChapter(subj, chId) {
+  const ch = getChapterById(subj, chId);
+  return ch ? ch.unit : "";
+}
+
+function renderPreparedness(scored, maxMarks, totalSec) {
+  const pct = maxMarks > 0 ? (scored / maxMarks) * 100 : 0;
+  const paceMinPerMark = maxMarks > 0 ? (totalSec / 60) / maxMarks : 0;
+  const boardPace = 180 / 80; // 2.25 min/mark
+  let speedLabel = "On Board Pace", speedKey = "strong";
+  if (paceMinPerMark > boardPace * 1.25) { speedLabel = "Needs Speed"; speedKey = "weak"; }
+  else if (paceMinPerMark > boardPace * 1.02) { speedLabel = "Slightly Slow"; speedKey = "okay"; }
+  else if (paceMinPerMark < boardPace * 0.75) { speedLabel = "Very Fast"; speedKey = "strong"; }
+
+  let prepLabel = "Needs Practice", prepKey = "weak";
+  if (pct >= 80 && paceMinPerMark <= boardPace * 1.1) { prepLabel = "Board Ready"; prepKey = "strong"; }
+  else if (pct >= 60) { prepLabel = "Good Progress"; prepKey = "okay"; }
+  return { pct, paceMinPerMark, boardPace, speedLabel, speedKey, prepLabel, prepKey };
+}
+
+/* ==================== MOCK PAPER GENERATOR (2027 SPECIMEN FORMAT) ==================== */
+function buildMockPaper(subj, onlyWithAns) {
+  const bank = (questionBank || []).filter(q =>
+    q.subject === subj && (!onlyWithAns || (q.answer && q.answer.trim().length > 0))
+  );
+  const used = new Set();
+
+  function draw(pool, fallbackPool, markCount) {
+    let candidates = pool.filter(q => !used.has(q.id));
+    if (!candidates.length && fallbackPool) candidates = fallbackPool.filter(q => !used.has(q.id));
+    if (!candidates.length) candidates = pool.slice();
+    if (!candidates.length && fallbackPool) candidates = fallbackPool.slice();
+    const chosen = pickRandom(candidates);
+    if (chosen) used.add(chosen.id);
+    if (!chosen) return null;
+    return {
+      ...chosen,
+      slotMarks: markCount,
+      origMarks: chosen.marks || markCount
+    };
+  }
+
+  if (subj === "maths") {
+    // Unit-wise target weights: RF 10, Alg 10, Calc 35, Vec 5, 3D 6, LPP 5, Prob 9 (Total 80)
+    const byUnit = u => bank.filter(q => getUnitOfChapter("maths", q.chapterId) === u);
+    const byM = (arr, ms) => arr.filter(q => ms.includes(Number(q.marks)));
+
+    const secAUnits = shuffleArr([
+      "Relations & Functions","Relations & Functions",
+      "Algebra","Algebra",
+      "Calculus","Calculus","Calculus","Calculus","Calculus","Calculus","Calculus","Calculus",
+      "Vector Algebra",
+      "Three-Dimensional Geometry","Three-Dimensional Geometry",
+      "Linear Programming","Linear Programming",
+      "Probability","Probability",
+      "Calculus"
+    ]);
+    const secASlots = secAUnits.map((u, idx) => {
+      const q = draw(byM(byUnit(u), [1]), byM(bank, [1]), 1);
+      return { key: `A_${idx+1}`, label: `1(${idx+1})`, marks: 1, unit: u, q, orQ: null };
+    });
+
+    const secBUnits = [
+      { u: "Three-Dimensional Geometry", hasOr: false },
+      { u: "Probability", hasOr: false },
+      { u: "Calculus", hasOr: false },
+      { u: "Calculus", hasOr: true },
+      { u: "Relations & Functions", hasOr: true },
+      { u: "Vector Algebra", hasOr: true },
+      { u: "Vector Algebra", hasOr: false }
+    ];
+    const secBSlots = secBUnits.map((cfg, idx) => {
+      const q = draw(byM(byUnit(cfg.u), [2]), byM(bank, [2]), 2);
+      const orQ = cfg.hasOr ? draw(byM(byUnit(cfg.u), [2]), byM(bank, [2]), 2) : null;
+      return { key: `B_${idx+2}`, label: `${idx+2}`, marks: 2, unit: cfg.u, q, orQ };
+    });
+
+    const secCUnits = [
+      { u: "Linear Programming", hasOr: false },
+      { u: "Calculus", hasOr: false },
+      { u: "Calculus", hasOr: false },
+      { u: "Three-Dimensional Geometry", hasOr: true },
+      { u: "Algebra", hasOr: true },
+      { u: "Calculus", hasOr: false },
+      { u: "Calculus", hasOr: true }
+    ];
+    // For 3m slots: use exact 3m first, otherwise allow 2m/4m from same unit/bank so pool never empties
+    const secCSlots = secCUnits.map((cfg, idx) => {
+      const exactPool = byM(byUnit(cfg.u), [3]);
+      const fbPool = byM(byUnit(cfg.u), [2, 4]).length ? byM(byUnit(cfg.u), [2, 4]) : byM(bank, [3, 2, 4]);
+      const q = draw(exactPool, fbPool, 3);
+      const orQ = cfg.hasOr ? draw(exactPool, fbPool, 3) : null;
+      return { key: `C_${idx+9}`, label: `${idx+9}`, marks: 3, unit: cfg.u, q, orQ };
+    });
+
+    // Section D: 5-mark slots drawing EVENLY from 4m, 5m, 6m pool (no bias to 2027 specimen 5-markers!)
+    const secDUnits = [
+      { u: "Relations & Functions", hasOr: false },
+      { u: "Calculus", hasOr: true },
+      { u: "Calculus", hasOr: true },
+      { u: "Probability", hasOr: true },
+      { u: "Algebra", hasOr: false }
+    ];
+    const secDSlots = secDUnits.map((cfg, idx) => {
+      const dPool = byM(byUnit(cfg.u), [4, 5, 6]);
+      const dFb = byM(bank, [4, 5, 6]);
+      const q = draw(dPool, dFb, 5);
+      const orQ = cfg.hasOr ? draw(dPool, dFb, 5) : null;
+      return { key: `D_${idx+16}`, label: `${idx+16}`, marks: 5, unit: cfg.u, q, orQ };
+    });
+
+    return [
+      { name: "Section A — Very Short Answer (20 Marks)", marks: 20, slots: secASlots },
+      { name: "Section B — Short Answer (14 Marks)", marks: 14, slots: secBSlots },
+      { name: "Section C — Moderately Long Answer (21 Marks)", marks: 21, slots: secCSlots },
+      { name: "Section D — Long Answer (25 Marks)", marks: 25, slots: secDSlots }
+    ];
+  } else {
+    // Accountancy (858): exact marks per slot following ISC Specimen & user weightage table
+    const byCh = ids => bank.filter(q => ids.includes(q.chapterId));
+    const byM = (arr, ms) => arr.filter(q => ms.includes(Number(q.marks)));
+
+    const a1Cfg = [
+      ["acc_gw","acc_fund"], ["acc_ret","acc_adm"], ["acc_di","acc_dr"], ["acc_fund"],
+      ["acc_dis"], ["acc_adm"], ["acc_dis"], ["acc_dr"], ["acc_fin"], ["acc_sh"]
+    ];
+    const secA1 = a1Cfg.map((chs, idx) => ({
+      key: `A1_${idx+1}`, label: `1(${idx+1})`, marks: 1, q: draw(byM(byCh(chs), [1]), byM(bank, [1]), 1), orQ: null
+    }));
+
+    const secAMid = [
+      { label: "2", marks: 3, chs: ["acc_ret","acc_adm"], hasOr: true },
+      { label: "3", marks: 3, chs: ["acc_di"], hasOr: true },
+      { label: "4", marks: 3, chs: ["acc_dr"], hasOr: false },
+      { label: "5", marks: 3, chs: ["acc_gw"], hasOr: false },
+      { label: "6", marks: 6, chs: ["acc_fin"], hasOr: false },
+      { label: "7", marks: 6, chs: ["acc_adm","acc_ret"], hasOr: true },
+      { label: "8", marks: 6, chs: ["acc_dis"], hasOr: false },
+      { label: "9", marks: 10, chs: ["acc_fund"], hasOr: true },
+      { label: "10", marks: 10, chs: ["acc_sh"], hasOr: true }
+    ].map(cfg => {
+      const p = byM(byCh(cfg.chs), [cfg.marks]);
+      const fb = byM(bank, [cfg.marks]);
+      return {
+        key: `A_${cfg.label}`, label: cfg.label, marks: cfg.marks,
+        q: draw(p, fb, cfg.marks),
+        orQ: cfg.hasOr ? draw(p, fb, cfg.marks) : null
+      };
+    });
+
+    const secB = [
+      { label: "11(i)", marks: 1, chs: ["acc_rat"], hasOr: false },
+      { label: "11(ii)", marks: 1, chs: ["acc_fsa"], hasOr: false },
+      { label: "11(iii)", marks: 1, chs: ["acc_cfs"], hasOr: false },
+      { label: "11(iv)", marks: 1, chs: ["acc_cfs"], hasOr: false },
+      { label: "11(v)", marks: 1, chs: ["acc_rat"], hasOr: false },
+      { label: "12", marks: 3, chs: ["acc_fsa"], hasOr: false },
+      { label: "13(a)", marks: 2, chs: ["acc_rat"], hasOr: false },
+      { label: "13(b)", marks: 2, chs: ["acc_rat"], hasOr: false },
+      { label: "13(c)", marks: 2, chs: ["acc_rat"], hasOr: false },
+      { label: "14", marks: 6, chs: ["acc_cfs"], hasOr: true }
+    ].map(cfg => {
+      const p = byM(byCh(cfg.chs), [cfg.marks]);
+      const fb = byM(bank, [cfg.marks]);
+      return {
+        key: `B_${cfg.label}`, label: cfg.label, marks: cfg.marks,
+        q: draw(p, fb, cfg.marks),
+        orQ: cfg.hasOr ? draw(p, fb, cfg.marks) : null
+      };
+    });
+
+    return [
+      { name: "Section A — Partnership & Company Accounts (60 Marks)", marks: 60, slots: [...secA1, ...secAMid] },
+      { name: "Section B — Management Accounting (20 Marks)", marks: 20, slots: secB }
+    ];
+  }
+}
+
+/* ==================== MAIN REVISION RENDERER ==================== */
+function renderRevision() {
   const titleEl = document.getElementById("revTitle");
   const subEl = document.getElementById("revSubtitle");
   const countBadge = document.getElementById("revQCountBadge");
+  const sw = document.getElementById("revSubjSwitcher");
+  const filtersWrap = document.getElementById("revFiltersWrap");
   const box = document.getElementById("revContent");
+
+  sw.classList.add("hidden");
+  filtersWrap.classList.add("hidden");
 
   if (qBankLoading) {
     box.innerHTML = `<div class="card muted" style="text-align:center; padding:24px 14px;">Loading question bank...</div>`;
@@ -1911,136 +2319,600 @@ function renderRevision() {
         <button class="btn btn-secondary btn-sm" id="revRetryBtn">Retry</button>
       </div>
     `;
-    box.querySelector("#revRetryBtn").onclick = async () => {
-      await loadQuestionBank();
-      renderRevision();
-    };
+    box.querySelector("#revRetryBtn").onclick = async () => { await loadQuestionBank(); renderRevision(); };
     countBadge.textContent = "0 Qs";
     return;
   }
 
   const bank = questionBank || [];
 
-  // View 2: Questions for a selected Strong subtopic
-  if (revSelectedSub) {
-    const { chId, subId, chTitle, subTitle } = revSelectedSub;
-    titleEl.textContent = subTitle;
-    subEl.textContent = `${SUBJECT_META[revSubject].short} · ${chTitle}`;
+  /* -------- HUB -------- */
+  if (revMode === "hub") {
+    titleEl.textContent = "Revision";
+    subEl.textContent = `${bank.length} questions loaded`;
+    countBadge.textContent = "3 Modes";
+    box.innerHTML = `
+      <div class="rev-hub-grid">
+        <button class="rev-mode-card" id="goRevPyq">
+          <div>
+            <div class="rev-mode-title">A · Chapter-wise PYQs</div>
+            <div class="rev-mode-desc">PYQs, Specimen & CFQs sorted by sub-topic or by marks (ascending).</div>
+          </div>
+          <span class="launcher-arrow">→</span>
+        </button>
+        <button class="rev-mode-card" id="goRevTest">
+          <div>
+            <div class="rev-mode-title">B · Question-wise Test</div>
+            <div class="rev-mode-desc">1 question at a time with count-up timer, pause to check answers, partial marks & board-pace analysis.</div>
+          </div>
+          <span class="launcher-arrow">→</span>
+        </button>
+        <button class="rev-mode-card" id="goRevMock">
+          <div>
+            <div class="rev-mode-title">C · Mock Question Papers</div>
+            <div class="rev-mode-desc">Random 80-mark paper in the ISC 2027 Specimen format & unit weightage, with OR choices & timer.</div>
+          </div>
+          <span class="launcher-arrow">→</span>
+        </button>
+      </div>
+    `;
+    box.querySelector("#goRevPyq").onclick = () => { revMode = "pyq"; revSelectedSub = null; renderRevision(); };
+    box.querySelector("#goRevTest").onclick = () => { revMode = "test_setup"; testCfg.subject = revSubject; renderRevision(); };
+    box.querySelector("#goRevMock").onclick = () => { revMode = "mock_setup"; mockCfg.subject = revSubject; renderRevision(); };
+    return;
+  }
 
-    const matches = bank.filter(q =>
-      q.subject === revSubject &&
-      qHasSubtopic(q, subId) &&
-      (revSource === "all" || q.source === revSource)
-    );
-    countBadge.textContent = `${matches.length} Q${matches.length === 1 ? "" : "s"}`;
+  /* -------- OPTION A: CHAPTER-WISE PYQs -------- */
+  if (revMode === "pyq") {
+    const showSw = !revSelectedSub && userData.enabledSubjects.length > 1;
+    sw.classList.toggle("hidden", !showSw);
+    sw.querySelectorAll(".subj-btn").forEach(b => b.classList.toggle("active", b.dataset.rsubj === revSubject));
+    filtersWrap.classList.toggle("hidden", !!revSelectedSub);
 
-    if (!matches.length) {
-      box.innerHTML = `<div class="card muted" style="text-align:center; padding:22px 14px;">No ${revSource === "all" ? "" : sourceLabel(revSource) + " "}questions found for this topic yet.</div>`;
+    if (revSelectedSub) {
+      const { chId, subId, chTitle, subTitle, markFilter } = revSelectedSub;
+      titleEl.textContent = subTitle;
+      subEl.textContent = `${SUBJECT_META[revSubject].short} · ${chTitle}`;
+
+      const matches = bank.filter(q =>
+        q.subject === revSubject &&
+        (revSource === "all" || q.source === revSource) &&
+        (markFilter !== undefined ? (q.chapterId === chId && Number(q.marks || 0) === markFilter) : qHasSubtopic(q, subId))
+      );
+      countBadge.textContent = `${matches.length} Q${matches.length === 1 ? "" : "s"}`;
+
+      if (!matches.length) {
+        box.innerHTML = `<div class="card muted" style="text-align:center; padding:22px 14px;">No matching questions found here yet.</div>`;
+        return;
+      }
+
+      box.innerHTML = matches.map(q => {
+        const open = revRevealed.has(q.id);
+        return `
+          <div class="q-card">
+            <div class="q-meta-row">
+              <span class="badge badge-neutral">${sourceLabel(q.source)}</span>
+              <span class="badge badge-neutral">${escapeHtml(q.paper || "")}${q.qNum ? " · Q" + escapeHtml(q.qNum) : ""}</span>
+              ${q.marks ? `<span class="badge badge-okay">${q.marks}m</span>` : ""}
+            </div>
+            <div class="q-body">${formatQuestionHtml(q.question)}</div>
+            ${q.svg ? `<div class="q-svg">${q.svg}</div>` : ""}
+            ${q.answer ? `
+              <div style="margin-top:11px;">
+                <button class="btn btn-secondary btn-sm" data-ans="${escapeHtml(q.id)}">${open ? "Hide Answer" : "Show Answer"}</button>
+                ${open ? `<div class="q-ans">${formatQuestionHtml(q.answer)}</div>` : ""}
+              </div>
+            ` : `<div class="subtle" style="margin-top:8px;">No answer key attached for this paper.</div>`}
+          </div>
+        `;
+      }).join("");
+
+      box.querySelectorAll("[data-ans]").forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.dataset.ans;
+          if (revRevealed.has(id)) revRevealed.delete(id);
+          else revRevealed.add(id);
+          renderRevision();
+        };
+      });
+      renderMathNow(box);
       return;
     }
 
-    box.innerHTML = matches.map((q, idx) => {
-      const open = revRevealed.has(q.id);
-      return `
-        <div class="q-card">
-          <div class="q-meta-row">
-            <span class="badge badge-neutral">${sourceLabel(q.source)}</span>
-            <span class="badge badge-neutral">${escapeHtml(q.paper || "")}${q.qNum ? " · Q" + escapeHtml(q.qNum) : ""}</span>
-            ${q.marks ? `<span class="badge badge-okay">${q.marks}m</span>` : ""}
-          </div>
-          <div class="q-body">${formatQuestionHtml(q.question)}</div>
-          ${q.svg ? `<div class="q-svg">${q.svg}</div>` : ""}
-          ${q.answer ? `
-            <div style="margin-top:11px;">
-              <button class="btn btn-secondary btn-sm" data-ans="${escapeHtml(q.id)}">${open ? "Hide Answer" : "Show Answer"}</button>
-              ${open ? `<div class="q-ans">${formatQuestionHtml(q.answer)}</div>` : ""}
-            </div>
-          ` : ""}
-        </div>
-      `;
-    }).join("");
+    const statusLabel = revStatus === "all" ? "All topics" : `${revStatus.charAt(0).toUpperCase() + revStatus.slice(1)} topics`;
+    titleEl.textContent = "Chapter-wise PYQs";
+    subEl.textContent = `${SUBJECT_META[revSubject].name} · ${statusLabel} · ${revSort === "marks" ? "By Marks" : "By Sub-topic"}`;
 
-    box.querySelectorAll("[data-ans]").forEach(btn => {
+    const statusGroups = getSubtopicsByStatus(revSubject, revStatus);
+    const allSubjMatching = bank.filter(q => q.subject === revSubject && (revSource === "all" || q.source === revSource));
+
+    if (revSort === "marks") {
+      const chIdsInStatus = new Set(statusGroups.map(g => g.ch.id));
+      const chapters = getSubjState(revSubject).chapterOrder
+        .filter(id => chIdsInStatus.has(id))
+        .map(id => getChapterById(revSubject, id))
+        .filter(Boolean);
+      const totalQs = allSubjMatching.filter(q => chIdsInStatus.has(q.chapterId)).length;
+      countBadge.textContent = `${totalQs} Q${totalQs === 1 ? "" : "s"}`;
+
+      box.innerHTML = chapters.map(ch => {
+        const chQs = allSubjMatching.filter(q => q.chapterId === ch.id);
+        const byMark = {};
+        chQs.forEach(q => {
+          const m = Number(q.marks || 0);
+          byMark[m] = (byMark[m] || 0) + 1;
+        });
+        const sortedMarks = Object.keys(byMark).map(Number).sort((a,b) => a - b);
+        if (!sortedMarks.length) return "";
+        return `
+          <div class="card" style="padding:12px 12px 10px;">
+            <div class="card-title" style="margin-bottom:4px;">
+              <span>${escapeHtml(ch.title)}</span>
+              <span class="subtle">${chQs.length} Qs</span>
+            </div>
+            ${sortedMarks.map(m => `
+              <button class="rev-topic-btn" data-revch="${ch.id}" data-revm="${m}">
+                <div style="font-size:13.5px; font-weight:700;">${m} Mark${m === 1 ? "" : "s"}</div>
+                <span class="badge badge-strong">${byMark[m]} Q${byMark[m] === 1 ? "" : "s"}</span>
+              </button>
+            `).join("")}
+          </div>
+        `;
+      }).join("");
+
+      box.querySelectorAll("[data-revm]").forEach(btn => {
+        btn.onclick = () => {
+          const ch = getChapterById(revSubject, btn.dataset.revch);
+          const m = Number(btn.dataset.revm);
+          revSelectedSub = { chId: ch.id, subId: null, chTitle: ch.title, subTitle: `${m} Mark${m === 1 ? "" : "s"}`, markFilter: m };
+          window.scrollTo({ top: 0 });
+          renderRevision();
+        };
+      });
+      return;
+    }
+
+    const activeSubIds = new Set(statusGroups.flatMap(g => g.subs.map(s => s.id)));
+    const totalQsInView = allSubjMatching.filter(q => qMatchesAnySubtopic(q, activeSubIds)).length;
+    countBadge.textContent = `${totalQsInView} Q${totalQsInView === 1 ? "" : "s"}`;
+
+    box.innerHTML = statusGroups.map(({ ch, subs }) => `
+      <div class="card" style="padding:12px 12px 10px;">
+        <div class="card-title" style="margin-bottom:4px;">
+          <span>${escapeHtml(ch.title)}</span>
+          <span class="subtle">~${ch.marks}m</span>
+        </div>
+        ${subs.map(sub => {
+          const cnt = allSubjMatching.filter(q => qHasSubtopic(q, sub.id)).length;
+          return `
+            <button class="rev-topic-btn" data-revch="${ch.id}" data-revsub="${sub.id}">
+              <div style="min-width:0;">
+                <div style="font-size:13.5px; font-weight:700;">${escapeHtml(sub.title)}</div>
+                ${sub.isCFQ ? `<span class="badge badge-neutral" style="margin-top:4px;">CFQ</span>` : ""}
+              </div>
+              <span class="badge ${cnt > 0 ? "badge-strong" : "badge-neutral"}">${cnt} Q${cnt === 1 ? "" : "s"}</span>
+            </button>
+          `;
+        }).join("")}
+      </div>
+    `).join("");
+
+    box.querySelectorAll("[data-revsub]").forEach(btn => {
       btn.onclick = () => {
-        const id = btn.dataset.ans;
-        if (revRevealed.has(id)) revRevealed.delete(id);
-        else revRevealed.add(id);
+        const ch = getChapterById(revSubject, btn.dataset.revch);
+        const sub = ch?.subtopics.find(x => x.id === btn.dataset.revsub);
+        if (!ch || !sub) return;
+        revSelectedSub = { chId: ch.id, subId: sub.id, chTitle: ch.title, subTitle: sub.title };
+        window.scrollTo({ top: 0 });
         renderRevision();
       };
     });
-    if (window.renderMathInElement) {
-      renderMathInElement(box, {
-        delimiters: [
-          {left: "$$", right: "$$", display: true},
-          {left: "$", right: "$", display: false}
-        ],
-        throwOnError: false
-      });
-    }
     return;
   }
 
-  // View 1: List of topics/subtopics filtered by status (All / Untouched / Weak / Okay / Strong)
-  const statusLabel = revStatus === "all" ? "All topics" : `${revStatus.charAt(0).toUpperCase() + revStatus.slice(1)} topics`;
-  titleEl.textContent = "Revision";
-  subEl.textContent = `${SUBJECT_META[revSubject].name} · ${statusLabel}`;
+  /* -------- OPTION B: QUESTION-WISE TEST -------- */
+  if (revMode === "test_setup") {
+    titleEl.textContent = "Question-wise Test";
+    subEl.textContent = "Configure your timed drill";
+    countBadge.textContent = "Option B";
+    const draft = loadTestDraft();
+    const chapters = SYLLABUSES[testCfg.subject];
+    if (!testCfg.chapterId && chapters.length) testCfg.chapterId = chapters[0].id;
 
-  const statusGroups = getSubtopicsByStatus(revSubject, revStatus);
-  const allSubjMatching = bank.filter(q =>
-    q.subject === revSubject &&
-    (revSource === "all" || q.source === revSource)
-  );
-  const activeSubIds = new Set(statusGroups.flatMap(g => g.subs.map(s => s.id)));
-  const totalQsInView = allSubjMatching.filter(q => qMatchesAnySubtopic(q, activeSubIds)).length;
-  countBadge.textContent = `${totalQsInView} Q${totalQsInView === 1 ? "" : "s"}`;
-
-  if (!statusGroups.length) {
     box.innerHTML = `
-      <div class="card" style="text-align:center; padding:22px 14px;">
-        <div style="font-weight:700; margin-bottom:6px;">No ${statusLabel.toLowerCase()} yet</div>
-        <p class="muted" style="margin:0 0 14px;">No ${SUBJECT_META[revSubject].short} subtopics are currently marked as <strong>${revStatus}</strong>.</p>
-        <button class="btn btn-primary btn-sm" id="revGoSylBtn">Open Syllabus</button>
+      ${draft && draft.queue && draft.idx < draft.queue.length ? `
+        <div class="resume-banner">
+          <div style="font-size:13px;"><strong>Unfinished test</strong> · Q${draft.idx+1}/${draft.queue.length} · ${fmtClock(draft.elapsedSec)}</div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-primary btn-sm" id="resumeTestBtn">Resume</button>
+            <button class="btn btn-danger btn-sm" id="discardTestBtn">Discard</button>
+          </div>
+        </div>
+      ` : ""}
+      <div class="card">
+        <div class="field">
+          <label>Subject</label>
+          <select id="tcSubj">
+            ${userData.enabledSubjects.map(s => `<option value="${s}" ${testCfg.subject === s ? "selected" : ""}>${SUBJECT_META[s].name}</option>`).join("")}
+          </select>
+        </div>
+        <div class="field">
+          <label>Scope</label>
+          <select id="tcScope">
+            <option value="all" ${testCfg.scope === "all" ? "selected" : ""}>All Chapters</option>
+            <option value="strong" ${testCfg.scope === "strong" ? "selected" : ""}>Only Strong Sub-topics</option>
+            <option value="chapter" ${testCfg.scope === "chapter" ? "selected" : ""}>Single Chapter</option>
+          </select>
+        </div>
+        ${testCfg.scope === "chapter" ? `
+          <div class="field">
+            <label>Chapter</label>
+            <select id="tcCh">
+              ${chapters.map(c => `<option value="${c.id}" ${testCfg.chapterId === c.id ? "selected" : ""}>${escapeHtml(c.title)}</option>`).join("")}
+            </select>
+          </div>
+        ` : ""}
+        <label style="display:flex; align-items:center; gap:8px; font-size:13.5px; margin-bottom:14px; cursor:pointer;">
+          <input type="checkbox" id="tcAnsOnly" ${testCfg.onlyWithAns ? "checked" : ""} />
+          Only include questions with answers
+        </label>
+        <button class="btn btn-primary btn-block" id="startTestBtn">Start Test</button>
       </div>
     `;
-    box.querySelector("#revGoSylBtn").onclick = () => {
-      activeSubject = revSubject;
-      openMainApp();
-      switchView("syllabus");
+
+    if (box.querySelector("#resumeTestBtn")) {
+      box.querySelector("#resumeTestBtn").onclick = () => {
+        testState = draft;
+        testState.paused = true;
+        revMode = "test_run";
+        startRevTimer();
+        renderRevision();
+      };
+      box.querySelector("#discardTestBtn").onclick = () => { clearTestDraft(); renderRevision(); };
+    }
+    box.querySelector("#tcSubj").onchange = e => { testCfg.subject = e.target.value; testCfg.chapterId = SYLLABUSES[testCfg.subject][0].id; renderRevision(); };
+    box.querySelector("#tcScope").onchange = e => { testCfg.scope = e.target.value; renderRevision(); };
+    if (box.querySelector("#tcCh")) box.querySelector("#tcCh").onchange = e => { testCfg.chapterId = e.target.value; };
+    box.querySelector("#tcAnsOnly").onchange = e => { testCfg.onlyWithAns = e.target.checked; };
+    box.querySelector("#startTestBtn").onclick = () => {
+      let pool = bank.filter(q => q.subject === testCfg.subject && (!testCfg.onlyWithAns || (q.answer && q.answer.trim())));
+      if (testCfg.scope === "chapter") pool = pool.filter(q => q.chapterId === testCfg.chapterId);
+      else if (testCfg.scope === "strong") {
+        const strongSet = new Set(getSubtopicsByStatus(testCfg.subject, "strong").flatMap(g => g.subs.map(s => s.id)));
+        pool = pool.filter(q => qMatchesAnySubtopic(q, strongSet));
+      }
+      if (!pool.length) { showToast("No questions match this selection"); return; }
+      testState = {
+        cfg: { ...testCfg },
+        queue: shuffleArr(pool),
+        idx: 0,
+        elapsedSec: 0,
+        qElapsedSec: 0,
+        paused: false,
+        showAns: false,
+        results: []
+      };
+      saveTestDraft();
+      revMode = "test_run";
+      startRevTimer();
+      renderRevision();
     };
     return;
   }
 
-  box.innerHTML = statusGroups.map(({ ch, subs }) => `
-    <div class="card" style="padding:12px 12px 10px;">
-      <div class="card-title" style="margin-bottom:4px;">
-        <span>${escapeHtml(ch.title)}</span>
-        <span class="subtle">~${ch.marks}m</span>
-      </div>
-      ${subs.map(sub => {
-        const cnt = allSubjMatching.filter(q => qHasSubtopic(q, sub.id)).length;
-        return `
-          <button class="rev-topic-btn" data-revch="${ch.id}" data-revsub="${sub.id}">
-            <div style="min-width:0;">
-              <div style="font-size:13.5px; font-weight:700;">${escapeHtml(sub.title)}</div>
-              ${sub.isCFQ ? `<span class="badge badge-neutral" style="margin-top:4px;">CFQ</span>` : ""}
-            </div>
-            <span class="badge ${cnt > 0 ? "badge-strong" : "badge-neutral"}">${cnt} Q${cnt === 1 ? "" : "s"}</span>
-          </button>
-        `;
-      }).join("")}
-    </div>
-  `).join("");
+  if (revMode === "test_run" && testState) {
+    const q = testState.queue[testState.idx];
+    if (!q) { revMode = "test_summary"; stopRevTimer(); clearTestDraft(); renderRevision(); return; }
+    const maxM = Number(q.marks || 1);
+    titleEl.textContent = `Q${testState.idx + 1} of ${testState.queue.length}`;
+    subEl.textContent = `${SUBJECT_META[testState.cfg.subject].short} · ${q.paper || ""}`;
+    countBadge.textContent = `${maxM}m`;
 
-  box.querySelectorAll("[data-revsub]").forEach(btn => {
-    btn.onclick = () => {
-      const ch = getChapterById(revSubject, btn.dataset.revch);
-      const sub = ch?.subtopics.find(x => x.id === btn.dataset.revsub);
-      if (!ch || !sub) return;
-      revSelectedSub = { chId: ch.id, subId: sub.id, chTitle: ch.title, subTitle: sub.title };
-      window.scrollTo({ top: 0 });
+    box.innerHTML = `
+      <div class="timer-bar">
+        <div>
+          <div class="subtle">Total · Question</div>
+          <div class="timer-clock ${testState.paused ? "paused" : ""}">
+            <span id="testTotalClock">${fmtClock(testState.elapsedSec)}</span>
+            <span class="subtle" style="font-size:13px; margin-left:6px;">(<span id="testQClock">${fmtClock(testState.qElapsedSec)}</span>)</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-secondary btn-sm" id="testPauseBtn">${testState.paused ? "Resume" : "Pause"}</button>
+          <button class="btn btn-danger btn-sm" id="testStopBtn">Finish</button>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-meta-row">
+          <span class="badge badge-neutral">${sourceLabel(q.source)}</span>
+          <span class="badge badge-neutral">${escapeHtml(q.paper || "")}${q.qNum ? " · Q" + escapeHtml(q.qNum) : ""}</span>
+          <span class="badge badge-okay">${maxM}m</span>
+        </div>
+        <div class="q-body">${formatQuestionHtml(q.question)}</div>
+        ${q.svg ? `<div class="q-svg">${q.svg}</div>` : ""}
+        ${q.answer ? `
+          <div style="margin-top:11px;">
+            <button class="btn btn-secondary btn-sm" id="testAnsBtn">${testState.showAns ? "Hide Answer" : "Pause & Check Answer"}</button>
+            ${testState.showAns ? `<div class="q-ans">${formatQuestionHtml(q.answer)}</div>` : ""}
+          </div>
+        ` : `<div class="subtle" style="margin-top:8px;">No answer key attached.</div>`}
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:8px;"><span>Mark this question</span><span class="subtle">Max ${maxM}m</span></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin-bottom:9px;">
+          <button class="btn btn-sm" style="background:var(--strong-bg); color:var(--strong); border:1px solid var(--strong);" id="markCorrectBtn">✓ Correct (${maxM})</button>
+          <button class="btn btn-sm btn-danger" id="markWrongBtn">✗ Wrong (0)</button>
+          <button class="btn btn-sm btn-secondary" id="markSkipBtn">Skip (0)</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="subtle">Partial marks:</span>
+          <input type="number" id="partialVal" class="partial-input" min="0" max="${maxM}" step="0.5" value="${(maxM/2).toFixed(1)}" />
+          <button class="btn btn-secondary btn-sm" id="markPartialBtn">Save Partial</button>
+        </div>
+      </div>
+    `;
+
+    const recordAndNext = (status, scored) => {
+      testState.results.push({ qId: q.id, paper: q.paper || "", qNum: q.qNum || "", chapterId: q.chapterId, marks: maxM, scored, status, timeSec: testState.qElapsedSec });
+      testState.idx++;
+      testState.qElapsedSec = 0;
+      testState.showAns = false;
+      saveTestDraft();
+      if (testState.idx >= testState.queue.length) {
+        stopRevTimer();
+        clearTestDraft();
+        revMode = "test_summary";
+      }
       renderRevision();
     };
-  });
+
+    box.querySelector("#testPauseBtn").onclick = () => { testState.paused = !testState.paused; saveTestDraft(); renderRevision(); };
+    box.querySelector("#testStopBtn").onclick = () => { stopRevTimer(); clearTestDraft(); revMode = "test_summary"; renderRevision(); };
+    if (box.querySelector("#testAnsBtn")) {
+      box.querySelector("#testAnsBtn").onclick = () => {
+        if (!testState.showAns) testState.paused = true;
+        testState.showAns = !testState.showAns;
+        saveTestDraft();
+        renderRevision();
+      };
+    }
+    box.querySelector("#markCorrectBtn").onclick = () => recordAndNext("correct", maxM);
+    box.querySelector("#markWrongBtn").onclick = () => recordAndNext("wrong", 0);
+    box.querySelector("#markSkipBtn").onclick = () => recordAndNext("unattempted", 0);
+    box.querySelector("#markPartialBtn").onclick = () => {
+      const v = Math.max(0, Math.min(maxM, parseFloat(box.querySelector("#partialVal").value) || 0));
+      recordAndNext("partial", v);
+    };
+    renderMathNow(box);
+    return;
+  }
+
+  if (revMode === "test_summary" && testState) {
+    titleEl.textContent = "Test Analysis";
+    subEl.textContent = SUBJECT_META[testState.cfg.subject].name;
+    const res = testState.results;
+    const maxTotal = res.reduce((a, r) => a + r.marks, 0);
+    const scoredTotal = res.reduce((a, r) => a + r.scored, 0);
+    const prep = renderPreparedness(scoredTotal, maxTotal, testState.elapsedSec);
+    const cOk = res.filter(r => r.status === "correct").length;
+    const cPart = res.filter(r => r.status === "partial").length;
+    const cWr = res.filter(r => r.status === "wrong").length;
+    const cSk = res.filter(r => r.status === "unattempted").length;
+    countBadge.textContent = `${prep.pct.toFixed(0)}%`;
+
+    box.innerHTML = `
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Score</div>
+          <div class="stat-value">${scoredTotal}/${maxTotal}</div>
+          <div class="stat-sub">${prep.pct.toFixed(1)}% · <span class="badge badge-${prep.prepKey}">${prep.prepLabel}</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Time & Pace</div>
+          <div class="stat-value">${fmtClock(testState.elapsedSec)}</div>
+          <div class="stat-sub">${prep.paceMinPerMark.toFixed(2)}m/mark · <span class="badge badge-${prep.speedKey}">${prep.speedLabel}</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>Breakdown</span><span class="subtle">Board pace: 2.25 min/mark</span></div>
+        <div class="muted">Correct: <strong>${cOk}</strong> · Partial: <strong>${cPart}</strong> · Wrong: <strong>${cWr}</strong> · Unattempted: <strong>${cSk}</strong></div>
+      </div>
+      <button class="btn btn-primary btn-block" id="testNewBtn">Start Another Test</button>
+    `;
+    box.querySelector("#testNewBtn").onclick = () => { revMode = "test_setup"; renderRevision(); };
+    return;
+  }
+
+  /* -------- OPTION C: MOCK QUESTION PAPERS -------- */
+  if (revMode === "mock_setup") {
+    titleEl.textContent = "Mock Question Paper";
+    subEl.textContent = "ISC 2027 Specimen Format · 80 Marks";
+    countBadge.textContent = "Option C";
+    const draft = loadMockDraft();
+
+    box.innerHTML = `
+      ${draft && draft.sections ? `
+        <div class="resume-banner">
+          <div style="font-size:13px;"><strong>Unfinished paper</strong> · ${SUBJECT_META[draft.cfg.subject].short} · ${fmtClock(draft.elapsedSec)}</div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-primary btn-sm" id="resumeMockBtn">Resume</button>
+            <button class="btn btn-danger btn-sm" id="discardMockBtn">Discard</button>
+          </div>
+        </div>
+      ` : ""}
+      <div class="card">
+        <div class="field">
+          <label>Subject</label>
+          <select id="mcSubj">
+            ${userData.enabledSubjects.map(s => `<option value="${s}" ${mockCfg.subject === s ? "selected" : ""}>${SUBJECT_META[s].name}</option>`).join("")}
+          </select>
+        </div>
+        <label style="display:flex; align-items:center; gap:8px; font-size:13.5px; margin-bottom:14px; cursor:pointer;">
+          <input type="checkbox" id="mcAnsOnly" ${mockCfg.onlyWithAns ? "checked" : ""} />
+          Only include questions with answers
+        </label>
+        <p class="subtle" style="margin:0 0 12px;">
+          ${mockCfg.subject === "maths"
+            ? "4 Sections (A 20m, B 14m, C 21m, D 25m) · Unit-wise weightage (RF 10, Alg 10, Calc 35, Vec 5, 3D 6, LPP 5, Prob 9) · Section D draws evenly from 4m/5m/6m."
+            : "Section A (60m) + Section B Management Accounting (20m) · Exact marks per slot with OR choices."}
+        </p>
+        <button class="btn btn-primary btn-block" id="genMockBtn">Generate Random 80m Paper</button>
+      </div>
+    `;
+
+    if (box.querySelector("#resumeMockBtn")) {
+      box.querySelector("#resumeMockBtn").onclick = () => {
+        mockState = draft;
+        mockState.paused = true;
+        revMode = "mock_run";
+        startRevTimer();
+        renderRevision();
+      };
+      box.querySelector("#discardMockBtn").onclick = () => { clearMockDraft(); renderRevision(); };
+    }
+    box.querySelector("#mcSubj").onchange = e => { mockCfg.subject = e.target.value; renderRevision(); };
+    box.querySelector("#mcAnsOnly").onchange = e => { mockCfg.onlyWithAns = e.target.checked; };
+    box.querySelector("#genMockBtn").onclick = () => {
+      const sections = buildMockPaper(mockCfg.subject, mockCfg.onlyWithAns);
+      mockState = { cfg: { ...mockCfg }, sections, elapsedSec: 0, paused: false, grades: {} };
+      saveMockDraft();
+      revMode = "mock_run";
+      startRevTimer();
+      renderRevision();
+    };
+    return;
+  }
+
+  if (revMode === "mock_run" && mockState) {
+    titleEl.textContent = `${SUBJECT_META[mockState.cfg.subject].short} Mock Paper`;
+    subEl.textContent = "80 Marks · 3 Hours Target";
+    countBadge.textContent = "80m";
+
+    const renderQBlock = (q, slotKey, isOr) => {
+      if (!q) return `<div class="subtle">No matching question available in bank for this slot.</div>`;
+      const ansKey = `${slotKey}_${isOr ? "or" : "main"}`;
+      const open = revRevealed.has(ansKey);
+      return `
+        <div class="q-meta-row" style="margin-top:${isOr ? "4px" : "0"};">
+          <span class="badge badge-neutral">${sourceLabel(q.source)}</span>
+          <span class="badge badge-neutral">${escapeHtml(q.paper || "")}${q.qNum ? " · Q" + escapeHtml(q.qNum) : ""}</span>
+          ${q.origMarks && q.origMarks !== q.slotMarks ? `<span class="badge badge-neutral">orig. ${q.origMarks}m</span>` : ""}
+        </div>
+        <div class="q-body">${formatQuestionHtml(q.question)}</div>
+        ${q.svg ? `<div class="q-svg">${q.svg}</div>` : ""}
+        ${q.answer ? `
+          <div style="margin-top:8px;">
+            <button class="btn btn-secondary btn-sm" data-mans="${ansKey}">${open ? "Hide Answer" : "Check Answer"}</button>
+            ${open ? `<div class="q-ans">${formatQuestionHtml(q.answer)}</div>` : ""}
+          </div>
+        ` : ""}
+      `;
+    };
+
+    box.innerHTML = `
+      <div class="timer-bar">
+        <div>
+          <div class="subtle">Elapsed Time (Board: 3:00:00)</div>
+          <div class="timer-clock ${mockState.paused ? "paused" : ""}" id="mockTotalClock">${fmtClock(mockState.elapsedSec)}</div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-secondary btn-sm" id="mockPauseBtn">${mockState.paused ? "Resume" : "Pause"}</button>
+          <button class="btn btn-primary btn-sm" id="mockFinishBtn">Finish & Grade</button>
+        </div>
+      </div>
+
+      ${mockState.sections.map(sec => `
+        <div class="paper-sec-head"><span>${escapeHtml(sec.name)}</span></div>
+        ${sec.slots.map(sl => {
+          const g = mockState.grades[sl.key] || { scored: "", status: "unattempted" };
+          return `
+            <div class="q-card">
+              <div class="card-title" style="margin-bottom:6px;">
+                <span>Q${escapeHtml(sl.label)}</span>
+                <span class="badge badge-okay">[${sl.marks}]</span>
+              </div>
+              ${renderQBlock(sl.q, sl.key, false)}
+              ${sl.orQ ? `<div class="or-divider">OR</div>${renderQBlock(sl.orQ, sl.key, true)}` : ""}
+              <div class="mark-chip-row">
+                <button class="btn btn-sm ${g.status === "correct" ? "badge-strong" : "btn-secondary"}" data-mgrade="${sl.key}" data-mstat="correct" data-mmax="${sl.marks}">Full (${sl.marks})</button>
+                <button class="btn btn-sm ${g.status === "wrong" ? "badge-weak" : "btn-secondary"}" data-mgrade="${sl.key}" data-mstat="wrong" data-mmax="${sl.marks}">0</button>
+                <input type="number" class="partial-input" data-mpart="${sl.key}" data-mmax="${sl.marks}" min="0" max="${sl.marks}" step="0.5" placeholder="Marks" value="${g.status === "partial" ? g.scored : ""}" />
+              </div>
+            </div>
+          `;
+        }).join("")}
+      `).join("")}
+      <button class="btn btn-primary btn-block" id="mockFinishBottomBtn" style="margin-top:8px;">Finish & View Analysis</button>
+    `;
+
+    box.querySelector("#mockPauseBtn").onclick = () => { mockState.paused = !mockState.paused; saveMockDraft(); renderRevision(); };
+    const finishMock = () => { stopRevTimer(); clearMockDraft(); revMode = "mock_summary"; renderRevision(); };
+    box.querySelector("#mockFinishBtn").onclick = finishMock;
+    box.querySelector("#mockFinishBottomBtn").onclick = finishMock;
+
+    box.querySelectorAll("[data-mans]").forEach(btn => {
+      btn.onclick = () => {
+        const k = btn.dataset.mans;
+        if (!revRevealed.has(k)) { mockState.paused = true; revRevealed.add(k); }
+        else revRevealed.delete(k);
+        saveMockDraft();
+        renderRevision();
+      };
+    });
+    box.querySelectorAll("[data-mgrade]").forEach(btn => {
+      btn.onclick = () => {
+        const k = btn.dataset.mgrade, st = btn.dataset.mstat, mx = Number(btn.dataset.mmax);
+        mockState.grades[k] = { status: st, scored: st === "correct" ? mx : 0, maxMarks: mx };
+        saveMockDraft();
+        renderRevision();
+      };
+    });
+    box.querySelectorAll("[data-mpart]").forEach(inp => {
+      inp.onchange = () => {
+        const k = inp.dataset.mpart, mx = Number(inp.dataset.mmax);
+        const v = Math.max(0, Math.min(mx, parseFloat(inp.value) || 0));
+        mockState.grades[k] = { status: "partial", scored: v, maxMarks: mx };
+        saveMockDraft();
+      };
+    });
+    renderMathNow(box);
+    return;
+  }
+
+  if (revMode === "mock_summary" && mockState) {
+    titleEl.textContent = "Mock Paper Analysis";
+    subEl.textContent = `${SUBJECT_META[mockState.cfg.subject].name} · 80 Marks`;
+    let scored = 0, maxM = 80;
+    mockState.sections.forEach(sec => sec.slots.forEach(sl => {
+      const g = mockState.grades[sl.key];
+      if (g) scored += Number(g.scored || 0);
+    }));
+    const prep = renderPreparedness(scored, maxM, mockState.elapsedSec);
+    countBadge.textContent = `${prep.pct.toFixed(0)}%`;
+
+    box.innerHTML = `
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Total Score</div>
+          <div class="stat-value">${scored}/80</div>
+          <div class="stat-sub">${prep.pct.toFixed(1)}% · <span class="badge badge-${prep.prepKey}">${prep.prepLabel}</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Time & Pace</div>
+          <div class="stat-value">${fmtClock(mockState.elapsedSec)}</div>
+          <div class="stat-sub">${prep.paceMinPerMark.toFixed(2)}m/mark · <span class="badge badge-${prep.speedKey}">${prep.speedLabel}</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Board Pace Benchmark</div>
+        <div class="muted">ISC boards give <strong>3h 00m</strong> for <strong>80 marks</strong> (<strong>2.25 min/mark</strong>). You took <strong>${fmtClock(mockState.elapsedSec)}</strong>.</div>
+      </div>
+      <button class="btn btn-primary btn-block" id="mockNewBtn">Generate Another Paper</button>
+    `;
+    box.querySelector("#mockNewBtn").onclick = () => { revMode = "mock_setup"; renderRevision(); };
+  }
 }
 
 /* ==================== AUTH ==================== */
