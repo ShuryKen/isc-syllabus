@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <meta name="theme-color" content="#121417" />
-<meta name="app-version" content="2026.12.27.4" />
+<meta name="app-version" content="2026.12.27.6" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
@@ -1127,23 +1127,44 @@
   .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
   .q-body { overflow-wrap: break-word; }
 
-  /* Off-screen render target for direct html2pdf download */
+  /* Direct html2pdf export target (exact A4 content width so it centers evenly with zero left shift) */
   #pdfExportTarget {
     display: none;
-    position: static;
-    width: 720px;
-    max-width: 720px;
+    width: 190mm;
     background: #ffffff;
     color: #000000;
     font-family: "Times New Roman", Times, Georgia, serif;
     font-size: 11pt;
     line-height: 1.38;
-    padding: 24px 28px;
+    padding: 12px 18px;
     box-sizing: border-box;
     margin: 0 auto;
   }
   #pdfExportTarget.is-rendering {
     display: block;
+  }
+  #pdfExportTarget .pp-src-tag {
+    display: inline-block;
+    font-size: 8.5pt;
+    font-weight: 700;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #374151;
+    border: 1px solid #9ca3af;
+    border-radius: 3px;
+    padding: 1px 5px;
+    margin-bottom: 4px;
+    letter-spacing: 0.01em;
+  }
+  #pdfExportTarget .pp-ans-divider {
+    page-break-before: always;
+    margin-top: 8px;
+  }
+  #pdfExportTarget .pp-ans-item {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed #d1d5db;
+    page-break-inside: avoid;
+    break-inside: avoid;
   }
   #pdfExportTarget .pp-cover {
     border: 1.5px solid #000;
@@ -1190,7 +1211,7 @@
     letter-spacing: 0.04em;
     page-break-after: avoid;
   }
-  #pdfExportTarget .pp-q { margin-bottom: 12px; page-break-inside: avoid; }
+  #pdfExportTarget .pp-q { margin-bottom: 12px; page-break-inside: avoid; break-inside: avoid; }
   #pdfExportTarget .pp-q-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
   #pdfExportTarget .pp-q-num { font-weight: 700; min-width: 68px; flex-shrink: 0; }
   #pdfExportTarget .pp-q-body { flex: 1; min-width: 0; }
@@ -1198,7 +1219,28 @@
   #pdfExportTarget .pp-or { text-align: center; font-weight: 700; font-size: 10.5pt; letter-spacing: 0.14em; margin: 6px 0; }
   #pdfExportTarget table { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 9.5pt; display: table; }
   #pdfExportTarget th, #pdfExportTarget td { border: 1px solid #000; padding: 4px 6px; text-align: left; background: #fff; color: #000; }
-  #pdfExportTarget .q-svg svg { background: #fff; border: none; padding: 0; max-height: 220px; }
+  #pdfExportTarget .q-svg {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 4px 0 !important;
+    margin: 6px 0 !important;
+    text-align: center !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  #pdfExportTarget .q-svg svg {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: none !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    max-height: 220px !important;
+    width: auto !important;
+    height: auto !important;
+  }
+  #pdfExportTarget .q-svg svg text { fill: #111827 !important; }
 
 
   /* === FULL VISUAL REHAUL (v3) === */
@@ -1422,6 +1464,7 @@
     .pp-q {
       margin-bottom: 12px;
       page-break-inside: avoid;
+      break-inside: avoid;
     }
     .pp-q-row {
       display: flex;
@@ -1461,12 +1504,23 @@
       background: #fff !important;
       color: #000 !important;
     }
-    #printPaper .q-svg svg {
+    #printPaper .pp-src-tag { display: inline-block; font-size: 8.5pt; font-weight: 700; color: #333; border: 1px solid #888; border-radius: 3px; padding: 1px 5px; margin-bottom: 4px; }
+  #printPaper .q-svg {
       background: #fff !important;
+      color: #000 !important;
+      border: none !important;
+      border-radius: 0 !important;
+      padding: 4px 0 !important;
+      margin: 6px 0 !important;
+    }
+  #printPaper .q-svg svg {
+      background: #fff !important;
+      color: #000 !important;
       border: none !important;
       padding: 0 !important;
       max-height: 220px;
     }
+  #printPaper .q-svg svg text { fill: #111827 !important; }
   }
 
 
@@ -2169,7 +2223,7 @@ const BOARD_DATE = "2027-02-10";
 const MAX_COMBINED_DAILY_HRS = 16.0;
 const SCORE_MAP = { untouched: 0.0, weak: 0.25, okay: 0.65, strong: 1.0 };
 const EFFORT_MULT = { untouched: 1.0, weak: 1.0, okay: 0.5, strong: 0.0 };
-const APP_VERSION = "2026.12.27.4";
+const APP_VERSION = "2026.12.27.6";
 
 /* ==================== STATE ==================== */
 let authMode = "login";
@@ -3079,9 +3133,24 @@ function printMockPaper(state) {
     "The intended marks for questions or parts of questions are given in the brackets [ ]."
   ];
 
+  const srcBadgeText = (q) => {
+    if (!q) return "";
+    const p = q.paper ? String(q.paper) : sourceLabel(q.source);
+    const qn = q.qNum ? ` · Q${q.qNum}` : "";
+    return `${p}${qn}`;
+  };
+
   const renderSlotQ = (q) => {
     if (!q) return `<em>(Question unavailable)</em>`;
-    return `<div>${formatQuestionHtml(q.question)}</div>${q.svg ? `<div class="q-svg">${q.svg}</div>` : ""}`;
+    const tag = srcBadgeText(q);
+    return `${tag ? `<div class="pp-src-tag">${escapeHtml(tag)}</div>` : ""}<div>${formatQuestionHtml(q.question)}</div>${q.svg ? `<div class="q-svg">${q.svg}</div>` : ""}`;
+  };
+
+  const renderSlotAns = (q) => {
+    if (!q) return `<em>(No question)</em>`;
+    const tag = srcBadgeText(q);
+    const ansHtml = q.answer ? formatQuestionHtml(q.answer) : `<em>(No answer key provided)</em>`;
+    return `${tag ? `<div class="pp-src-tag">${escapeHtml(tag)}</div>` : ""}<div>${ansHtml}</div>`;
   };
 
   const paperHtml = `
@@ -3116,11 +3185,44 @@ function printMockPaper(state) {
         </div>
       `).join("")}
     `).join("")}
+
+    <div class="pp-ans-divider">
+      <div class="pp-board-head" style="margin-bottom:14px;">
+        <div style="font-size:10.5pt; letter-spacing:0.06em;">ISC (CLASS XII) MOCK QUESTION PAPER 2027</div>
+        <div class="pp-subject" style="font-size:17pt;">${subjHeading} — ANSWER KEY</div>
+      </div>
+      ${state.sections.map(sec => `
+        <div class="pp-sec-head">${escapeHtml(sec.name.toUpperCase())}</div>
+        ${sec.slots.map(sl => `
+          <div class="pp-ans-item">
+            <div class="pp-q-row">
+              <div class="pp-q-num">Q${escapeHtml(sl.label)}</div>
+              <div class="pp-q-body">
+                ${renderSlotAns(sl.q)}
+                ${sl.orQ ? `<div class="pp-or">OR</div>${renderSlotAns(sl.orQ)}` : ""}
+              </div>
+              <div class="pp-q-marks">[${sl.marks}]</div>
+            </div>
+          </div>
+        `).join("")}
+      `).join("")}
+    </div>
   `;
 
   const target = document.getElementById("pdfExportTarget");
   const revScreen = document.getElementById("revisionScreen");
   const prevScrollY = window.scrollY || 0;
+
+  let overlay = document.getElementById("pdfBusyOverlay");
+  if (!overlay) {
+    overlay = document.createElement("div");
+    overlay.id = "pdfBusyOverlay";
+    overlay.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(18,20,23,0.92);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f3f4f6;font-family:inherit;gap:10px;";
+    overlay.innerHTML = '<div style="font-size:17px;font-weight:700;">Generating Board PDF…</div><div style="font-size:13px;opacity:0.72;">Including Answer Key &amp; source years</div>';
+    document.body.appendChild(overlay);
+  }
+  overlay.style.display = "flex";
+
   target.innerHTML = paperHtml;
   renderMathNow(target);
   if (revScreen) revScreen.classList.add("hidden");
@@ -3131,15 +3233,15 @@ function printMockPaper(state) {
     target.classList.remove("is-rendering");
     target.innerHTML = "";
     if (revScreen) revScreen.classList.remove("hidden");
+    overlay.style.display = "none";
     window.scrollTo(0, prevScrollY);
   };
 
   const filename = `ISC_2027_${subjHeading}_Mock_Paper_80m.pdf`;
-  showToast("Generating PDF...");
   setTimeout(() => {
     if (window.html2pdf) {
       window.html2pdf().set({
-        margin: [8, 8, 10, 8],
+        margin: [10, 10, 10, 10],
         filename,
         image: { type: "jpeg", quality: 0.95 },
         html2canvas: {
@@ -3149,7 +3251,17 @@ function printMockPaper(state) {
           logging: false,
           scrollX: 0,
           scrollY: 0,
-          windowWidth: 794
+          width: target.scrollWidth,
+          windowWidth: target.scrollWidth,
+          onclone: (doc) => {
+            doc.querySelectorAll('#pdfExportTarget .q-svg svg').forEach(svg => {
+              svg.setAttribute('style', (svg.getAttribute('style') || '') + ';color:#111827;background:#ffffff;');
+              svg.querySelectorAll('*').forEach(el => {
+                if (el.getAttribute('stroke') === 'currentColor') el.setAttribute('stroke', '#111827');
+                if (el.getAttribute('fill') === 'currentColor') el.setAttribute('fill', '#111827');
+              });
+            });
+          }
         },
         jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
         pagebreak: { mode: ["css", "legacy"] }
@@ -3165,7 +3277,7 @@ function printMockPaper(state) {
       restoreView();
       showToast("PDF library loading... please try again");
     }
-  }, 250);
+  }, 260);
 }
 
 /* ==================== MAIN REVISION RENDERER ==================== */
