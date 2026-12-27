@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <meta name="theme-color" content="#121417" />
-<meta name="app-version" content="2026.12.27.3" />
+<meta name="app-version" content="2026.12.27.4" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
@@ -1130,24 +1130,20 @@
   /* Off-screen render target for direct html2pdf download */
   #pdfExportTarget {
     display: none;
-    position: relative;
-    width: 794px;
+    position: static;
+    width: 720px;
+    max-width: 720px;
     background: #ffffff;
     color: #000000;
     font-family: "Times New Roman", Times, Georgia, serif;
     font-size: 11pt;
     line-height: 1.38;
-    padding: 32px 36px;
+    padding: 24px 28px;
     box-sizing: border-box;
+    margin: 0 auto;
   }
   #pdfExportTarget.is-rendering {
     display: block;
-    position: fixed;
-    left: 0;
-    top: 0;
-    z-index: 9999;
-    overflow: visible;
-    box-shadow: 0 0 0 100vmax rgba(0,0,0,0.65);
   }
   #pdfExportTarget .pp-cover {
     border: 1.5px solid #000;
@@ -2173,7 +2169,7 @@ const BOARD_DATE = "2027-02-10";
 const MAX_COMBINED_DAILY_HRS = 16.0;
 const SCORE_MAP = { untouched: 0.0, weak: 0.25, okay: 0.65, strong: 1.0 };
 const EFFORT_MULT = { untouched: 1.0, weak: 1.0, okay: 0.5, strong: 0.0 };
-const APP_VERSION = "2026.12.27.3";
+const APP_VERSION = "2026.12.27.4";
 
 /* ==================== STATE ==================== */
 let authMode = "login";
@@ -3123,33 +3119,53 @@ function printMockPaper(state) {
   `;
 
   const target = document.getElementById("pdfExportTarget");
+  const revScreen = document.getElementById("revisionScreen");
+  const prevScrollY = window.scrollY || 0;
   target.innerHTML = paperHtml;
   renderMathNow(target);
+  if (revScreen) revScreen.classList.add("hidden");
   target.classList.add("is-rendering");
+  window.scrollTo(0, 0);
+
+  const restoreView = () => {
+    target.classList.remove("is-rendering");
+    target.innerHTML = "";
+    if (revScreen) revScreen.classList.remove("hidden");
+    window.scrollTo(0, prevScrollY);
+  };
+
   const filename = `ISC_2027_${subjHeading}_Mock_Paper_80m.pdf`;
   showToast("Generating PDF...");
   setTimeout(() => {
     if (window.html2pdf) {
       window.html2pdf().set({
-        margin: [10, 10, 12, 10],
+        margin: [8, 8, 10, 8],
         filename,
         image: { type: "jpeg", quality: 0.95 },
-        html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff", scrollY: 0 },
+        html2canvas: {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: "#ffffff",
+          logging: false,
+          scrollX: 0,
+          scrollY: 0,
+          windowWidth: 794
+        },
         jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
         pagebreak: { mode: ["css", "legacy"] }
       }).from(target).save().then(() => {
-        target.classList.remove("is-rendering");
+        restoreView();
         showToast("PDF downloaded!");
       }).catch(err => {
         console.error("PDF export error:", err);
-        target.classList.remove("is-rendering");
+        restoreView();
         showToast("PDF download failed — retry");
       });
     } else {
-      target.classList.remove("is-rendering");
+      restoreView();
       showToast("PDF library loading... please try again");
     }
-  }, 350);
+  }, 250);
 }
 
 /* ==================== MAIN REVISION RENDERER ==================== */
