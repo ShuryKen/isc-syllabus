@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <meta name="theme-color" content="#121417" />
-<meta name="app-version" content="2026.12.25.1" />
+<meta name="app-version" content="2026.12.27.1" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
@@ -896,9 +896,184 @@
   .ana-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 6px; }
   .ana-table th, .ana-table td { padding: 7px 6px; border-bottom: 1px solid var(--border); text-align: left; }
   .ana-table th { color: var(--text-muted); font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.03em; }
+
   .ana-table td:last-child, .ana-table th:last-child { text-align: right; }
   .ana-bar { height: 6px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 4px; }
   .ana-bar-fill { height: 100%; border-radius: 999px; }
+
+  /* Bookmark / Retry Queue */
+  .save-q-btn {
+    margin-left: auto;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--surface-2);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .save-q-btn.saved {
+    background: var(--okay-bg);
+    color: var(--okay);
+    border-color: var(--okay);
+  }
+
+  /* Passive Per-Mark Timer Pace */
+  .pace-pill {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-subtle);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Chapter-wise Mastery Heatmap */
+  .heatmap-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .hm-cell {
+    border-radius: var(--radius-sm);
+    padding: 9px 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .hm-cell.hm-strong { background: var(--strong-bg); border-color: rgba(22,163,74,0.35); }
+  .hm-cell.hm-okay { background: var(--okay-bg); border-color: rgba(217,119,6,0.35); }
+  .hm-cell.hm-weak { background: var(--weak-bg); border-color: rgba(220,38,38,0.35); }
+  .hm-title { font-size: 12px; font-weight: 700; line-height: 1.25; }
+  .hm-meta { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+
+  /* Board-Style Printable PDF Layout */
+  #printPaper { display: none; }
+  @media print {
+    @page { size: A4; margin: 16mm 14mm; }
+    html, body {
+      background: #ffffff !important;
+      color: #000000 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      font-family: "Times New Roman", Times, Georgia, serif !important;
+      font-size: 11pt !important;
+      line-height: 1.38 !important;
+    }
+    #authScreen, #onboardingScreen, #launcherScreen, #revisionScreen, #mainApp, #mistakeModal, #toast {
+      display: none !important;
+    }
+    #printPaper {
+      display: block !important;
+      background: #ffffff !important;
+      color: #000000 !important;
+      padding: 0 !important;
+    }
+    .pp-cover {
+      border: 1.5px solid #000;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      page-break-after: always;
+    }
+    .pp-board-head {
+      text-align: center;
+      border-bottom: 1.5px solid #000;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .pp-subject {
+      font-size: 20pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin: 4px 0 6px;
+    }
+    .pp-marks-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11pt;
+      font-weight: 700;
+      margin: 6px 0 2px;
+    }
+    .pp-inst-title {
+      font-size: 12pt;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: underline;
+      margin: 14px 0 8px;
+    }
+    .pp-inst-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 10.5pt;
+    }
+    .pp-inst-list li { margin-bottom: 5px; }
+    .pp-sec-head {
+      text-align: center;
+      font-size: 12.5pt;
+      font-weight: 700;
+      margin: 16px 0 10px;
+      padding: 4px 0;
+      border-top: 1px solid #000;
+      border-bottom: 1px solid #000;
+      letter-spacing: 0.04em;
+      page-break-after: avoid;
+    }
+    .pp-q {
+      margin-bottom: 12px;
+      page-break-inside: avoid;
+    }
+    .pp-q-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .pp-q-num {
+      font-weight: 700;
+      min-width: 68px;
+      flex-shrink: 0;
+    }
+    .pp-q-body { flex: 1; min-width: 0; }
+    .pp-q-marks {
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pp-or {
+      text-align: center;
+      font-weight: 700;
+      font-size: 10.5pt;
+      letter-spacing: 0.14em;
+      margin: 6px 0;
+    }
+    #printPaper table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0;
+      font-size: 9.5pt;
+      display: table !important;
+    }
+    #printPaper th, #printPaper td {
+      border: 1px solid #000 !important;
+      padding: 4px 6px !important;
+      text-align: left;
+      background: #fff !important;
+      color: #000 !important;
+    }
+    #printPaper .q-svg svg {
+      background: #fff !important;
+      border: none !important;
+      padding: 0 !important;
+      max-height: 220px;
+    }
+  }
+
 
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
@@ -1014,11 +1189,17 @@
         <button class="chip" data-rstatus="okay">Okay</button>
         <button class="chip" data-rstatus="strong">Strong</button>
       </div>
-      <div class="chip-row" id="revSourceRow" style="margin-bottom:12px;">
+      <div class="chip-row" id="revSourceRow" style="margin-bottom:8px;">
         <button class="chip active" data-rsrc="all">All Sources</button>
         <button class="chip" data-rsrc="pyq">PYQ</button>
         <button class="chip" data-rsrc="specimen">Specimen</button>
         <button class="chip" data-rsrc="cfq">CFQ</button>
+      </div>
+      <div class="chip-row" id="revDiffRow" style="margin-bottom:12px;">
+        <button class="chip active" data-rdiff="all">All Difficulty</button>
+        <button class="chip" data-rdiff="1">Easy</button>
+        <button class="chip" data-rdiff="2">Medium</button>
+        <button class="chip" data-rdiff="3">Hard</button>
       </div>
     </div>
 
@@ -1268,6 +1449,7 @@
   </div>
 </div>
 
+<div id="printPaper"></div>
 <div id="toast" class="toast hidden"></div>
 
 <script type="module">
@@ -1546,7 +1728,7 @@ const BOARD_DATE = "2027-02-10";
 const MAX_COMBINED_DAILY_HRS = 16.0;
 const SCORE_MAP = { untouched: 0.0, weak: 0.25, okay: 0.65, strong: 1.0 };
 const EFFORT_MULT = { untouched: 1.0, weak: 1.0, okay: 0.5, strong: 0.0 };
-const APP_VERSION = "2026.12.25.1";
+const APP_VERSION = "2026.12.27.1";
 
 /* ==================== STATE ==================== */
 let authMode = "login";
@@ -1612,6 +1794,8 @@ function makeDefaultUserData(username, passwordHash) {
     onboardingDone: false,
     dailySnapshot: null,
     testHistory: [],
+    savedQuestions: [],
+    chapterStats: {},
     updatedAt: Date.now()
   };
 }
@@ -1632,6 +1816,8 @@ function normalizeData(d) {
     onboardingDone: !!d.onboardingDone,
     dailySnapshot: d.dailySnapshot && typeof d.dailySnapshot === "object" ? d.dailySnapshot : null,
     testHistory: Array.isArray(d.testHistory) ? d.testHistory : [],
+    savedQuestions: Array.isArray(d.savedQuestions) ? d.savedQuestions.filter(Boolean) : [],
+    chapterStats: d.chapterStats && typeof d.chapterStats === "object" ? { ...d.chapterStats } : {},
     updatedAt: d.updatedAt || Date.now()
   };
 
@@ -1924,17 +2110,67 @@ document.getElementById("revBackBtn").onclick = () => {
 };
 
 /* ==================== REVISION ENGINE (HUB + A + B + C) ==================== */
-let revMode = "hub"; // "hub" | "pyq" | "test_setup" | "test_run" | "test_summary" | "mock_setup" | "mock_run" | "mock_summary"
+let revMode = "hub"; // "hub" | "pyq" | "test_setup" | "test_run" | "test_summary" | "mock_setup" | "mock_run" | "mock_summary" | "retry"
 let revSort = "subtopic"; // "subtopic" | "marks"
+let revDiff = "all"; // "all" | "1" | "2" | "3"
+let retrySubjFilter = "all";
 let revTimerId = null;
 
 // Option B (Question-wise Test) state
-let testCfg = { subject: "maths", scope: "all", chapterId: "", onlyWithAns: false };
+let testCfg = { subject: "maths", scope: "all", chapterId: "", diff: "all" };
 let testState = null; // { cfg, queue: [q], idx, elapsedSec, qElapsedSec, paused, results: [{qId, marks, scored, status, timeSec}] }
 
 // Option C (Random Mock Paper) state
-let mockCfg = { subject: "maths", onlyWithAns: false };
-let mockState = null; // { cfg, sections, elapsedSec, paused, grades: { slotKey: { status, scored, maxMarks, pickedIdx } } }
+let mockCfg = { subject: "maths" };
+let mockState = null; // { cfg, sections, elapsedSec, paused, grades: { slotKey: { status, scored, maxMarks, choice } } }
+
+function fmtTargetPace(marks) {
+  const secs = Math.round(Number(marks || 1) * 2.25 * 60);
+  const m = Math.floor(secs / 60);
+  const s = secs % 60;
+  return s === 0 ? `~${m}m` : `~${m}m ${s}s`;
+}
+
+function isSavedQ(qId) {
+  return !!(userData && Array.isArray(userData.savedQuestions) && userData.savedQuestions.includes(qId));
+}
+
+function toggleSavedQ(qId) {
+  if (!userData) return false;
+  userData.savedQuestions = Array.isArray(userData.savedQuestions) ? userData.savedQuestions : [];
+  const idx = userData.savedQuestions.indexOf(qId);
+  let nowSaved = false;
+  if (idx >= 0) userData.savedQuestions.splice(idx, 1);
+  else { userData.savedQuestions.unshift(qId); nowSaved = true; }
+  scheduleSave();
+  return nowSaved;
+}
+
+function matchesDiff(q, diffVal) {
+  if (diffVal === "all") return true;
+  if (q.difficulty === undefined || q.difficulty === null || q.difficulty === "") return false;
+  return String(q.difficulty) === String(diffVal);
+}
+
+function diffBadgeHtml(q) {
+  if (!q || !q.difficulty) return "";
+  const map = { "1": ["Easy", "strong"], "2": ["Medium", "okay"], "3": ["Hard", "weak"] };
+  const info = map[String(q.difficulty)];
+  if (!info) return "";
+  return `<span class="badge badge-${info[1]}">${info[0]}</span>`;
+}
+
+function updateChapterStatsFromMap(subj, chMap) {
+  if (!userData) return;
+  userData.chapterStats = userData.chapterStats && typeof userData.chapterStats === "object" ? userData.chapterStats : {};
+  Object.entries(chMap).forEach(([cid, d]) => {
+    const key = `${subj}:${cid}`;
+    if (!userData.chapterStats[key]) userData.chapterStats[key] = { scored: 0, max: 0, count: 0 };
+    userData.chapterStats[key].scored += Number(d.scored || 0);
+    userData.chapterStats[key].max += Number(d.max || 0);
+    userData.chapterStats[key].count += Number(d.count || 0);
+  });
+}
 
 function fmtClock(sec) {
   const s = Math.max(0, Math.floor(sec || 0));
@@ -2105,6 +2341,14 @@ document.querySelectorAll("#revSourceRow .chip").forEach(chip => {
   };
 });
 
+document.querySelectorAll("#revDiffRow .chip").forEach(chip => {
+  chip.onclick = () => {
+    revDiff = chip.dataset.rdiff;
+    document.querySelectorAll("#revDiffRow .chip").forEach(c => c.classList.toggle("active", c === chip));
+    renderRevision();
+  };
+});
+
 function sourceLabel(src) {
   if (src === "pyq") return "PYQ";
   if (src === "specimen") return "Specimen";
@@ -2157,10 +2401,8 @@ function renderPreparedness(scored, maxMarks, totalSec, targetMinutes = 180) {
 }
 
 /* ==================== MOCK PAPER GENERATOR (2027 SPECIMEN FORMAT) ==================== */
-function buildMockPaper(subj, onlyWithAns) {
-  const bank = (questionBank || []).filter(q =>
-    q.subject === subj && (!onlyWithAns || (q.answer && q.answer.trim().length > 0))
-  );
+function buildMockPaper(subj) {
+  const bank = (questionBank || []).filter(q => q.subject === subj);
   const used = new Set();
 
   function draw(pool, fallbackPool, markCount) {
@@ -2314,6 +2556,83 @@ function buildMockPaper(subj, onlyWithAns) {
   }
 }
 
+
+function printMockPaper(state) {
+  if (!state || !state.sections) return;
+  const subj = state.cfg.subject;
+  const isMaths = subj === "maths";
+  const subjHeading = isMaths ? "MATHEMATICS" : "ACCOUNTS";
+  const instructions = isMaths ? [
+    "You are allowed an additional fifteen minutes for only reading the paper.",
+    "You must NOT start writing during reading time.",
+    "It consists of twenty questions and four sections: Sections A, B, C and D.",
+    "All questions are compulsory.",
+    "Section A consists of very short answer questions of 1 mark each.",
+    "Section B consists of short answer questions of 2 marks each.",
+    "Section C consists of moderately long answer questions of 3 marks each.",
+    "Section D consists of long answer questions of 5 marks each.",
+    "Internal choices have been provided in three questions, each in Sections B, C and D.",
+    "While attempting Multiple Choice Questions in Section A, you are required to write only ONE option as the answer.",
+    "The intended marks for questions or parts of questions are given in the brackets [ ].",
+    "All workings, including rough work, should be done on the same page as, and adjacent to, the rest of the answer."
+  ] : [
+    "You are allowed an additional fifteen minutes for only reading the paper.",
+    "You must NOT start writing during reading time.",
+    "It is divided into two sections (Section A and Section B) for this mock paper.",
+    "Section A is compulsory and has ten questions (60 marks).",
+    "Section B (Management Accounting) has four questions (20 marks).",
+    "Internal choices have been provided in five questions in Section A and in one question in Section B.",
+    "While attempting Multiple Choice Questions in Sections A and B, you are required to write only ONE option as the answer.",
+    "All calculations should be shown clearly.",
+    "All workings, including rough work, should be done on the same page as, and adjacent to, the rest of the answer.",
+    "The intended marks for questions or parts of questions are given in the brackets [ ]."
+  ];
+
+  const renderSlotQ = (q) => {
+    if (!q) return `<em>(Question unavailable)</em>`;
+    return `<div>${formatQuestionHtml(q.question)}</div>${q.svg ? `<div class="q-svg">${q.svg}</div>` : ""}`;
+  };
+
+  const paperHtml = `
+    <div class="pp-cover">
+      <div class="pp-board-head">
+        <div style="font-size:10.5pt; letter-spacing:0.06em;">COUNCIL FOR THE INDIAN SCHOOL CERTIFICATE EXAMINATIONS</div>
+        <div style="font-size:11pt; font-weight:700; margin-top:2px;">ISC (CLASS XII) MOCK QUESTION PAPER 2027</div>
+        <div class="pp-subject">${subjHeading}</div>
+        <div class="pp-marks-row">
+          <span>Maximum Marks: 80</span>
+          <span>Time Allowed: Three Hours</span>
+        </div>
+        <div style="font-size:10pt; font-style:italic; margin-top:4px;">Reading Time: Additional Fifteen Minutes</div>
+      </div>
+      <div class="pp-inst-title">Instructions to Candidates</div>
+      <ol class="pp-inst-list">
+        ${instructions.map(t => `<li>${escapeHtml(t)}</li>`).join("")}
+      </ol>
+    </div>
+    ${state.sections.map(sec => `
+      <div class="pp-sec-head">${escapeHtml(sec.name.toUpperCase())}</div>
+      ${sec.slots.map(sl => `
+        <div class="pp-q">
+          <div class="pp-q-row">
+            <div class="pp-q-num">Q${escapeHtml(sl.label)}</div>
+            <div class="pp-q-body">
+              ${renderSlotQ(sl.q)}
+              ${sl.orQ ? `<div class="pp-or">OR</div>${renderSlotQ(sl.orQ)}` : ""}
+            </div>
+            <div class="pp-q-marks">[${sl.marks}]</div>
+          </div>
+        </div>
+      `).join("")}
+    `).join("")}
+  `;
+
+  const container = document.getElementById("printPaper");
+  container.innerHTML = paperHtml;
+  renderMathNow(container);
+  setTimeout(() => { window.print(); }, 180);
+}
+
 /* ==================== MAIN REVISION RENDERER ==================== */
 function renderRevision() {
   const titleEl = document.getElementById("revTitle");
@@ -2349,37 +2668,73 @@ function renderRevision() {
 
   /* -------- HUB -------- */
   if (revMode === "hub") {
+    const savedCount = (userData && Array.isArray(userData.savedQuestions)) ? userData.savedQuestions.length : 0;
     titleEl.textContent = "Revision";
     subEl.textContent = `${bank.length} questions loaded`;
-    countBadge.textContent = "3 Modes";
+    countBadge.textContent = "4 Modes";
+
+    const buildHeatmapHtml = (subj) => {
+      const chs = SYLLABUSES[subj] || [];
+      const stats = (userData && userData.chapterStats) || {};
+      const anyAttempt = chs.some(c => stats[`${subj}:${c.id}`]?.count > 0);
+      return `
+        <div class="card" style="margin-top:14px;">
+          <div class="card-title">
+            <span>Chapter Mastery Heatmap · ${SUBJECT_META[subj].short}</span>
+            <span class="subtle">${anyAttempt ? "From Tests & Mocks" : "No attempts yet"}</span>
+          </div>
+          <div class="heatmap-grid">
+            ${chs.map(c => {
+              const st = stats[`${subj}:${c.id}`];
+              if (!st || !st.max) {
+                return `<div class="hm-cell"><div class="hm-title">${escapeHtml(c.title)}</div><div class="hm-meta">Untested</div></div>`;
+              }
+              const pct = (st.scored / st.max) * 100;
+              const cls = pct >= 75 ? "hm-strong" : pct >= 45 ? "hm-okay" : "hm-weak";
+              return `<div class="hm-cell ${cls}"><div class="hm-title">${escapeHtml(c.title)}</div><div class="hm-meta">${pct.toFixed(0)}% · ${st.count} Q${st.count === 1 ? "" : "s"}</div></div>`;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    };
+
     box.innerHTML = `
       <div class="rev-hub-grid">
         <button class="rev-mode-card" id="goRevPyq">
           <div>
             <div class="rev-mode-title">A · Chapter-wise PYQs</div>
-            <div class="rev-mode-desc">PYQs, Specimen & CFQs sorted by sub-topic or by marks (ascending).</div>
+            <div class="rev-mode-desc">PYQs, Specimen & CFQs sorted by sub-topic, marks, or difficulty.</div>
           </div>
           <span class="launcher-arrow">→</span>
         </button>
         <button class="rev-mode-card" id="goRevTest">
           <div>
             <div class="rev-mode-title">B · Question-wise Test</div>
-            <div class="rev-mode-desc">1 question at a time with count-up timer, pause to check answers, partial marks & board-pace analysis.</div>
+            <div class="rev-mode-desc">1 question at a time with count-up timer, passive target pace & self-grading.</div>
           </div>
           <span class="launcher-arrow">→</span>
         </button>
         <button class="rev-mode-card" id="goRevMock">
           <div>
             <div class="rev-mode-title">C · Mock Question Papers</div>
-            <div class="rev-mode-desc">Random 80-mark paper in the ISC 2027 Specimen format & unit weightage, with OR choices & timer.</div>
+            <div class="rev-mode-desc">Random 80-mark paper in ISC format with OR choices & board-style PDF export.</div>
+          </div>
+          <span class="launcher-arrow">→</span>
+        </button>
+        <button class="rev-mode-card" id="goRevRetry">
+          <div>
+            <div class="rev-mode-title">D · Retry Queue</div>
+            <div class="rev-mode-desc">Manually saved questions to re-solve later (${savedCount} saved).</div>
           </div>
           <span class="launcher-arrow">→</span>
         </button>
       </div>
+      ${userData.enabledSubjects.map(s => buildHeatmapHtml(s)).join("")}
     `;
     box.querySelector("#goRevPyq").onclick = () => { revMode = "pyq"; revSelectedSub = null; renderRevision(); };
     box.querySelector("#goRevTest").onclick = () => { revMode = "test_setup"; testCfg.subject = revSubject; renderRevision(); };
     box.querySelector("#goRevMock").onclick = () => { revMode = "mock_setup"; mockCfg.subject = revSubject; renderRevision(); };
+    box.querySelector("#goRevRetry").onclick = () => { revMode = "retry"; renderRevision(); };
 
     // Saved Test & Mock History
     const hist = (userData && Array.isArray(userData.testHistory)) ? userData.testHistory : [];
@@ -2418,6 +2773,62 @@ function renderRevision() {
     return;
   }
 
+
+  /* -------- OPTION D: RETRY QUEUE -------- */
+  if (revMode === "retry") {
+    titleEl.textContent = "Retry Queue";
+    subEl.textContent = "Questions saved to solve later";
+    const savedIds = new Set(userData.savedQuestions || []);
+    const allSaved = bank.filter(q => savedIds.has(q.id));
+    const shown = retrySubjFilter === "all" ? allSaved : allSaved.filter(q => q.subject === retrySubjFilter);
+    countBadge.textContent = `${shown.length} Q${shown.length === 1 ? "" : "s"}`;
+
+    box.innerHTML = `
+      <div class="chip-row" style="margin-bottom:12px;">
+        <button class="chip ${retrySubjFilter === "all" ? "active" : ""}" data-rqf="all">All (${allSaved.length})</button>
+        ${userData.enabledSubjects.map(s => `<button class="chip ${retrySubjFilter === s ? "active" : ""}" data-rqf="${s}">${SUBJECT_META[s].short} (${allSaved.filter(q => q.subject === s).length})</button>`).join("")}
+      </div>
+      ${shown.length ? shown.map(q => {
+        const open = revRevealed.has("rq_" + q.id);
+        return `
+          <div class="q-card">
+            <div class="q-meta-row">
+              <span class="badge badge-neutral">${SUBJECT_META[q.subject]?.short || q.subject}</span>
+              <span class="badge badge-neutral">${escapeHtml(q.paper || "")}${q.qNum ? " · Q" + escapeHtml(q.qNum) : ""}</span>
+              ${q.marks ? `<span class="badge badge-okay">${q.marks}m</span>` : ""}
+              ${diffBadgeHtml(q)}
+              <button class="save-q-btn saved" data-unsaveq="${escapeHtml(q.id)}">★ Saved</button>
+            </div>
+            <div class="q-body">${formatQuestionHtml(q.question)}</div>
+            ${q.svg ? `<div class="q-svg">${q.svg}</div>` : ""}
+            ${q.answer ? `
+              <div style="margin-top:11px;">
+                <button class="btn btn-secondary btn-sm" data-rqans="${escapeHtml(q.id)}">${open ? "Hide Answer" : "Show Answer"}</button>
+                ${open ? `<div class="q-ans">${formatQuestionHtml(q.answer)}</div>` : ""}
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("") : `<div class="card muted" style="text-align:center; padding:24px 14px;">No saved questions yet. Tap <strong>☆ Save</strong> on any question in PYQs, Tests, or Mock Papers.</div>`}
+    `;
+
+    box.querySelectorAll("[data-rqf]").forEach(b => {
+      b.onclick = () => { retrySubjFilter = b.dataset.rqf; renderRevision(); };
+    });
+    box.querySelectorAll("[data-unsaveq]").forEach(b => {
+      b.onclick = () => { toggleSavedQ(b.dataset.unsaveq); showToast("Removed from Retry Queue"); renderRevision(); };
+    });
+    box.querySelectorAll("[data-rqans]").forEach(b => {
+      b.onclick = () => {
+        const k = "rq_" + b.dataset.rqans;
+        if (revRevealed.has(k)) revRevealed.delete(k); else revRevealed.add(k);
+        renderRevision();
+      };
+    });
+    renderMathNow(box);
+    return;
+  }
+
   /* -------- OPTION A: CHAPTER-WISE PYQs -------- */
   if (revMode === "pyq") {
     const showSw = !revSelectedSub && userData.enabledSubjects.length > 1;
@@ -2433,6 +2844,7 @@ function renderRevision() {
       const matches = bank.filter(q =>
         q.subject === revSubject &&
         (revSource === "all" || q.source === revSource) &&
+        matchesDiff(q, revDiff) &&
         (markFilter !== undefined ? (q.chapterId === chId && Number(q.marks || 0) === markFilter) : qHasSubtopic(q, subId))
       );
       countBadge.textContent = `${matches.length} Q${matches.length === 1 ? "" : "s"}`;
@@ -2450,6 +2862,8 @@ function renderRevision() {
               <span class="badge badge-neutral">${sourceLabel(q.source)}</span>
               <span class="badge badge-neutral">${escapeHtml(q.paper || "")}${q.qNum ? " · Q" + escapeHtml(q.qNum) : ""}</span>
               ${q.marks ? `<span class="badge badge-okay">${q.marks}m</span>` : ""}
+              ${diffBadgeHtml(q)}
+              <button class="save-q-btn ${isSavedQ(q.id) ? "saved" : ""}" data-saveq="${escapeHtml(q.id)}">${isSavedQ(q.id) ? "★ Saved" : "☆ Save"}</button>
             </div>
             <div class="q-body">${formatQuestionHtml(q.question)}</div>
             ${q.svg ? `<div class="q-svg">${q.svg}</div>` : ""}
@@ -2471,6 +2885,13 @@ function renderRevision() {
           renderRevision();
         };
       });
+      box.querySelectorAll("[data-saveq]").forEach(btn => {
+        btn.onclick = () => {
+          const now = toggleSavedQ(btn.dataset.saveq);
+          showToast(now ? "Saved to Retry Queue" : "Removed from Retry Queue");
+          renderRevision();
+        };
+      });
       renderMathNow(box);
       return;
     }
@@ -2480,7 +2901,7 @@ function renderRevision() {
     subEl.textContent = `${SUBJECT_META[revSubject].name} · ${statusLabel} · ${revSort === "marks" ? "By Marks" : "By Sub-topic"}`;
 
     const statusGroups = getSubtopicsByStatus(revSubject, revStatus);
-    const allSubjMatching = bank.filter(q => q.subject === revSubject && (revSource === "all" || q.source === revSource));
+    const allSubjMatching = bank.filter(q => q.subject === revSubject && (revSource === "all" || q.source === revSource) && matchesDiff(q, revDiff));
 
     if (revSort === "marks") {
       const chIdsInStatus = new Set(statusGroups.map(g => g.ch.id));
@@ -2608,10 +3029,15 @@ function renderRevision() {
             </select>
           </div>
         ` : ""}
-        <label style="display:flex; align-items:center; gap:8px; font-size:13.5px; margin-bottom:14px; cursor:pointer;">
-          <input type="checkbox" id="tcAnsOnly" ${testCfg.onlyWithAns ? "checked" : ""} />
-          Only include questions with answers
-        </label>
+        <div class="field">
+          <label>Difficulty (optional)</label>
+          <select id="tcDiff">
+            <option value="all" ${testCfg.diff === "all" ? "selected" : ""}>All Difficulties</option>
+            <option value="1" ${testCfg.diff === "1" ? "selected" : ""}>Easy</option>
+            <option value="2" ${testCfg.diff === "2" ? "selected" : ""}>Medium</option>
+            <option value="3" ${testCfg.diff === "3" ? "selected" : ""}>Hard</option>
+          </select>
+        </div>
         <button class="btn btn-primary btn-block" id="startTestBtn">Start Test</button>
       </div>
     `;
@@ -2629,9 +3055,9 @@ function renderRevision() {
     box.querySelector("#tcSubj").onchange = e => { testCfg.subject = e.target.value; testCfg.chapterId = SYLLABUSES[testCfg.subject][0].id; renderRevision(); };
     box.querySelector("#tcScope").onchange = e => { testCfg.scope = e.target.value; renderRevision(); };
     if (box.querySelector("#tcCh")) box.querySelector("#tcCh").onchange = e => { testCfg.chapterId = e.target.value; };
-    box.querySelector("#tcAnsOnly").onchange = e => { testCfg.onlyWithAns = e.target.checked; };
+    box.querySelector("#tcDiff").onchange = e => { testCfg.diff = e.target.value; };
     box.querySelector("#startTestBtn").onclick = () => {
-      let pool = bank.filter(q => q.subject === testCfg.subject && (!testCfg.onlyWithAns || (q.answer && q.answer.trim())));
+      let pool = bank.filter(q => q.subject === testCfg.subject && matchesDiff(q, testCfg.diff));
       if (testCfg.scope === "chapter") pool = pool.filter(q => q.chapterId === testCfg.chapterId);
       else if (testCfg.scope === "strong") {
         const strongSet = new Set(getSubtopicsByStatus(testCfg.subject, "strong").flatMap(g => g.subs.map(s => s.id)));
@@ -2667,7 +3093,7 @@ function renderRevision() {
     box.innerHTML = `
       <div class="timer-bar">
         <div>
-          <div class="subtle">Total · Question</div>
+          <div class="subtle">Total · Question <span class="pace-pill" style="margin-left:4px;">Pace ${fmtTargetPace(maxM)}</span></div>
           <div class="timer-clock ${testState.paused ? "paused" : ""}">
             <span id="testTotalClock">${fmtClock(testState.elapsedSec)}</span>
             <span class="subtle" style="font-size:13px; margin-left:6px;">(<span id="testQClock">${fmtClock(testState.qElapsedSec)}</span>)</span>
@@ -2684,6 +3110,8 @@ function renderRevision() {
           <span class="badge badge-neutral">${sourceLabel(q.source)}</span>
           <span class="badge badge-neutral">${escapeHtml(q.paper || "")}${q.qNum ? " · Q" + escapeHtml(q.qNum) : ""}</span>
           <span class="badge badge-okay">${maxM}m</span>
+          ${diffBadgeHtml(q)}
+          <button class="save-q-btn ${isSavedQ(q.id) ? "saved" : ""}" id="testSaveQBtn">${isSavedQ(q.id) ? "★ Saved" : "☆ Save"}</button>
         </div>
         <div class="q-body">${formatQuestionHtml(q.question)}</div>
         ${q.svg ? `<div class="q-svg">${q.svg}</div>` : ""}
@@ -2725,6 +3153,13 @@ function renderRevision() {
     };
 
     box.querySelector("#testPauseBtn").onclick = () => { testState.paused = !testState.paused; saveTestDraft(); renderRevision(); };
+    if (box.querySelector("#testSaveQBtn")) {
+      box.querySelector("#testSaveQBtn").onclick = () => {
+        const now = toggleSavedQ(q.id);
+        showToast(now ? "Saved to Retry Queue" : "Removed from Retry Queue");
+        renderRevision();
+      };
+    }
     box.querySelector("#testStopBtn").onclick = () => { stopRevTimer(); clearTestDraft(); revMode = "test_summary"; renderRevision(); };
     if (box.querySelector("#testAnsBtn")) {
       box.querySelector("#testAnsBtn").onclick = () => {
@@ -2903,6 +3338,7 @@ function renderRevision() {
         prepKey: prep.prepKey,
         counts: { ok: cOk, partial: cPart, wrong: cWr, skipped: cSk }
       });
+      updateChapterStatsFromMap(subj, chMap);
       testState._saved = true;
       scheduleSave(true);
       showToast("Test saved to History");
@@ -2957,10 +3393,7 @@ function renderRevision() {
             ${userData.enabledSubjects.map(s => `<option value="${s}" ${mockCfg.subject === s ? "selected" : ""}>${SUBJECT_META[s].name}</option>`).join("")}
           </select>
         </div>
-        <label style="display:flex; align-items:center; gap:8px; font-size:13.5px; margin-bottom:14px; cursor:pointer;">
-          <input type="checkbox" id="mcAnsOnly" ${mockCfg.onlyWithAns ? "checked" : ""} />
-          Only include questions with answers
-        </label>
+
         <p class="subtle" style="margin:0 0 12px;">
           ${mockCfg.subject === "maths"
             ? "4 Sections (A 20m, B 14m, C 21m, D 25m) · Unit-wise weightage (RF 10, Alg 10, Calc 35, Vec 5, 3D 6, LPP 5, Prob 9) · Section D draws evenly from 4m/5m/6m."
@@ -2981,9 +3414,8 @@ function renderRevision() {
       box.querySelector("#discardMockBtn").onclick = () => { clearMockDraft(); renderRevision(); };
     }
     box.querySelector("#mcSubj").onchange = e => { mockCfg.subject = e.target.value; renderRevision(); };
-    box.querySelector("#mcAnsOnly").onchange = e => { mockCfg.onlyWithAns = e.target.checked; };
     box.querySelector("#genMockBtn").onclick = () => {
-      const sections = buildMockPaper(mockCfg.subject, mockCfg.onlyWithAns);
+      const sections = buildMockPaper(mockCfg.subject);
       mockState = { cfg: { ...mockCfg }, sections, elapsedSec: 0, paused: false, grades: {} };
       saveMockDraft();
       revMode = "mock_run";
@@ -3007,6 +3439,8 @@ function renderRevision() {
           <span class="badge badge-neutral">${sourceLabel(q.source)}</span>
           <span class="badge badge-neutral">${escapeHtml(q.paper || "")}${q.qNum ? " · Q" + escapeHtml(q.qNum) : ""}</span>
           ${q.origMarks && q.origMarks !== q.slotMarks ? `<span class="badge badge-neutral">orig. ${q.origMarks}m</span>` : ""}
+          ${diffBadgeHtml(q)}
+          <button class="save-q-btn ${isSavedQ(q.id) ? "saved" : ""}" data-msaveq="${escapeHtml(q.id)}">${isSavedQ(q.id) ? "★ Saved" : "☆ Save"}</button>
         </div>
         <div class="q-body">${formatQuestionHtml(q.question)}</div>
         ${q.svg ? `<div class="q-svg">${q.svg}</div>` : ""}
@@ -3025,7 +3459,8 @@ function renderRevision() {
           <div class="subtle">Elapsed Time (Board: 3:15:00)</div>
           <div class="timer-clock ${mockState.paused ? "paused" : ""}" id="mockTotalClock">${fmtClock(mockState.elapsedSec)}</div>
         </div>
-        <div style="display:flex; gap:6px;">
+        <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+          <button class="btn btn-secondary btn-sm" id="mockPrintBtn">Board PDF</button>
           <button class="btn btn-secondary btn-sm" id="mockPauseBtn">${mockState.paused ? "Resume" : "Pause"}</button>
           <button class="btn btn-primary btn-sm" id="mockFinishBtn">Finish & Grade</button>
         </div>
@@ -3039,7 +3474,10 @@ function renderRevision() {
             <div class="q-card">
               <div class="card-title" style="margin-bottom:6px;">
                 <span>Q${escapeHtml(sl.label)}</span>
-                <span class="badge badge-okay">[${sl.marks}]</span>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <span class="pace-pill">${fmtTargetPace(sl.marks)}</span>
+                  <span class="badge badge-okay">[${sl.marks}]</span>
+                </div>
               </div>
               ${renderQBlock(sl.q, sl.key, false)}
               ${sl.orQ ? `<div class="or-divider">OR</div>${renderQBlock(sl.orQ, sl.key, true)}` : ""}
@@ -3057,7 +3495,15 @@ function renderRevision() {
       <button class="btn btn-primary btn-block" id="mockFinishBottomBtn" style="margin-top:8px;">Finish & View Analysis</button>
     `;
 
+    box.querySelector("#mockPrintBtn").onclick = () => printMockPaper(mockState);
     box.querySelector("#mockPauseBtn").onclick = () => { mockState.paused = !mockState.paused; saveMockDraft(); renderRevision(); };
+    box.querySelectorAll("[data-msaveq]").forEach(btn => {
+      btn.onclick = () => {
+        const now = toggleSavedQ(btn.dataset.msaveq);
+        showToast(now ? "Saved to Retry Queue" : "Removed from Retry Queue");
+        renderRevision();
+      };
+    });
     const finishMock = () => { stopRevTimer(); clearMockDraft(); revMode = "mock_summary"; renderRevision(); };
     box.querySelector("#mockFinishBtn").onclick = finishMock;
     box.querySelector("#mockFinishBottomBtn").onclick = finishMock;
@@ -3211,6 +3657,7 @@ function renderRevision() {
         <button class="btn btn-secondary" id="saveMockHistBtn" style="flex:1;" ${mockState._saved ? "disabled" : ""}>${mockState._saved ? "✓ Saved to History" : "Save Paper to History"}</button>
         <button class="btn btn-secondary" id="logMockSumsBtn" style="flex:1;" ${mockState._logged ? "disabled" : ""}>${mockState._logged ? "✓ Logged to Practice" : "Log to Practice"}</button>
       </div>
+      <button class="btn btn-secondary btn-block" id="mockSummaryPrintBtn" style="margin-bottom:9px;">Download Board PDF</button>
       <button class="btn btn-primary btn-block" id="mockNewBtn">Generate Another Paper</button>
     `;
 
@@ -3230,6 +3677,7 @@ function renderRevision() {
         prepKey: prep.prepKey,
         counts: { ok: cOk, partial: cPart, wrong: cWr, skipped: cSk }
       });
+      updateChapterStatsFromMap(subj, chMap);
       mockState._saved = true;
       scheduleSave(true);
       showToast("Mock paper saved to History");
@@ -3256,6 +3704,7 @@ function renderRevision() {
       renderRevision();
     };
 
+    box.querySelector("#mockSummaryPrintBtn").onclick = () => printMockPaper(mockState);
     box.querySelector("#mockNewBtn").onclick = () => { revMode = "mock_setup"; renderRevision(); };
   }
 }

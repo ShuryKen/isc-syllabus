@@ -274,7 +274,7 @@
     "qNum": "6",
     "marks": 6,
     "question": "Alok, Bobby and Karim were partners sharing profits and losses in the ratio of 2:3:5. Their Balance Sheet on the date of dissolution i.e., as at 31st March, 2025 was as follows:\nBalance Sheet of Alok, Bobby and Karim\nAs at 31st March, 2025\n<table><tr><th>Liabilities</th><th>(₹)</th><th>Assets</th><th>(₹)</th></tr><tr><td>Sundry Creditors</td><td>24,000</td><td>Freehold Premises</td><td>40,000</td></tr><tr><td>Employees' Provident Fund</td><td>20,000</td><td>Machinery</td><td>44,000</td></tr><tr><td>Bobby's Loan</td><td>24,000</td><td>Investment</td><td>40,000</td></tr><tr><td>Alok's Capital</td><td>48,000</td><td>Stock</td><td>24,000</td></tr><tr><td>Bobby's Capital</td><td>34,400</td><td>Debtors 22,000<br/>Less Provision for doubtful debts 2,000</td><td>20,000</td></tr><tr><td>Karim's Capital</td><td>41,600</td><td>Accrued Commission</td><td>4,000</td></tr><tr><td></td><td></td><td>Cash at Bank</td><td>20,000</td></tr><tr><td></td><td><b>1,92,000</b></td><td></td><td><b>1,92,000</b></td></tr></table>\nFollowing adjustments took place on the date of dissolution of the firm:\n(a) Creditors were paid at a discount of 10%.\n(b) Freehold Premises was taken over by Karim at ₹39,000.\n(c) Other assets realised: Machinery at ₹50,000 and Stock at ₹22,000 and Debtors @35% of the amount due.\n(d) Realisation expenses were to be borne by Alok for which he was entitled to a remuneration of ₹3,600.\n(e) Bobby's loan was settled with an interest of ₹1,200.\nYou are required to prepare the Realisation Account.",
-    "answer": "Realisation Loss = ₹14,700 (Debits: Assets ₹1,72,000 + Bank paid Cred ₹21,600 & EPF ₹20,000 + Alok rem ₹3,600 = ₹2,17,200 | Credits: EPF ₹20,000 + Cred ₹24,000 + PDD ₹2,000 + Karim ₹39,000 + Bank: Mach ₹50k + Stock ₹22k + Debtors ₹7,700 + Inv ₹40k + Accrued Comm ₹4k = ₹2,08,700) — Wait: Loss = ₹8,500 (Alok ₹1,700, Bobby ₹2,550, Karim ₹4,250) | Bobby's Loan settled at ₹25,200 (₹24,000 + ₹1,200 interest)",
+    "answer": "Realisation Loss = ₹8,500 (Alok ₹1,700, Bobby ₹2,550, Karim ₹4,250) | Debits: Assets ₹1,72,000 + Creditors paid ₹21,600 + EPF paid ₹20,000 + Alok's remuneration ₹3,600 = ₹2,17,200 | Credits: EPF ₹20,000 + Creditors ₹24,000 + PDD ₹2,000 + Karim (Premises) ₹39,000 + Assets realised (Machinery ₹50,000 + Stock ₹22,000 + Debtors ₹7,700 + Investment ₹40,000 + Accrued Comm ₹4,000) = ₹2,08,700 | Bobby's Loan settled at ₹25,200 (₹24,000 + ₹1,200 interest)",
     "subtopicIds": [
       "adis_real"
     ]
@@ -899,7 +899,7 @@
     "qNum": "7",
     "marks": 6,
     "question": "Sameer and Daulat, were partners sharing profits and losses in the ratio of 2:3. They decided to dissolve the firm on 31st March, 2025. Their Balance Sheet was as under:\nBalance Sheet of Sameer and Daulat\nAs at 31st March 2025\n<table><tr><th>Liabilities</th><th>(₹)</th><th>Assets</th><th>(₹)</th></tr><tr><td>Sameer's Capital</td><td>4,50,000</td><td>Land & Building</td><td>3,20,000</td></tr><tr><td>Daulat's Capital</td><td>3,00,000</td><td>Investments</td><td>1,80,000</td></tr><tr><td>Trade Creditors</td><td>60,000</td><td>Trade Debtors 70,000<br/>Less Provision for doubtful debts 5,000</td><td>65,000</td></tr><tr><td>Sameer's Loan</td><td>50,000</td><td>Closing Stock</td><td>45,000</td></tr><tr><td></td><td></td><td>Cash at Bank</td><td>2,50,000</td></tr><tr><td></td><td><b>8,60,000</b></td><td></td><td><b>8,60,000</b></td></tr></table>\nAdditional information:\nThe firm was dissolved subject to the following adjustments:\n(a) Sameer took over closing stock for the settlement of his loan.\n(b) Debtors of ₹15,000 proved bad.\n(c) Land & Building was realised at 25% above the book value.\n(d) Sameer paid realisation expenses of ₹15,000.\nYou are required to prepare the Realisation Account.",
-    "answer": "Realisation Profit = ₹35,000 (Debit: L&B ₹3,20,000, Inv ₹1,80,000, Debtors ₹70,000, Stock ₹45,000, Bank Paid Cred ₹60,000, Sameer Exp ₹15,000 = ₹6,90,000 | Credit: PDD ₹5,000, Cred ₹60,000, Sameer's Loan ₹50,000, Bank: L&B ₹4,00,000 + Inv ₹1,80,000 + Debtors ₹55,000 = ₹7,50,000) — Wait: Profit = ₹60,000 (Sameer ₹24,000, Daulat ₹36,000)",
+    "answer": "Realisation Profit = ₹60,000 (Sameer ₹24,000, Daulat ₹36,000) | Debits: Assets ₹6,15,000 + Creditors paid ₹60,000 + Sameer's expenses ₹15,000 = ₹6,90,000 | Credits: PDD ₹5,000 + Creditors ₹60,000 + Sameer's Loan ₹50,000 + Assets realised (Land & Building ₹4,00,000 + Investments ₹1,80,000 + Debtors ₹55,000) = ₹7,50,000",
     "subtopicIds": [
       "adis_real"
     ]
@@ -1616,7 +1616,7 @@
     "qNum": "10(ii)",
     "marks": 10,
     "question": "(A) On 1st April, 2023, Neha, Tara and Zoya entered into a partnership with capitals of ₹60,000, ₹50,000 and ₹30,000 respectively.\nOn 1st October, 2023, Tara gave a loan of ₹12,000 to the firm.\nAccording to their partnership deed:\n(a) Interest on capital to be allowed @ 5% per annum to all the partners.\n(b) Tara to be entitled to a rent of ₹2,000 per annum for allowing the firm to carry on the business in her premises.\n(c) Profits and losses to be shared in the ratio of 3:2:1 up to ₹90,000 and above ₹90,000 to be shared equally.\n(d) Interest on drawings to be charged @ 4% per annum from all the partners.\n(e) Working partners Neha and Zoya to get salaries @ ₹2,400 per annum and ₹2,500 per annum respectively.\nNeha withdrew ₹4,000 during the year while Zoya withdrew ₹1,000 at the end of every quarter.\nNet Profit of the firm for the year ending 31st March, 2023, before any charges against profit, was ₹1,34,150.\nYou are required to prepare the Profit and Loss Appropriation Account of the firm for the year 2023-24. [7]\n\n(B) Amit, Sumit and Betty are partners in a firm sharing profits and losses in the ratio of 5:4:3. Sumit had guaranteed a profit of ₹40,000 to Betty. The trading loss of the firm for the year ending 31st March, 2024, was ₹1,32,000.\nYou are required to pass the journal entries to record:\n(i) The sharing of the loss by the partners. [1½]\n(ii) Sumit meeting his guarantee to Betty. [1½]",
-    "answer": "(A) Divisible Profit = ₹1,24,130 (NP ₹1,34,150 − Rent ₹2,000 − Int on Loan ₹360 + IoD ₹140 − IoC ₹7,000 − Salaries ₹4,900? Wait: ₹1,31,790 + ₹140 − ₹7,000 − ₹4,900 = ₹1,20,030; ₹90k in 3:2:1, ₹30,030 equally) | (B)(i) Loss shared: Amit ₹55,000, Sumit ₹44,000, Betty ₹33,000 | (ii) Guarantee by Sumit: Sumit's Capital Dr. ₹73,000; To Betty's Capital ₹73,000",
+    "answer": "(A) Divisible Profit = ₹1,20,030 (NP ₹1,34,150 − Rent ₹2,000 − Int on Loan ₹360 + IoD ₹140 − IoC ₹7,000 − Salaries ₹4,900; first ₹90,000 in 3:2:1, balance ₹30,030 equally) | (B)(i) Loss shared: Amit ₹55,000, Sumit ₹44,000, Betty ₹33,000 | (ii) Guarantee by Sumit: Sumit's Capital A/c Dr. ₹73,000; To Betty's Capital A/c ₹73,000",
     "subtopicIds": [
       "af_loan",
       "af_app"
@@ -1797,7 +1797,7 @@
     "qNum": "14(i)",
     "marks": 6,
     "question": "From the following Balance Sheets of Venus Ltd, you are required to prepare a Cash Flow Statement (as per AS 3) for the year 2023-24.\nBalance Sheets of Venus Ltd.\nAs at 31st March, 2024 and 31st March, 2023\n<table><tr><th></th><th>Particulars</th><th>Note No.</th><th>31.3.2024 (₹)</th><th>31.3.2023 (₹)</th></tr><tr><td><b>I</b></td><td><b>EQUITY AND LIABILITIES</b></td><td></td><td></td><td></td></tr><tr><td></td><td>1. Shareholders' Funds<br/>(a) Share Capital (Equity Shares @₹10 each)<br/>(b) Reserves and Surplus (Statement of P/L)</td><td></td><td><br/>10,60,000<br/>(90,000)</td><td><br/>9,00,000<br/>40,000</td></tr><tr><td></td><td>2. Non-Current Liabilities<br/>Long-term Borrowings (5% Debentures)</td><td></td><td><br/>8,40,000</td><td><br/>7,00,000</td></tr><tr><td></td><td>3. Current Liabilities<br/>(a) Trade Payable<br/>(b) Short Term Provisions (Provision for tax)</td><td></td><td><br/>40,000<br/>22,000</td><td><br/>25,000<br/>37,000</td></tr><tr><td></td><td><b>TOTAL</b></td><td></td><td><b>18,72,000</b></td><td><b>17,02,000</b></td></tr><tr><td><b>II</b></td><td><b>ASSETS</b></td><td></td><td></td><td></td></tr><tr><td></td><td>1. Non-Current Assets:<br/>Property, Plant & Equipment & Intangible Assets<br/>(i) Property, Plant & Equipment</td><td></td><td><br/><br/>10,00,000</td><td><br/><br/>12,00,000</td></tr><tr><td></td><td>2. Current Assets<br/>(a) Trade Receivable<br/>(b) Cash & Bank Balances (Cash at Bank)</td><td></td><td><br/>6,00,000<br/>2,72,000</td><td><br/>4,00,000<br/>1,02,000</td></tr><tr><td></td><td><b>TOTAL</b></td><td></td><td><b>18,72,000</b></td><td><b>17,02,000</b></td></tr></table>\nAdditional Information:\n(i) On 1st April, 2023. Venus Ltd.:\n• Purchased a machine costing ₹1,40,000 included in Property, Plant & Equipment, the purchase consideration being the issue of 1,400, 5% Debentures of ₹100 each.\n• Sold a machine costing ₹50,000 (accumulated depreciation thereon being ₹24,000) for ₹22,000.\n(ii) On 31st March, 2024, Venus Ltd. provided tax of ₹17,000.",
-    "answer": "Operating Activities = ₹10,000 (PBT −₹1,13,000 + Dep ₹2,74,000 + Loss ₹4,000 + Int ₹35,000 − WC ₹1,85,000 − Tax ₹32,000) | Investing = ₹22,000 (sale of machine) | Financing = ₹1,25,000 (+₹1,60,000 SC − ₹35,000 Int) | Wait: Net change = ₹1,70,000 (Op ₹23,000 + Inv ₹22,000 + Fin ₹1,25,000 = ₹1,70,000)",
+    "answer": "Operating Activities = ₹23,000 | Investing Activities = ₹22,000 (sale of machine) | Financing Activities = ₹1,25,000 (+₹1,60,000 Equity Share Capital − ₹35,000 Interest on Debentures) | Net increase in Cash & Cash Equivalents = ₹1,70,000 (Opening ₹1,02,000 → Closing ₹2,72,000)",
     "subtopicIds": [
       "acfs_op",
       "acfs_adj"
@@ -1814,7 +1814,7 @@
     "qNum": "14(ii)",
     "marks": 6,
     "question": "Read the following information of PQR Ltd. and answer the questions that follow:\nBalance Sheets of PQR Ltd. (extract)\nAs at 31st March, 2023 and 31st March, 2024\n<table><tr><th>Particulars</th><th>31.03.2024 (₹)</th><th>31.03.2023 (₹)</th></tr><tr><td>Equity Share Capital</td><td>15,00,000</td><td>10,00,000</td></tr><tr><td>Securities Premium</td><td>??</td><td>—</td></tr><tr><td>8% Debentures</td><td>4,00,000</td><td>3,00,000</td></tr><tr><td>Dividend Payable</td><td>8,000</td><td>3,000</td></tr><tr><td>Plant & Machinery (at cost)</td><td>6,10,000</td><td>4,50,000</td></tr><tr><td>10% Investment</td><td>85,000</td><td>1,25,000</td></tr></table>\nAdditional Information:\n(a) During the year 2023-24, a machine having a book value of ₹32,000 (accumulated depreciation thereon being ₹22,000) was sold for ₹12,000.\n(b) Part of the investment was sold at a profit of ₹18,000 on 31st March, 2024.\n(c) Equity shares were issued on 1st April, 2023, at a premium of 10%.\n(d) 8% Debentures were issued on 1st October, 2023, at a discount of 10%.\n(e) Share issue expenses of ₹5,000 were paid in April, 2023 and written off at the end of the year.\n(f) Dividend of ₹1,15,000 was paid by the company in April, 2023 after the shareholders approved the dividend declared by the Board of Directors in March, 2023.\nYou are required to:\n(i) Calculate the closing balance of Securities Premium Account as at 31st March, 2024, which is represented by '??' in the extract of the Balance Sheet given above. [1]\n(ii) Calculate the net flow of cash on 8% Debentures (including interest on debentures) at the end of the year 2023-24. [1]\n(iii) Prepare the Dividend Payable Account for the year 2023-24, showing the dividend declared by the Board of Directors in March, 2023 and approved by the Shareholders in their Annual General Meeting in April, 2023. [1]\n(iv) Calculate the Cash Flow from Investing Activities for the year 2023-24. [3]",
-    "answer": "(i) Securities Premium closing = ₹35,000 (₹50,000 − ₹10,000 discount − ₹5,000 share issue exp) | (ii) Net cash flow on 8% Deb = +₹62,000 (+₹90,000 issue − ₹28,000 interest) | (iii) Dividend Payable A/c: Opening ₹3,000 + Declared ₹1,20,000 − Paid ₹1,15,000 = Closing ₹8,000 | (iv) Investing Activities = (₹1,54,000) [−₹2,14,000 P&M + ₹12,000 sale + ₹58,000 inv sale + ₹10,000? Check: (₹1,44,000)]",
+    "answer": "(i) Securities Premium closing = ₹35,000 (₹50,000 − ₹10,000 discount − ₹5,000 share issue exp) | (ii) Net cash flow on 8% Debentures = +₹62,000 (+₹90,000 issue − ₹28,000 interest) | (iii) Dividend Payable A/c: Opening ₹3,000 + Declared ₹1,20,000 − Paid ₹1,15,000 = Closing ₹8,000 | (iv) Investing Activities = (₹1,44,000) [−₹2,14,000 P&M purchase + ₹12,000 sale + ₹58,000 investment sale]",
     "subtopicIds": [
       "acfs_inv",
       "acfs_op",
@@ -2405,7 +2405,7 @@
     "qNum": "14(i)",
     "marks": 6,
     "question": "From the following information of Realty Ltd., you are required to calculate the company's Cash and Cash Equivalent as on 31st March, 2024, by preparing a Cash Flow Statement (as per AS 3).\nInformation pertaining to the year 2023-24:\n(i) Net profit before tax was ₹14,00,000.\n(ii) Tax of ₹5,00,000 was paid.\n(iii) The opening inventory was higher than the closing inventory by ₹50,000.\n(iv) The Trade Creditors showed a decrease of ₹20,000 on 31st March, 2024, when compared to the amount of Trade Creditors on 31st March, 2023.\n(v) Plant & Machinery on 31st March 2023, and 31st March 2024, amounted to ₹20,00,000 and ₹26,00,000 respectively.\n(vi) New machinery was purchased for ₹9,00,000; the purchase consideration being 4% Debentures of the face value of ₹100 each issued at a discount of 10%.\n(vii) The 4% Debentures on 31st March 2023, and 31st March 2024, amounted to ₹5,00,000 and ₹20,00,000 respectively.\n(viii) ₹60,000 was paid by the company for interest on debentures against the amount due of ₹80,000.\n(ix) Investments of ₹5,00,000 were purchased on 30th November, 2023, on which interest of ₹40,000 was earned and received.\n(x) The cash and cash equivalent as on 31st March, 2023, was ₹3,15,000.",
-    "answer": "Operating Activities = ₹9,70,000 (₹14,00,000 + ₹80,000 Int + ₹50,000 Inv − ₹20,000 Cred − ₹40,000 Int rec? Check: ₹14,00k + ₹80k − ₹40k + ₹50k − ₹20k − ₹500k tax = ₹9,70,000) | Investing = (₹4,60,000) [−₹5,00k Inv + ₹40k Int] | Financing = ₹4,80,000 [+₹5,40k cash Deb − ₹60k Int paid] | Net increase = ₹9,90,000 → Closing Cash = ₹13,05,000",
+    "answer": "Operating Activities = ₹9,70,000 (₹14,00,000 + ₹80,000 Interest − ₹40,000 Interest received + ₹50,000 Inventory − ₹20,000 Creditors − ₹5,00,000 Tax paid) | Investing Activities = (₹4,60,000) [−₹5,00,000 Investments + ₹40,000 Interest] | Financing Activities = ₹4,80,000 [+₹5,40,000 Debentures for cash − ₹60,000 Interest paid] | Net increase = ₹9,90,000 → Closing Cash = ₹13,05,000",
     "subtopicIds": [
       "acfs_op",
       "acfs_fin"
@@ -2422,7 +2422,7 @@
     "qNum": "14(ii)",
     "marks": 6,
     "question": "Read the following information of Celestial Ltd., and answer the questions that follow:\nStatement of Profit and Loss\nfor the year ended 31st March, 2024\n<table><tr><th>Particulars</th><th>Note No.</th><th>(₹)</th></tr><tr><td>Revenue from operations</td><td></td><td>10,00,000</td></tr><tr><td>Other Income</td><td>1</td><td>40,000</td></tr><tr><td><b>Total Revenue</b></td><td></td><td><b>10,40,000</b></td></tr><tr><td><b>Expenses:</b></td><td></td><td></td></tr><tr><td>Employee Benefit Expenses</td><td></td><td>1,60,000</td></tr><tr><td>Depreciation and Amortisation Expenses</td><td>2</td><td>60,000</td></tr><tr><td>Finance Cost</td><td>3</td><td>50,000</td></tr><tr><td>Other Expenses</td><td></td><td>2,20,000</td></tr><tr><td><b>Total Expenses</b></td><td></td><td><b>4,90,000</b></td></tr><tr><td>Profit before Tax</td><td></td><td>5,50,000</td></tr><tr><td>Less Provision for Tax</td><td></td><td>(2,00,000)</td></tr><tr><td><b>Profit after Tax</b></td><td></td><td><b>3,50,000</b></td></tr></table>\nNotes to Accounts:\n<table><tr><th>Particulars</th><th>(₹)</th></tr><tr><td><b>1. Other Income</b><br/>Interest on Short-term Loans and Advances (including interest accrued ₹10,000)</td><td><br/>40,000</td></tr><tr><td><b>2. Depreciation and Amortization Expenses:</b><br/>Depreciation on Plant & Machinery</td><td><br/>60,000</td></tr><tr><td><b>3. Finance Cost</b><br/>Interest on Debentures (including outstanding interest ₹20,000)</td><td><br/>50,000</td></tr></table>\nAdditional information:\n1. During the year 2023-24, the company paid tax of ₹2,50,000.\n2. An extract of the Balance Sheets of the company as at 31st March, 2023, and as at 31st March, 2024 is as follows:\n<table><tr><th>Particulars</th><th>31st March, 2024 (₹)</th><th>31st March, 2023 (₹)</th></tr><tr><td>Plant & Machinery (At Gross Value)</td><td>19,00,000</td><td>16,00,000</td></tr><tr><td>Accumulated Depreciation</td><td>4,00,000</td><td>5,00,000</td></tr><tr><td>Short-term Loans and Advances</td><td>5,00,000</td><td>6,50,000</td></tr></table>\n(i) State the reason for a part of the accumulated depreciation being written off by the company. [1]\n(ii) What is the cash flow of interest on debentures? [1]\n(iii) Calculate Cash from Investing Activities. [1½]\n(iv) Calculate Cash from Operating Activities. [2½]",
-    "answer": "(i) Due to sale/disposal of a part of Plant & Machinery | (ii) Outflow of ₹30,000 under Financing Activities (₹50,000 − ₹20,000 o/s) | (iii) Investing Activities = (₹1,10,000) [Purchased P&M ₹3,00k? Wait: Short-term L&A dec ₹1,50k + Int rec ₹30k − P&M ₹3,00k? = (₹1,20,000)] | (iv) Operating Activities = ₹3,70,000 (₹5,50k + ₹60k dep + ₹50k int − ₹40k int inc − ₹2,50k tax)",
+    "answer": "(i) Due to sale/disposal of a part of Plant & Machinery | (ii) Outflow of ₹30,000 under Financing Activities (₹50,000 − ₹20,000 outstanding) | (iii) Investing Activities = (₹1,20,000) [Short-term L&A decrease ₹1,50,000 + Interest received ₹30,000 − P&M purchase ₹3,00,000] | (iv) Operating Activities = ₹3,70,000 (₹5,50,000 + ₹60,000 depreciation + ₹50,000 interest − ₹40,000 interest income − ₹2,50,000 tax paid)",
     "subtopicIds": [
       "acfs_op",
       "acfs_inv",
@@ -5613,7 +5613,7 @@
     "qNum": "9(ii)",
     "marks": 10,
     "question": "Krish and Shail entered into a partnership on 1st October, 2022, with capital contributions of ₹48,000 and ₹36,000 respectively.\nOn 1st January, 2023, Shail advanced a loan of ₹12,000 to the firm.\nThe terms of the partnership agreement are as follows:\n(a) Interest on Capital to be allowed at 12% per annum.\n(b) Interest on Drawings to be charged @ 10% per annum.\n(c) Krish to be entitled to a commission of 2% on the turnover.\n(d) Each partner to get a salary of ₹1,200 per month.\n(v) Profits and losses to be shared in the ratio of 4:3.\nThe turnover for the period under consideration was ₹2,00,000.\nThe drawings of the partners were: Krish ₹4,000; Shail ₹2,000.\nThe profit of the firm for the year ended 31st March, 2023, before providing for any interest was ₹1,10,000.\nYou are required to prepare for the year 2022-23:\n(i) Profit and Loss Appropriation Account. [9]\n(ii) Shail's Loan Account. [1]",
-    "answer": "(i) Divisible Profit = ₹86,440 (₹1,09,820 − IoC ₹5,040 − Comm ₹4,000 − Salaries ₹14,400 + IoD ₹60? Check: IoL = ₹180; 1,10,000 − 180 = 1,09,820) | (ii) Shail's Loan A/c = ₹12,180 (₹12,000 + ₹180 interest for 3m @ 6%)",
+    "answer": "(i) Divisible Profit = ₹86,440 (Adjusted NP ₹1,09,820 [₹1,10,000 − ₹180 IoL] − IoC ₹5,040 − Commission ₹4,000 − Salaries ₹14,400 + IoD ₹60) | (ii) Shail's Loan A/c = ₹12,180 (₹12,000 + ₹180 interest for 3m @ 6%)",
     "subtopicIds": [
       "af_loan",
       "af_app"
@@ -5769,7 +5769,7 @@
     "qNum": "13(i)",
     "marks": 6,
     "question": "From the following Balance Sheets of Platinum Ltd., you are required to prepare a Cash Flow Statement (as per AS 3) for the year 2022-23.\nBalance Sheets of Platinum Ltd.\nAs at 31st March, 2023 and 31st March, 2022\n<table><tr><th></th><th>Particulars</th><th>Note No.</th><th>31.3.2023 (₹)</th><th>31.3.2022 (₹)</th></tr><tr><td><b>I</b></td><td><b>EQUITY AND LIABILITIES</b></td><td></td><td></td><td></td></tr><tr><td></td><td>1. Shareholders' Funds<br/>(a) Share Capital (Equity)<br/>(b) Reserves and Surplus</td><td>1.</td><td><br/>4,00,000<br/>1,30,000</td><td><br/>4,00,000<br/>1,20,000</td></tr><tr><td></td><td>2. Non-Current Liabilities<br/>Long-term Borrowings (5% Debentures)</td><td></td><td><br/>3,50,000</td><td><br/>2,60,000</td></tr><tr><td></td><td>3. Current Liabilities<br/>Short term Provision (Provision for Tax)</td><td></td><td><br/>60,000</td><td><br/>25,000</td></tr><tr><td></td><td><b>TOTAL</b></td><td></td><td><b>9,40,000</b></td><td><b>8,05,000</b></td></tr><tr><td><b>II</b></td><td><b>ASSETS</b></td><td></td><td></td><td></td></tr><tr><td></td><td>1. Non-Current Assets<br/>Property, Plant & Equipment & Intangible Assets<br/>(i) Property, Plant & Equipment (Plant & Machinery)</td><td></td><td><br/><br/>6,00,000</td><td><br/><br/>7,80,000</td></tr><tr><td></td><td>2. Current Assets<br/>Cash & Bank Balances (Cash at Bank)</td><td></td><td><br/>3,40,000</td><td><br/>25,000</td></tr><tr><td></td><td><b>TOTAL</b></td><td></td><td><b>9,40,000</b></td><td><b>8,05,000</b></td></tr></table>\nNotes to Accounts:\n<table><tr><th>Particulars</th><th>31.03.2023 (₹)</th><th>31.3.2022 (₹)</th></tr><tr><td><b>1. Reserves and Surplus</b><br/>Securities Premium<br/>Balance in Statement of Profit and Loss</td><td><br/>—<br/>1,30,000</td><td><br/>20,000<br/>1,00,000</td></tr></table>\nAdditional information:\nDuring the year 2022-23, the company:\n(a) Paid share issue expenses of ₹25,000.\n(b) Sold a machine for ₹90,000 at a profit of ₹10,000.",
-    "answer": "Operating Activities = ₹1,55,000 | Investing Activities = ₹90,000 (sale of machine) | Financing Activities = ₹70,000 (Debentures +₹90,000 − Share issue exp ₹25,000 + ₹5,000? Check: ₹90k − ₹25k − ₹0 = ₹65k; Net cash = ₹1,55k + ₹90k + ₹65k = ₹3,10,000)",
+    "answer": "Operating Activities = ₹1,55,000 | Investing Activities = ₹90,000 (sale of machine) | Financing Activities = ₹65,000 (Debentures +₹90,000 − Share issue expenses ₹25,000) | Net increase in Cash & Cash Equivalents = ₹3,10,000 (Opening ₹25,000 → Closing ₹3,35,000)",
     "subtopicIds": [
       "acfs_op",
       "acfs_fin",
@@ -8686,7 +8686,7 @@
     "qNum": "12(i)",
     "marks": 6,
     "question": "Solve: $x^{3}\\,dy + (xy - 1)\\,dx = 0$.\nGiven $y = 3 - e$ when $x = \\frac{1}{2}$, find $y$ when $x = 1$.",
-    "answer": "$y = 2$ (from $y = x^{-1} + \\dots$: $\\frac{d}{dx}(xy)=x^{-2}$? Wait: $x^3 dy + xy dx = dx \\Rightarrow \\frac{dy}{dx}+\\frac{y}{x^2}=\\frac{1}{x^3}$; I.F. $= e^{-1/x}$; $ye^{-1/x} = (1/x + 1)e^{-1/x} + c \\Rightarrow c = 0$, so at $x=1,\\ y = 2$)"
+    "answer": "$y = 2$ (from $x^3 dy + xy\\,dx = dx \\Rightarrow \\frac{dy}{dx}+\\frac{y}{x^2}=\\frac{1}{x^3}$; I.F. $= e^{-1/x}$; $ye^{-1/x} = \\left(\\frac{1}{x} + 1\\right)e^{-1/x} + c \\Rightarrow c = 0$, so at $x=1,\\ y = 2$)"
   },
   {
     "id": "m_sqp2024_12_ii",
@@ -8905,7 +8905,7 @@
     "qNum": "17(ii)",
     "marks": 4,
     "question": "A line with positive direction cosines passes through the point $P(-2, 3, 2)$ and makes equal angles with the coordinate axes. The line passes through the plane $3x - 4y + 2z = 11$ at point $Q$.\nFind the length of the line segment $PQ$.",
-    "answer": "$39\\sqrt{3}$ units (Wait: $P(-2,3,2)$ + $t(\\frac{1}{\\sqrt{3}},\\frac{1}{\\sqrt{3}},\\frac{1}{\\sqrt{3}})$ into $3x-4y+2z=11 \\Rightarrow -6-12+4+\\frac{t}{\\sqrt{3}}=11 \\Rightarrow t = 25\\sqrt{3}$ units)"
+    "answer": "$25\\sqrt{3}$ units (substituting $P(-2,3,2) + t\\left(\\frac{1}{\\sqrt{3}},\\frac{1}{\\sqrt{3}},\\frac{1}{\\sqrt{3}}\\right)$ into $3x-4y+2z=11$ gives $-6-12+4+\\frac{t}{\\sqrt{3}}=11 \\Rightarrow t = 25\\sqrt{3}$ units)"
   },
   {
     "id": "m_sqp2024_18",
@@ -11487,7 +11487,7 @@
     "source": "pyq",
     "year": 2026,
     "paper": "ISC 2026 Improvement",
-    "answer": "$\\frac{x}{y} = \\frac{1}{x} - 1 + 1$ — exact: $x^{2}y = C(x+y)$? Wait: let $y=vx \\Rightarrow x\\frac{dv}{dx}=v+v^{2} \\Rightarrow \\frac{v}{v+1}=Cx \\Rightarrow y = \\frac{x^{2}}{2-x}$"
+    "answer": "$y = \\frac{x^2}{2-x}$ (let $y=vx \\Rightarrow x\\frac{dv}{dx}=v+v^2 \\Rightarrow \\frac{v}{v+1}=Cx$, then apply the initial condition)"
   },
   {
     "id": "m_pyq2026ie_13_ii",
@@ -11651,7 +11651,7 @@
     "source": "pyq",
     "year": 2026,
     "paper": "ISC 2026 Improvement",
-    "answer": "$2x + 4y + z + 7 = 0$ (or $7x + 4y + 2z = 4$? Check: normal $\\vec{n}=(a,b,c)$ satisfies $-3a+4b-8c=0$ and $a-2b+5c=0 \\Rightarrow a:b:c = 4:7:2$, so $4x+7y+2z+11=0$)"
+    "answer": "$4x + 7y + 2z + 11 = 0$ (normal $\\vec{n}=(a,b,c)$ satisfies $-3a+4b-8c=0$ and $a-2b+5c=0 \\Rightarrow a:b:c = 4:7:2$)"
   },
   {
     "id": "m_pyq2026ie_17_ii",
@@ -11934,7 +11934,7 @@
     "source": "pyq",
     "year": 2026,
     "paper": "ISC 2026 Board",
-    "answer": "$x = 3$ or $x = -\\frac{13}{3}$ (Wait: $1(2x^2+4)+2(4x)+5(8)=86 \\Rightarrow 2x^2+8x-42=0 \\Rightarrow x^2+4x-21=0 \\Rightarrow x = 3$ or $x = -7$)"
+    "answer": "$x = 3$ or $x = -7$ ($1(2x^2+4)+2(4x)+5(8)=86 \\Rightarrow 2x^2+8x-42=0 \\Rightarrow x^2+4x-21=0$)"
   },
   {
     "id": "m_pyq2026_1_xiv",
@@ -12195,7 +12195,7 @@
     "source": "pyq",
     "year": 2026,
     "paper": "ISC 2026 Board",
-    "answer": "(i) $h(0) = 3$ (i.e., $300\\text{ m}$); (ii) Turning points at $x = 1$ and $x = 4$ (using $h'(x)=6x^2-30x+48$? Wait: with $-\\frac{15}{2}x^2$, $h'(x)=6x^2-15x+48$ has no real roots; if $h(x)=2x^3-15x^2+36x+3$, turning points are at $x=2$ and $x=3$)"
+    "answer": "(i) $h(0) = 3$ (i.e., $300\\text{ m}$); (ii) Turning points at $x = 2$ and $x = 3$ (for $h(x)=2x^3-15x^2+36x+3$, $h'(x)=6x^2-30x+36=0$)"
   },
   {
     "id": "m_pyq2026_12_i",
