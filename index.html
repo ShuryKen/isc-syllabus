@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <meta name="theme-color" content="#121417" />
-<meta name="app-version" content="2026.12.27.2" />
+<meta name="app-version" content="2026.12.27.3" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
@@ -976,8 +976,24 @@
   html[data-accent="rose"] { --user-accent: #f43f5e; --user-accent-soft: rgba(244,63,94,0.16); }
   html[data-accent="blue"] { --user-accent: #3b82f6; --user-accent-soft: rgba(59,130,246,0.16); }
 
-  html[data-font="sm"] { --font-scale: 0.93; }
-  html[data-font="lg"] { --font-scale: 1.08; }
+  html[data-font="sm"] { font-size: 14px; }
+  html[data-font="md"] { font-size: 16px; }
+  html[data-font="lg"] { font-size: 18px; }
+  html[data-font="sm"] body { font-size: 13.5px; }
+  html[data-font="md"] body { font-size: 15px; }
+  html[data-font="lg"] body { font-size: 17px; }
+  html[data-font="sm"] .q-body, html[data-font="sm"] .q-ans { font-size: 12.5px; }
+  html[data-font="lg"] .q-body, html[data-font="lg"] .q-ans { font-size: 16.5px; }
+  html[data-font="sm"] .card-title { font-size: 13px; }
+  html[data-font="lg"] .card-title { font-size: 16px; }
+  html[data-font="sm"] .launcher-btn-title { font-size: 14.5px; }
+  html[data-font="lg"] .launcher-btn-title { font-size: 18px; }
+  html[data-font="sm"] .chapter-name { font-size: 13.5px; }
+  html[data-font="lg"] .chapter-name { font-size: 17px; }
+  html[data-font="sm"] .subtopic-title { font-size: 12.5px; }
+  html[data-font="lg"] .subtopic-title { font-size: 15.5px; }
+  html[data-font="sm"] .muted, html[data-font="sm"] .subtle { font-size: 11px; }
+  html[data-font="lg"] .muted, html[data-font="lg"] .subtle { font-size: 14px; }
   html[data-compact="true"] .card { padding: 11px 12px; margin-bottom: 9px; }
   html[data-compact="true"] .q-card { padding: 11px 12px; margin-bottom: 9px; }
   html[data-compact="true"] .stat-box { padding: 10px; }
@@ -1113,17 +1129,25 @@
 
   /* Off-screen render target for direct html2pdf download */
   #pdfExportTarget {
-    position: fixed;
-    left: -99999px;
-    top: 0;
+    display: none;
+    position: relative;
     width: 794px;
     background: #ffffff;
     color: #000000;
     font-family: "Times New Roman", Times, Georgia, serif;
     font-size: 11pt;
     line-height: 1.38;
-    padding: 36px 40px;
+    padding: 32px 36px;
     box-sizing: border-box;
+  }
+  #pdfExportTarget.is-rendering {
+    display: block;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 9999;
+    overflow: visible;
+    box-shadow: 0 0 0 100vmax rgba(0,0,0,0.65);
   }
   #pdfExportTarget .pp-cover {
     border: 1.5px solid #000;
@@ -1179,6 +1203,154 @@
   #pdfExportTarget table { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 9.5pt; display: table; }
   #pdfExportTarget th, #pdfExportTarget td { border: 1px solid #000; padding: 4px 6px; text-align: left; background: #fff; color: #000; }
   #pdfExportTarget .q-svg svg { background: #fff; border: none; padding: 0; max-height: 220px; }
+
+
+  /* === FULL VISUAL REHAUL (v3) === */
+  body {
+    background-image:
+      radial-gradient(600px circle at 10% 0%, var(--user-accent-soft), transparent 45%),
+      radial-gradient(500px circle at 92% 10%, rgba(16,185,129,0.09), transparent 42%),
+      radial-gradient(550px circle at 50% 100%, rgba(139,92,246,0.06), transparent 45%);
+    background-attachment: fixed;
+  }
+  .launcher-screen {
+    max-width: 480px;
+    padding: 28px 18px 40px;
+    justify-content: flex-start;
+  }
+  .launcher-hero {
+    text-align: left;
+    margin: 12px 0 18px;
+    animation: riseIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--user-accent-soft);
+    color: var(--user-accent);
+    margin-bottom: 10px;
+  }
+  .hero-eyebrow .pulse-dot {
+    width: 7px; height: 7px; border-radius: 999px;
+    background: var(--user-accent);
+    animation: pulseGlow 2s infinite;
+  }
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.8); }
+  }
+  .launcher-hero h1 {
+    margin: 0 0 6px;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+  }
+  .launcher-hero p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+  .launcher-bento {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .bento-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 15px 14px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 112px;
+    box-shadow: var(--shadow);
+    transition: transform 0.18s cubic-bezier(0.22,1,0.36,1), border-color 0.2s ease, box-shadow 0.2s ease;
+    animation: riseIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .bento-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--user-accent);
+    box-shadow: 0 12px 26px rgba(0,0,0,0.18);
+  }
+  .bento-card.span-2 {
+    grid-column: span 2;
+    flex-direction: row;
+    align-items: center;
+    min-height: 82px;
+    background: linear-gradient(135deg, var(--user-accent), color-mix(in srgb, var(--user-accent) 72%, #000));
+    color: #ffffff;
+    border: 1px solid rgba(255,255,255,0.18);
+    box-shadow: 0 10px 26px var(--user-accent-soft);
+  }
+  .bento-card.span-2 .bento-sub { color: rgba(255,255,255,0.82); }
+  .bento-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .bento-card.span-2 .bento-icon {
+    background: rgba(255,255,255,0.18);
+    border-color: rgba(255,255,255,0.22);
+    color: #fff;
+  }
+  .bento-title { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+  .bento-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; line-height: 1.3; }
+
+  /* Floating pill bottom nav */
+  .bottom-nav {
+    left: 12px; right: 12px; bottom: 10px;
+    max-width: 640px;
+    margin: 0 auto;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+  }
+  .nav-btn.active {
+    color: var(--user-accent);
+  }
+  .nav-btn.active svg {
+    transform: translateY(-1px) scale(1.06);
+  }
+  .nav-btn svg { transition: transform 0.16s ease; }
+
+  .launcher-dash {
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: blur(10px);
+  }
+  .card, .q-card, .chapter-card, .stat-box {
+    border-radius: 16px;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--user-accent), color-mix(in srgb, var(--user-accent) 78%, #000));
+    color: #fff;
+    box-shadow: 0 4px 14px var(--user-accent-soft);
+  }
+  .chip.active {
+    background: var(--user-accent);
+    border-color: var(--user-accent);
+    color: #fff;
+  }
 
   /* Board-Style Printable PDF Layout */
   #printPaper { display: none; }
@@ -1357,32 +1529,36 @@
 
 <!-- ==================== LAUNCHER / HOME PAGE ==================== -->
 <div id="launcherScreen" class="launcher-screen hidden">
-  <div class="launcher-head">
-    <h1>ISC Tracker</h1>
+  <div class="launcher-hero">
+    <div class="hero-eyebrow"><span class="pulse-dot"></span> ISC 2027 · Board Prep</div>
+    <h1 id="launcherTitle">Welcome back</h1>
     <p id="launcherSubtitle">Class XII · Board Exam: 10 Feb 2027</p>
   </div>
   <div id="launcherDash" class="launcher-dash"></div>
-  <div class="launcher-actions">
-    <button class="launcher-btn primary" id="goTrackerBtn">
-      <div>
-        <div class="launcher-btn-title">Track Syllabus</div>
-        <div class="launcher-btn-sub">Plan, syllabus, logs & mistakes</div>
+  <div class="launcher-bento">
+    <button class="bento-card span-2" id="goTrackerBtn">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div class="bento-icon">◈</div>
+        <div>
+          <div class="bento-title">Track Syllabus</div>
+          <div class="bento-sub">Daily plan, mastery, logs &amp; mistake notes</div>
+        </div>
       </div>
       <span class="launcher-arrow">→</span>
     </button>
-    <button class="launcher-btn secondary" id="goRevisionBtn">
+    <button class="bento-card" id="goRevisionBtn">
+      <div class="bento-icon">✎</div>
       <div>
-        <div class="launcher-btn-title">Revision</div>
-        <div class="launcher-btn-sub" id="launcherStrongCount">Strong topics · PYQ, Specimen & CFQ</div>
+        <div class="bento-title">Revision Hub</div>
+        <div class="bento-sub" id="launcherStrongCount">PYQs, Tests &amp; Mock Papers</div>
       </div>
-      <span class="launcher-arrow">→</span>
     </button>
-    <button class="launcher-btn secondary" id="goSettingsBtn">
+    <button class="bento-card" id="goSettingsBtn">
+      <div class="bento-icon">⚙</div>
       <div>
-        <div class="launcher-btn-title">Settings</div>
-        <div class="launcher-btn-sub">Theme, active subjects, chapter order & account</div>
+        <div class="bento-title">Settings</div>
+        <div class="bento-sub">Theme, accents, backups &amp; order</div>
       </div>
-      <span class="launcher-arrow">→</span>
     </button>
   </div>
 </div>
@@ -1997,7 +2173,7 @@ const BOARD_DATE = "2027-02-10";
 const MAX_COMBINED_DAILY_HRS = 16.0;
 const SCORE_MAP = { untouched: 0.0, weak: 0.25, okay: 0.65, strong: 1.0 };
 const EFFORT_MULT = { untouched: 1.0, weak: 1.0, okay: 0.5, strong: 0.0 };
-const APP_VERSION = "2026.12.27.2";
+const APP_VERSION = "2026.12.27.3";
 
 /* ==================== STATE ==================== */
 let authMode = "login";
@@ -2368,6 +2544,11 @@ function openLauncher() {
   hideAllTopScreens();
   applyTheme(userData.theme);
   const strongTotal = getTotalStrongCount();
+  const titleEl = document.getElementById("launcherTitle");
+  if (titleEl) {
+    const nm = userData.displayName?.trim() || userData.username || "";
+    titleEl.textContent = nm ? `Hi, ${nm}` : "Welcome back";
+  }
   const names = userData.enabledSubjects.map(s => SUBJECT_META[s].name).join(" & ");
   document.getElementById("launcherSubtitle").textContent = `${names} · ${Math.max(0, daysBetween(todayISO(), BOARD_DATE))} days to 10 Feb 2027`;
   const daysLeft = Math.max(0, daysBetween(todayISO(), BOARD_DATE));
@@ -2944,6 +3125,7 @@ function printMockPaper(state) {
   const target = document.getElementById("pdfExportTarget");
   target.innerHTML = paperHtml;
   renderMathNow(target);
+  target.classList.add("is-rendering");
   const filename = `ISC_2027_${subjHeading}_Mock_Paper_80m.pdf`;
   showToast("Generating PDF...");
   setTimeout(() => {
@@ -2951,20 +3133,23 @@ function printMockPaper(state) {
       window.html2pdf().set({
         margin: [10, 10, 12, 10],
         filename,
-        image: { type: "jpeg", quality: 0.96 },
-        html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" },
+        image: { type: "jpeg", quality: 0.95 },
+        html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff", scrollY: 0 },
         jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
         pagebreak: { mode: ["css", "legacy"] }
       }).from(target).save().then(() => {
+        target.classList.remove("is-rendering");
         showToast("PDF downloaded!");
       }).catch(err => {
         console.error("PDF export error:", err);
+        target.classList.remove("is-rendering");
         showToast("PDF download failed — retry");
       });
     } else {
+      target.classList.remove("is-rendering");
       showToast("PDF library loading... please try again");
     }
-  }, 260);
+  }, 350);
 }
 
 /* ==================== MAIN REVISION RENDERER ==================== */
