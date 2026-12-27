@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <meta name="theme-color" content="#121417" />
-<meta name="app-version" content="2026.12.27.1" />
+<meta name="app-version" content="2026.12.27.2" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
@@ -953,6 +953,233 @@
   .hm-title { font-size: 12px; font-weight: 700; line-height: 1.25; }
   .hm-meta { font-size: 11px; color: var(--text-muted); font-weight: 600; }
 
+
+  /* Subject Identity Accents */
+  :root {
+    --maths-accent: #2563eb;
+    --maths-bg: rgba(37, 99, 235, 0.10);
+    --accounts-accent: #059669;
+    --accounts-bg: rgba(5, 150, 105, 0.10);
+    --user-accent: #2563eb;
+    --user-accent-soft: rgba(37, 99, 235, 0.14);
+    --font-scale: 1;
+  }
+  html[data-theme="dark"] {
+    --maths-accent: #60a5fa;
+    --maths-bg: rgba(96, 165, 250, 0.14);
+    --accounts-accent: #34d399;
+    --accounts-bg: rgba(52, 211, 153, 0.14);
+  }
+  html[data-accent="emerald"] { --user-accent: #10b981; --user-accent-soft: rgba(16,185,129,0.16); }
+  html[data-accent="violet"] { --user-accent: #8b5cf6; --user-accent-soft: rgba(139,92,246,0.16); }
+  html[data-accent="amber"] { --user-accent: #f59e0b; --user-accent-soft: rgba(245,158,11,0.16); }
+  html[data-accent="rose"] { --user-accent: #f43f5e; --user-accent-soft: rgba(244,63,94,0.16); }
+  html[data-accent="blue"] { --user-accent: #3b82f6; --user-accent-soft: rgba(59,130,246,0.16); }
+
+  html[data-font="sm"] { --font-scale: 0.93; }
+  html[data-font="lg"] { --font-scale: 1.08; }
+  html[data-compact="true"] .card { padding: 11px 12px; margin-bottom: 9px; }
+  html[data-compact="true"] .q-card { padding: 11px 12px; margin-bottom: 9px; }
+  html[data-compact="true"] .stat-box { padding: 10px; }
+
+  body {
+    font-size: calc(15px * var(--font-scale));
+    background-image:
+      radial-gradient(circle at 12% 4%, var(--user-accent-soft), transparent 36%),
+      radial-gradient(circle at 88% 12%, rgba(52,211,153,0.06), transparent 34%);
+    background-attachment: fixed;
+  }
+
+  /* Polished Motion & Transitions */
+  @keyframes riseIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes popIn {
+    0% { opacity: 0; transform: scale(0.92); }
+    70% { opacity: 1; transform: scale(1.02); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  .card, .q-card, .chapter-card, .rev-mode-card, .stat-box {
+    animation: riseIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+  .rev-mode-card:hover, .launcher-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.16);
+    border-color: var(--user-accent);
+  }
+  .launcher-btn.primary {
+    background: linear-gradient(135deg, var(--user-accent), color-mix(in srgb, var(--user-accent) 78%, #000));
+    border: 1px solid rgba(255,255,255,0.16);
+    box-shadow: 0 8px 22px var(--user-accent-soft);
+  }
+  .launcher-btn.primary:hover {
+    background: linear-gradient(135deg, var(--user-accent), color-mix(in srgb, var(--user-accent) 68%, #000));
+  }
+  html[data-anim="false"] *, html[data-anim="false"] *::before, html[data-anim="false"] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Subject Badges & Switcher Identity */
+  .subj-btn[data-subj="maths"].active, .subj-btn[data-rsubj="maths"].active {
+    color: var(--maths-accent);
+    box-shadow: 0 2px 8px var(--maths-bg), var(--shadow);
+  }
+  .subj-btn[data-subj="accounts"].active, .subj-btn[data-rsubj="accounts"].active {
+    color: var(--accounts-accent);
+    box-shadow: 0 2px 8px var(--accounts-bg), var(--shadow);
+  }
+  .badge-maths { background: var(--maths-bg); color: var(--maths-accent); border: 1px solid color-mix(in srgb, var(--maths-accent) 30%, transparent); }
+  .badge-accounts { background: var(--accounts-bg); color: var(--accounts-accent); border: 1px solid color-mix(in srgb, var(--accounts-accent) 30%, transparent); }
+
+  /* Launcher Dashboard Strip */
+  .launcher-dash {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    animation: riseIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .launcher-dash-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .countdown-pill {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--user-accent-soft);
+    color: var(--user-accent);
+  }
+
+  /* Accent Swatches in Settings */
+  .swatch-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .swatch-btn {
+    width: 34px; height: 34px; border-radius: 999px;
+    border: 2px solid transparent;
+    position: relative;
+    transition: transform 0.12s ease, border-color 0.15s ease;
+  }
+  .swatch-btn.active { border-color: var(--text); transform: scale(1.1); }
+  .swatch-btn[data-acc="blue"] { background: #3b82f6; }
+  .swatch-btn[data-acc="emerald"] { background: #10b981; }
+  .swatch-btn[data-acc="violet"] { background: #8b5cf6; }
+  .swatch-btn[data-acc="amber"] { background: #f59e0b; }
+  .swatch-btn[data-acc="rose"] { background: #f43f5e; }
+
+  /* Toggle Row in Settings */
+  .toggle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 0;
+    border-top: 1px solid var(--border);
+    font-size: 13.5px;
+  }
+  .toggle-row:first-of-type { border-top: none; }
+
+  /* OR Attempted Selector Pill */
+  .or-choice-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 2px;
+    border-radius: 999px;
+    font-size: 11px;
+  }
+  .or-choice-btn {
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .or-choice-btn.active {
+    background: var(--user-accent);
+    color: #fff;
+  }
+
+  /* KaTeX mobile horizontal scroll so equations never break card width */
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+  .q-body { overflow-wrap: break-word; }
+
+  /* Off-screen render target for direct html2pdf download */
+  #pdfExportTarget {
+    position: fixed;
+    left: -99999px;
+    top: 0;
+    width: 794px;
+    background: #ffffff;
+    color: #000000;
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 11pt;
+    line-height: 1.38;
+    padding: 36px 40px;
+    box-sizing: border-box;
+  }
+  #pdfExportTarget .pp-cover {
+    border: 1.5px solid #000;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    page-break-after: always;
+  }
+  #pdfExportTarget .pp-board-head {
+    text-align: center;
+    border-bottom: 1.5px solid #000;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+  }
+  #pdfExportTarget .pp-subject {
+    font-size: 20pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin: 6px 0 8px;
+  }
+  #pdfExportTarget .pp-marks-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11pt;
+    font-weight: 700;
+    margin: 6px 0 2px;
+  }
+  #pdfExportTarget .pp-inst-title {
+    font-size: 12pt;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: underline;
+    margin: 14px 0 8px;
+  }
+  #pdfExportTarget .pp-inst-list { margin: 0; padding-left: 20px; font-size: 10.5pt; }
+  #pdfExportTarget .pp-inst-list li { margin-bottom: 5px; }
+  #pdfExportTarget .pp-sec-head {
+    text-align: center;
+    font-size: 12.5pt;
+    font-weight: 700;
+    margin: 18px 0 10px;
+    padding: 5px 0;
+    border-top: 1px solid #000;
+    border-bottom: 1px solid #000;
+    letter-spacing: 0.04em;
+    page-break-after: avoid;
+  }
+  #pdfExportTarget .pp-q { margin-bottom: 12px; page-break-inside: avoid; }
+  #pdfExportTarget .pp-q-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  #pdfExportTarget .pp-q-num { font-weight: 700; min-width: 68px; flex-shrink: 0; }
+  #pdfExportTarget .pp-q-body { flex: 1; min-width: 0; }
+  #pdfExportTarget .pp-q-marks { font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+  #pdfExportTarget .pp-or { text-align: center; font-weight: 700; font-size: 10.5pt; letter-spacing: 0.14em; margin: 6px 0; }
+  #pdfExportTarget table { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 9.5pt; display: table; }
+  #pdfExportTarget th, #pdfExportTarget td { border: 1px solid #000; padding: 4px 6px; text-align: left; background: #fff; color: #000; }
+  #pdfExportTarget .q-svg svg { background: #fff; border: none; padding: 0; max-height: 220px; }
+
   /* Board-Style Printable PDF Layout */
   #printPaper { display: none; }
   @media print {
@@ -1079,6 +1306,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
 
@@ -1133,6 +1361,7 @@
     <h1>ISC Tracker</h1>
     <p id="launcherSubtitle">Class XII · Board Exam: 10 Feb 2027</p>
   </div>
+  <div id="launcherDash" class="launcher-dash"></div>
   <div class="launcher-actions">
     <button class="launcher-btn primary" id="goTrackerBtn">
       <div>
@@ -1387,6 +1616,45 @@
       </div>
 
       <div class="card">
+        <div class="card-title">Customisation</div>
+        <div class="field" style="margin-bottom:8px;">
+          <label>Accent Colour</label>
+          <div class="swatch-row" id="accentSwatchRow">
+            <button class="swatch-btn" data-acc="blue" aria-label="Blue"></button>
+            <button class="swatch-btn" data-acc="emerald" aria-label="Emerald"></button>
+            <button class="swatch-btn" data-acc="violet" aria-label="Violet"></button>
+            <button class="swatch-btn" data-acc="amber" aria-label="Amber"></button>
+            <button class="swatch-btn" data-acc="rose" aria-label="Rose"></button>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <label>Text Size</label>
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px;" id="fontSizeRow">
+            <button class="btn btn-secondary btn-sm" data-fs="sm">Compact</button>
+            <button class="btn btn-secondary btn-sm" data-fs="md">Standard</button>
+            <button class="btn btn-secondary btn-sm" data-fs="lg">Large</button>
+          </div>
+        </div>
+        <label class="toggle-row" style="cursor:pointer;">
+          <span>Compact Card Spacing</span>
+          <input type="checkbox" id="prefCompact" />
+        </label>
+        <label class="toggle-row" style="cursor:pointer;">
+          <span>Animations &amp; Motion</span>
+          <input type="checkbox" id="prefAnim" checked />
+        </label>
+        <label class="toggle-row" style="cursor:pointer;">
+          <span>Show Per-Mark Pace Badges</span>
+          <input type="checkbox" id="prefPace" checked />
+        </label>
+        <div style="display:flex; gap:8px; margin-top:10px;">
+          <button class="btn btn-secondary btn-sm" id="exportBackupBtn" style="flex:1;">Export Backup</button>
+          <button class="btn btn-secondary btn-sm" id="importBackupBtn" style="flex:1;">Import Backup</button>
+          <input type="file" id="importBackupFile" accept=".json" class="hidden" />
+        </div>
+      </div>
+
+      <div class="card">
         <div class="card-title">Active Subjects</div>
         <p class="subtle" style="margin:0 0 10px;">Keep at least one subject active. Disabling a subject keeps its saved progress intact.</p>
         <div id="settingsSubjectToggles"></div>
@@ -1450,6 +1718,7 @@
 </div>
 
 <div id="printPaper"></div>
+<div id="pdfExportTarget"></div>
 <div id="toast" class="toast hidden"></div>
 
 <script type="module">
@@ -1728,7 +1997,7 @@ const BOARD_DATE = "2027-02-10";
 const MAX_COMBINED_DAILY_HRS = 16.0;
 const SCORE_MAP = { untouched: 0.0, weak: 0.25, okay: 0.65, strong: 1.0 };
 const EFFORT_MULT = { untouched: 1.0, weak: 1.0, okay: 0.5, strong: 0.0 };
-const APP_VERSION = "2026.12.27.1";
+const APP_VERSION = "2026.12.27.2";
 
 /* ==================== STATE ==================== */
 let authMode = "login";
@@ -1786,6 +2055,7 @@ function makeDefaultUserData(username, passwordHash) {
     passwordHash,
     displayName: "",
     theme: "dark",
+    prefs: { accent: "blue", fontSize: "md", compact: false, animations: true, showPace: true },
     enabledSubjects: ["maths"],
     subjects: {
       maths: makeDefaultSubjectState("maths"),
@@ -1808,6 +2078,13 @@ function normalizeData(d) {
     passwordHash: d.passwordHash || base.passwordHash,
     displayName: d.displayName || "",
     theme: d.theme === "light" ? "light" : "dark",
+    prefs: {
+      accent: (d.prefs && d.prefs.accent) || "blue",
+      fontSize: (d.prefs && d.prefs.fontSize) || "md",
+      compact: !!(d.prefs && d.prefs.compact),
+      animations: d.prefs && typeof d.prefs.animations === "boolean" ? d.prefs.animations : true,
+      showPace: d.prefs && typeof d.prefs.showPace === "boolean" ? d.prefs.showPace : true
+    },
     enabledSubjects: Array.isArray(d.enabledSubjects) && d.enabledSubjects.length ? d.enabledSubjects.filter(s => s === "maths" || s === "accounts") : ["maths"],
     subjects: {
       maths: makeDefaultSubjectState("maths"),
@@ -1908,10 +2185,19 @@ function formatQuestionHtml(str) {
   }).join("");
 }
 
+function applyPrefs() {
+  const p = (userData && userData.prefs) || { accent: "blue", fontSize: "md", compact: false, animations: true, showPace: true };
+  document.documentElement.setAttribute("data-accent", p.accent || "blue");
+  document.documentElement.setAttribute("data-font", p.fontSize || "md");
+  document.documentElement.setAttribute("data-compact", p.compact ? "true" : "false");
+  document.documentElement.setAttribute("data-anim", p.animations !== false ? "true" : "false");
+}
+
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme === "light" ? "light" : "dark");
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.content = theme === "light" ? "#f6f7f9" : "#121417";
+  applyPrefs();
 }
 
 function getSubjState(subj = activeSubject) {
@@ -2084,6 +2370,34 @@ function openLauncher() {
   const strongTotal = getTotalStrongCount();
   const names = userData.enabledSubjects.map(s => SUBJECT_META[s].name).join(" & ");
   document.getElementById("launcherSubtitle").textContent = `${names} · ${Math.max(0, daysBetween(todayISO(), BOARD_DATE))} days to 10 Feb 2027`;
+  const daysLeft = Math.max(0, daysBetween(todayISO(), BOARD_DATE));
+  const savedCnt = (userData.savedQuestions || []).length;
+  const dashEl = document.getElementById("launcherDash");
+  if (dashEl) {
+    dashEl.innerHTML = `
+      <div class="launcher-dash-top">
+        <span style="font-size:13px; font-weight:700;">Board Readiness</span>
+        <span class="countdown-pill">${daysLeft} days left</span>
+      </div>
+      ${userData.enabledSubjects.map(s => {
+        const rd = getSubjectReadiness(s);
+        const col = s === "maths" ? "var(--maths-accent)" : "var(--accounts-accent)";
+        return `
+          <div style="margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:4px;">
+              <strong style="color:${col};">${SUBJECT_META[s].name}</strong>
+              <span class="muted">${rd.pct.toFixed(0)}% · ${rd.marksEq.toFixed(1)}/80m</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${rd.pct}%; background:${col};"></div></div>
+          </div>
+        `;
+      }).join("")}
+      <div class="subtle" style="display:flex; justify-content:space-between; margin-top:6px;">
+        <span>${strongTotal} strong topic${strongTotal === 1 ? "" : "s"}</span>
+        <span>${savedCnt} in Retry Queue</span>
+      </div>
+    `;
+  }
   document.getElementById("launcherStrongCount").textContent =
     `PYQ, Specimen & CFQ · ${strongTotal} strong topic${strongTotal === 1 ? "" : "s"}`;
   document.getElementById("launcherScreen").classList.remove("hidden");
@@ -2627,10 +2941,30 @@ function printMockPaper(state) {
     `).join("")}
   `;
 
-  const container = document.getElementById("printPaper");
-  container.innerHTML = paperHtml;
-  renderMathNow(container);
-  setTimeout(() => { window.print(); }, 180);
+  const target = document.getElementById("pdfExportTarget");
+  target.innerHTML = paperHtml;
+  renderMathNow(target);
+  const filename = `ISC_2027_${subjHeading}_Mock_Paper_80m.pdf`;
+  showToast("Generating PDF...");
+  setTimeout(() => {
+    if (window.html2pdf) {
+      window.html2pdf().set({
+        margin: [10, 10, 12, 10],
+        filename,
+        image: { type: "jpeg", quality: 0.96 },
+        html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" },
+        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+        pagebreak: { mode: ["css", "legacy"] }
+      }).from(target).save().then(() => {
+        showToast("PDF downloaded!");
+      }).catch(err => {
+        console.error("PDF export error:", err);
+        showToast("PDF download failed — retry");
+      });
+    } else {
+      showToast("PDF library loading... please try again");
+    }
+  }, 260);
 }
 
 /* ==================== MAIN REVISION RENDERER ==================== */
@@ -3093,7 +3427,7 @@ function renderRevision() {
     box.innerHTML = `
       <div class="timer-bar">
         <div>
-          <div class="subtle">Total · Question <span class="pace-pill" style="margin-left:4px;">Pace ${fmtTargetPace(maxM)}</span></div>
+          <div class="subtle">Total · Question ${(userData.prefs?.showPace !== false) ? `<span class="pace-pill" style="margin-left:4px;">Pace ${fmtTargetPace(maxM)}</span>` : ""}</div>
           <div class="timer-clock ${testState.paused ? "paused" : ""}">
             <span id="testTotalClock">${fmtClock(testState.elapsedSec)}</span>
             <span class="subtle" style="font-size:13px; margin-left:6px;">(<span id="testQClock">${fmtClock(testState.qElapsedSec)}</span>)</span>
@@ -3475,13 +3809,19 @@ function renderRevision() {
               <div class="card-title" style="margin-bottom:6px;">
                 <span>Q${escapeHtml(sl.label)}</span>
                 <div style="display:flex; align-items:center; gap:6px;">
-                  <span class="pace-pill">${fmtTargetPace(sl.marks)}</span>
+                  ${(userData.prefs?.showPace !== false) ? `<span class="pace-pill">${fmtTargetPace(sl.marks)}</span>` : ""}
                   <span class="badge badge-okay">[${sl.marks}]</span>
                 </div>
               </div>
               ${renderQBlock(sl.q, sl.key, false)}
               ${sl.orQ ? `<div class="or-divider">OR</div>${renderQBlock(sl.orQ, sl.key, true)}` : ""}
               <div class="mark-chip-row">
+                ${sl.orQ ? `
+                  <div class="or-choice-row" title="Which choice did you attempt?">
+                    <button class="or-choice-btn ${(g.choice || "main") === "main" ? "active" : ""}" data-orpick="${sl.key}" data-orval="main">Main</button>
+                    <button class="or-choice-btn ${g.choice === "or" ? "active" : ""}" data-orpick="${sl.key}" data-orval="or">OR</button>
+                  </div>
+                ` : ""}
                 <button class="btn btn-sm ${g.status === "correct" ? "badge-strong" : "btn-secondary"}" data-mgrade="${sl.key}" data-mstat="correct" data-mmax="${sl.marks}">Full (${sl.marks})</button>
                 <button class="btn btn-sm ${g.status === "wrong" ? "badge-weak" : "btn-secondary"}" data-mgrade="${sl.key}" data-mstat="wrong" data-mmax="${sl.marks}">0</button>
                 <input type="number" class="partial-input" id="mpart_${sl.key}" min="0" max="${sl.marks}" step="0.5" placeholder="Marks" value="${g.status === "partial" ? g.scored : ""}" />
@@ -3522,10 +3862,19 @@ function renderRevision() {
         renderRevision();
       };
     });
+    box.querySelectorAll("[data-orpick]").forEach(btn => {
+      btn.onclick = () => {
+        const k = btn.dataset.orpick;
+        mockState.grades[k] = { ...(mockState.grades[k] || { scored: 0, status: "unattempted" }), choice: btn.dataset.orval };
+        saveMockDraft();
+        renderRevision();
+      };
+    });
     box.querySelectorAll("[data-mgrade]").forEach(btn => {
       btn.onclick = () => {
         const k = btn.dataset.mgrade, st = btn.dataset.mstat, mx = Number(btn.dataset.mmax);
-        mockState.grades[k] = { status: st, scored: st === "correct" ? mx : 0, maxMarks: mx };
+        const prev = mockState.grades[k] || {};
+        mockState.grades[k] = { status: st, scored: st === "correct" ? mx : 0, maxMarks: mx, choice: prev.choice || "main" };
         saveMockDraft();
         renderRevision();
       };
@@ -3567,7 +3916,7 @@ function renderRevision() {
         else if (g.status === "wrong") cWr++;
         else cSk++;
 
-        const qRef = sl.q;
+        const qRef = (g.choice === "or" && sl.orQ) ? sl.orQ : sl.q;
         if (qRef && qRef.chapterId) {
           if (!chMap[qRef.chapterId]) chMap[qRef.chapterId] = { scored: 0, max: 0, count: 0 };
           chMap[qRef.chapterId].scored += sc;
@@ -4833,6 +5182,64 @@ function renderSettings() {
       renderAll();
     };
   });
+
+
+  // Customisation controls
+  const p = userData.prefs || { accent: "blue", fontSize: "md", compact: false, animations: true, showPace: true };
+  document.querySelectorAll("#accentSwatchRow .swatch-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.acc === p.accent);
+    b.onclick = () => { userData.prefs.accent = b.dataset.acc; applyPrefs(); scheduleSave(); renderSettings(); };
+  });
+  document.querySelectorAll("#fontSizeRow [data-fs]").forEach(b => {
+    b.className = "btn btn-sm " + (b.dataset.fs === p.fontSize ? "btn-primary" : "btn-secondary");
+    b.onclick = () => { userData.prefs.fontSize = b.dataset.fs; applyPrefs(); scheduleSave(); renderSettings(); };
+  });
+  const pc = document.getElementById("prefCompact");
+  const pa = document.getElementById("prefAnim");
+  const pp = document.getElementById("prefPace");
+  if (pc) { pc.checked = !!p.compact; pc.onchange = e => { userData.prefs.compact = e.target.checked; applyPrefs(); scheduleSave(); }; }
+  if (pa) { pa.checked = p.animations !== false; pa.onchange = e => { userData.prefs.animations = e.target.checked; applyPrefs(); scheduleSave(); }; }
+  if (pp) { pp.checked = p.showPace !== false; pp.onchange = e => { userData.prefs.showPace = e.target.checked; scheduleSave(); }; }
+
+  const expBtn = document.getElementById("exportBackupBtn");
+  if (expBtn && !expBtn._bound) {
+    expBtn._bound = true;
+    expBtn.onclick = () => {
+      const blob = new Blob([JSON.stringify(userData, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `isc_tracker_backup_${todayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup exported");
+    };
+  }
+  const impBtn = document.getElementById("importBackupBtn");
+  const impFile = document.getElementById("importBackupFile");
+  if (impBtn && impFile && !impBtn._bound) {
+    impBtn._bound = true;
+    impBtn.onclick = () => impFile.click();
+    impFile.onchange = e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          userData = normalizeData(parsed);
+          ensureValidActiveSubject();
+          applyTheme(userData.theme);
+          scheduleSave(true);
+          renderAll();
+          showToast("Backup imported!");
+        } catch (err) {
+          showToast("Invalid backup file");
+        }
+      };
+      reader.readAsText(file);
+    };
+  }
 
   document.getElementById("settingsOrderTitle").textContent = `${SUBJECT_META[activeSubject].short} Chapter Order`;
   renderOrderList(document.getElementById("settingsOrderList"), activeSubject, () => {
