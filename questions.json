@@ -15,7 +15,7 @@
       "aadm_rev",
       "aadm_cap"
     ],
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "a_pyq2026ie_1_ii",
@@ -134,7 +134,7 @@
     "subtopicIds": [
       "adis_cfq"
     ],
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "a_pyq2026ie_1_ix",
@@ -638,7 +638,7 @@
       "acfs_inv",
       "acfs_adj"
     ],
-    "difficulty": 2
+    "difficulty": 3
   },
   {
     "id": "a_pyq2026_1_i",
@@ -656,7 +656,7 @@
       "aadm_rev",
       "aadm_cap"
     ],
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "a_pyq2026_1_ii",
@@ -693,7 +693,7 @@
       "ash_cfq",
       "ash_forf"
     ],
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "a_pyq2026_1_iv",
@@ -852,7 +852,7 @@
       "adi_loss",
       "adi_int"
     ],
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "a_pyq2026_3_i",
@@ -887,7 +887,7 @@
       "aret_cap",
       "aret_int"
     ],
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "a_pyq2026_4",
@@ -1014,7 +1014,7 @@
       "ash_pro",
       "ash_forf"
     ],
-    "difficulty": 3
+    "difficulty": 2
   },
   {
     "id": "a_pyq2026_9_ii",
@@ -1067,7 +1067,7 @@
       "af_past",
       "af_app"
     ],
-    "difficulty": 3
+    "difficulty": 2
   },
   {
     "id": "a_pyq2026_11_i",
@@ -1174,7 +1174,7 @@
     "subtopicIds": [
       "afsa_cs"
     ],
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "a_pyq2026_13_i",
@@ -1247,7 +1247,7 @@
     "subtopicIds": [
       "arat_liq"
     ],
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "a_pyq2026_14_iii",
@@ -1264,7 +1264,7 @@
     "subtopicIds": [
       "arat_sol"
     ],
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "a_pyq2026_14_iv",
@@ -1282,7 +1282,7 @@
       "arat_prof",
       "arat_cfq"
     ],
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "a_pyq2025ie_1_i",
@@ -2120,7 +2120,7 @@
     "subtopicIds": [
       "aadm_rev"
     ],
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "a_pyq2025_2_ii",
@@ -2317,7 +2317,7 @@
       "af_past",
       "af_app"
     ],
-    "difficulty": 3
+    "difficulty": 2
   },
   {
     "id": "a_pyq2025_10_i",
@@ -2336,7 +2336,7 @@
       "ash_bas",
       "ash_forf"
     ],
-    "difficulty": 3
+    "difficulty": 2
   },
   {
     "id": "a_pyq2025_10_ii",
@@ -2482,7 +2482,7 @@
       "arat_prof",
       "arat_act"
     ],
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "a_pyq2025_13_ii",
@@ -2499,7 +2499,7 @@
     "subtopicIds": [
       "arat_act"
     ],
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "a_pyq2025_13_iii",
@@ -2517,7 +2517,7 @@
       "arat_eff",
       "arat_sol"
     ],
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "a_pyq2025_13_iv",
@@ -2534,7 +2534,7 @@
     "subtopicIds": [
       "arat_prof"
     ],
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "a_pyq2025_14_i",
@@ -2552,7 +2552,7 @@
       "acfs_op",
       "acfs_fin"
     ],
-    "difficulty": 2
+    "difficulty": 3
   },
   {
     "id": "a_pyq2025_14_ii",
@@ -3082,7 +3082,7 @@
       "ash_cfq",
       "ash_forf"
     ],
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "a_pyq2024_12",
@@ -3100,7 +3100,7 @@
       "afsa_comp",
       "afsa_cfq"
     ],
-    "difficulty": 3
+    "difficulty": 2
   },
   {
     "id": "a_pyq2024_13_i",
@@ -3174,7 +3174,7 @@
       "arat_liq",
       "arat_cfq"
     ],
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "a_pyq2024_14_iii",
@@ -3245,7 +3245,7 @@
       "aadm_gw",
       "aadm_cfq"
     ],
-    "difficulty": 1
+    "difficulty": 2
   },
   {
     "id": "a_cfq2024_3",
@@ -3374,7 +3374,7 @@
       "adis_real",
       "adis_cfq"
     ],
-    "difficulty": 1
+    "difficulty": 2
   },
   {
     "id": "a_cfq2024_12",
@@ -3392,7 +3392,7 @@
       "adr_dri",
       "adr_cfq"
     ],
-    "difficulty": 1
+    "difficulty": 2
   },
   {
     "id": "a_cfq2024_13",
@@ -3447,7 +3447,7 @@
       "aadm_psr",
       "aadm_cfq"
     ],
-    "difficulty": 1
+    "difficulty": 2
   },
   {
     "id": "a_cfq2024_18",
@@ -3501,7 +3501,7 @@
       "afin_bs",
       "afin_cfq"
     ],
-    "difficulty": 1
+    "difficulty": 2
   },
   {
     "id": "a_cfq2024_21",
@@ -3539,7 +3539,7 @@
       "arat_act",
       "arat_cfq"
     ],
-    "difficulty": 1
+    "difficulty": 2
   },
   {
     "id": "a_cfq2024_24",
@@ -3761,7 +3761,7 @@
       "afsa_cs",
       "afsa_cfq"
     ],
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "a_cfq2024_39",
@@ -3838,7 +3838,7 @@
       "aret_cap",
       "aret_cfq"
     ],
-    "difficulty": 1
+    "difficulty": 2
   },
   {
     "id": "a_cfq2024_43",
@@ -3914,7 +3914,7 @@
       "af_loan",
       "af_cfq"
     ],
-    "difficulty": 1
+    "difficulty": 2
   },
   {
     "id": "a_cfq2024_47",
@@ -3971,7 +3971,7 @@
       "agw_avg",
       "agw_cfq"
     ],
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "a_cfq2024_50",
@@ -4182,7 +4182,7 @@
       "aret_rev",
       "aret_cfq"
     ],
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "a_cfq2024_62",
@@ -4279,7 +4279,7 @@
       "agw_sup",
       "agw_avg"
     ],
-    "difficulty": 1
+    "difficulty": 2
   },
   {
     "id": "a_sqp2026_1_ii",
@@ -4368,7 +4368,7 @@
       "aadm_cap",
       "aadm_gw"
     ],
-    "difficulty": 1
+    "difficulty": 2
   },
   {
     "id": "a_sqp2026_1_vii",
@@ -4386,7 +4386,7 @@
       "adis_cfq",
       "adis_real"
     ],
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "a_sqp2026_1_viii",
@@ -4455,7 +4455,7 @@
     "subtopicIds": [
       "aret_int"
     ],
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "a_sqp2026_2_ii",
@@ -4771,7 +4771,7 @@
       "acfs_cfq",
       "acfs_fin"
     ],
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "a_sqp2026_11_v",
@@ -4808,7 +4808,7 @@
       "afsa_cfq"
     ],
     "svg": "<svg viewBox=\"0 0 340 200\" width=\"320\" height=\"188\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"10.5\">\n  <!-- Moonside Ltd. Equity & Liabilities Pie Chart: SC 38%, RS 6%, STB 8%, BL 8%, OL 10%, Deb 18%, TP 12% -->\n  <g transform=\"translate(95,100)\">\n    <!-- Share Capital 38% (0 to 136.8 deg) -->\n    <path d=\"M0,0 L0,-75 A75,75 0 0,1 51.3,54.6 Z\" fill=\"#3b82f6\"/>\n    <!-- Reserves/Surplus 6% (136.8 to 158.4 deg) -->\n    <path d=\"M0,0 L51.3,54.6 A75,75 0 0,1 27.6,69.7 Z\" fill=\"#6366f1\"/>\n    <!-- Short Term Borrowings 8% (158.4 to 187.2 deg) -->\n    <path d=\"M0,0 L27.6,69.7 A75,75 0 0,1 -9.4,74.4 Z\" fill=\"#f59e0b\"/>\n    <!-- Bank Loan 8% (187.2 to 216 deg) -->\n    <path d=\"M0,0 L-9.4,74.4 A75,75 0 0,1 -44.1,60.7 Z\" fill=\"#10b981\"/>\n    <!-- Outstanding Liabilities 10% (216 to 252 deg) -->\n    <path d=\"M0,0 L-44.1,60.7 A75,75 0 0,1 -71.3,23.2 Z\" fill=\"#ef4444\"/>\n    <!-- 8% Debentures 18% (252 to 316.8 deg) -->\n    <path d=\"M0,0 L-71.3,23.2 A75,75 0 0,1 -51.3,-54.6 Z\" fill=\"#06b6d4\"/>\n    <!-- Trade Payables 12% (316.8 to 360 deg) -->\n    <path d=\"M0,0 L-51.3,-54.6 A75,75 0 0,1 0,-75 Z\" fill=\"#a855f7\"/>\n  </g>\n  <g transform=\"translate(190,26)\" fill=\"currentColor\">\n    <rect x=\"0\" y=\"0\" width=\"10\" height=\"10\" fill=\"#3b82f6\"/><text x=\"16\" y=\"9\">Share Capital (38%)</text>\n    <rect x=\"0\" y=\"21\" width=\"10\" height=\"10\" fill=\"#6366f1\"/><text x=\"16\" y=\"30\">Reserves &amp; Surplus (6%)</text>\n    <rect x=\"0\" y=\"42\" width=\"10\" height=\"10\" fill=\"#f59e0b\"/><text x=\"16\" y=\"51\">Short-Term Borrowings (8%)</text>\n    <rect x=\"0\" y=\"63\" width=\"10\" height=\"10\" fill=\"#10b981\"/><text x=\"16\" y=\"72\">Bank Loan (8%)</text>\n    <rect x=\"0\" y=\"84\" width=\"10\" height=\"10\" fill=\"#ef4444\"/><text x=\"16\" y=\"93\">Outstanding Liab. (10%)</text>\n    <rect x=\"0\" y=\"105\" width=\"10\" height=\"10\" fill=\"#06b6d4\"/><text x=\"16\" y=\"114\">8% Debentures (18%)</text>\n    <rect x=\"0\" y=\"126\" width=\"10\" height=\"10\" fill=\"#a855f7\"/><text x=\"16\" y=\"135\">Trade Payables (12%)</text>\n  </g>\n</svg>",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "a_sqp2026_13_i",
@@ -5005,7 +5005,7 @@
       "adis_real",
       "adis_set"
     ],
-    "difficulty": 1
+    "difficulty": 2
   },
   {
     "id": "a_sqp2025_1_vi",
@@ -6186,7 +6186,7 @@
     "subtopicIds": [
       "arat_liq"
     ],
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "a_sqp2024_14_iv",
@@ -6292,7 +6292,7 @@
       "aod_max",
       "aod_cfq"
     ],
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_sqp2027_1_vi",
@@ -6309,7 +6309,7 @@
     "subtopicIds": [
       "aod_tan"
     ],
-    "difficulty": 1
+    "difficulty": 2
   },
   {
     "id": "m_sqp2027_1_vii",
@@ -6399,7 +6399,7 @@
       "vec_cross",
       "vec_dot"
     ],
-    "difficulty": 1
+    "difficulty": 2
   },
   {
     "id": "m_sqp2027_1_xii",
@@ -6433,7 +6433,7 @@
     "subtopicIds": [
       "lpp_graph"
     ],
-    "difficulty": 1
+    "difficulty": 2
   },
   {
     "id": "m_sqp2027_1_xiv",
@@ -6451,7 +6451,7 @@
       "lpp_graph",
       "lpp_cfq"
     ],
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_sqp2027_1_xv",
@@ -6469,7 +6469,7 @@
       "prob_bayes",
       "prob_cond"
     ],
-    "difficulty": 1
+    "difficulty": 2
   },
   {
     "id": "m_sqp2027_1_xvi",
@@ -6651,7 +6651,7 @@
       "cnd_cfq"
     ],
     "svg": "<svg viewBox=\"0 0 320 200\" width=\"300\" height=\"188\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"11\">\n  <line x1=\"20\" y1=\"115\" x2=\"300\" y2=\"115\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <line x1=\"160\" y1=\"185\" x2=\"160\" y2=\"15\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <!-- Left branch with open circle at x=-2 -->\n  <path d=\"M 45,95 Q 75,78 100,72\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <path d=\"M 100,72 Q 130,63 160,60\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <circle cx=\"100\" cy=\"72\" r=\"4\" fill=\"var(--surface,#1b1e23)\" stroke=\"#3b82f6\" stroke-width=\"2\"/>\n  <circle cx=\"160\" cy=\"60\" r=\"4\" fill=\"var(--surface,#1b1e23)\" stroke=\"#3b82f6\" stroke-width=\"2\"/>\n  <!-- Middle branch from x=0 (solid) to x=2 (solid) -->\n  <path d=\"M 160,72 Q 195,75 220,170\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <circle cx=\"160\" cy=\"72\" r=\"3.5\" fill=\"#3b82f6\"/>\n  <circle cx=\"220\" cy=\"170\" r=\"3.5\" fill=\"#3b82f6\"/>\n  <!-- Right branch from x=2 (open) -->\n  <path d=\"M 220,104 Q 250,100 280,68\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <circle cx=\"220\" cy=\"104\" r=\"4\" fill=\"var(--surface,#1b1e23)\" stroke=\"#3b82f6\" stroke-width=\"2\"/>\n  <text x=\"92\" y=\"129\" fill=\"currentColor\">-2</text>\n  <text x=\"150\" y=\"129\" fill=\"currentColor\">0</text>\n  <text x=\"217\" y=\"129\" fill=\"currentColor\">2</text>\n</svg>",
-    "difficulty": 3
+    "difficulty": 2
   },
   {
     "id": "m_sqp2027_6_i",
@@ -6883,7 +6883,7 @@
     "subtopicIds": [
       "int_def"
     ],
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_sqp2027_15_i",
@@ -6903,7 +6903,7 @@
       "aoi_cfq"
     ],
     "svg": "<svg viewBox=\"0 0 300 200\" width=\"280\" height=\"187\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"11\">\n  <line x1=\"25\" y1=\"115\" x2=\"275\" y2=\"115\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <line x1=\"130\" y1=\"185\" x2=\"130\" y2=\"15\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <!-- Curve f(x) -->\n  <path d=\"M 75,148 Q 100,158 130,115 Q 170,58 190,115\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <!-- Tangent L at origin -->\n  <line x1=\"85\" y1=\"175\" x2=\"205\" y2=\"25\" stroke=\"currentColor\" stroke-width=\"1.6\"/>\n  <!-- Vertical dashed from P(a,b) to Q(a,0) -->\n  <line x1=\"190\" y1=\"44\" x2=\"190\" y2=\"115\" stroke=\"currentColor\" stroke-dasharray=\"4 3\" stroke-width=\"1.2\"/>\n  <circle cx=\"190\" cy=\"44\" r=\"3\" fill=\"currentColor\"/>\n  <circle cx=\"190\" cy=\"115\" r=\"3\" fill=\"currentColor\"/>\n  <text x=\"195\" y=\"45\" fill=\"currentColor\">P(a, b)</text>\n  <text x=\"176\" y=\"130\" fill=\"currentColor\">Q(a, 0)</text>\n  <text x=\"118\" y=\"128\" fill=\"currentColor\">O</text>\n  <text x=\"155\" y=\"65\" fill=\"currentColor\" font-style=\"italic\">L</text>\n  <text x=\"192\" y=\"92\" fill=\"#3b82f6\" font-style=\"italic\">f</text>\n</svg>",
-    "difficulty": 2
+    "difficulty": 3
   },
   {
     "id": "m_sqp2027_15_ii",
@@ -6922,7 +6922,7 @@
       "aoi_two"
     ],
     "svg": "<svg viewBox=\"0 0 280 210\" width=\"260\" height=\"195\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"11\">\n  <!-- Axes -->\n  <line x1=\"25\" y1=\"165\" x2=\"260\" y2=\"165\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <line x1=\"130\" y1=\"195\" x2=\"130\" y2=\"15\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <!-- Shaded region between parabola y=-x^2+9 and line y=-3x+9 -->\n  <path d=\"M 130,45 Q 175,68 205,165 L 130,45 Z\" fill=\"rgba(59,130,246,0.28)\" stroke=\"none\"/>\n  <!-- Parabola -->\n  <path d=\"M 55,165 Q 130,-75 205,165\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <!-- Line PQ -->\n  <line x1=\"115\" y1=\"21\" x2=\"220\" y2=\"189\" stroke=\"currentColor\" stroke-width=\"1.6\"/>\n  <circle cx=\"130\" cy=\"45\" r=\"3\" fill=\"currentColor\"/>\n  <circle cx=\"205\" cy=\"165\" r=\"3\" fill=\"currentColor\"/>\n  <text x=\"108\" y=\"46\" fill=\"currentColor\">P</text>\n  <text x=\"208\" y=\"180\" fill=\"currentColor\">Q</text>\n</svg>",
-    "difficulty": 2
+    "difficulty": 3
   },
   {
     "id": "m_sqp2027_16",
@@ -7017,7 +7017,7 @@
       "int_bas",
       "int_cfq"
     ],
-    "difficulty": 2
+    "difficulty": 3
   },
   {
     "id": "m_sqp2027_19_i",
@@ -7158,7 +7158,7 @@
     "subtopicIds": [
       "prob_cond"
     ],
-    "difficulty": 1
+    "difficulty": 2
   },
   {
     "id": "m_sqp2026_1_vi",
@@ -7283,7 +7283,7 @@
       "det_sys",
       "det_min"
     ],
-    "difficulty": 1
+    "difficulty": 2
   },
   {
     "id": "m_sqp2026_1_xiii",
@@ -7335,7 +7335,7 @@
     "subtopicIds": [
       "prob_cond"
     ],
-    "difficulty": 1
+    "difficulty": 2
   },
   {
     "id": "m_sqp2026_2_i",
@@ -7403,7 +7403,7 @@
     "subtopicIds": [
       "de_vs"
     ],
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_sqp2026_5_i",
@@ -7420,7 +7420,7 @@
     "subtopicIds": [
       "int_bas"
     ],
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_sqp2026_5_ii",
@@ -7437,7 +7437,7 @@
     "subtopicIds": [
       "int_def"
     ],
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_sqp2026_6",
@@ -7488,7 +7488,7 @@
     "subtopicIds": [
       "cnd_adv"
     ],
-    "difficulty": 3
+    "difficulty": 2
   },
   {
     "id": "m_sqp2026_9_i",
@@ -7685,7 +7685,7 @@
       "vec_fund",
       "vec_cfq"
     ],
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_sqp2026_15_ii",
@@ -7965,7 +7965,7 @@
     "marks": 1,
     "question": "Five numbers $x_{1}, x_{2}, x_{3}, x_{4}, x_{5}$ are randomly selected from the numbers $1, 2, 3, \\dots, 18$ and are arranged in the increasing order such that $x_{1}<x_{2}<x_{3}<x_{4}<x_{5}$. What is the probability that $x_{2}=7$ and $x_{4}=11$?\n(a) $\\frac{26}{51}$\n(b) $\\frac{3}{104}$\n(c) $\\frac{1}{68}$\n(d) $\\frac{1}{34}$\n(Application)",
     "answer": "(c) $\\frac{1}{68}$",
-    "difficulty": 1
+    "difficulty": 2
   },
   {
     "id": "m_sqp2025_1_vi",
@@ -8092,7 +8092,7 @@
     "marks": 1,
     "question": "The value of the determinant of a matrix $A$ of order 3 is 3. If $C$ is the matrix of cofactors of the matrix $A$, then what is the value of determinant of $C^{2}$?\n(Analysis)",
     "answer": "81\n$n = 3$, $|A| = 3$.\n$C = (\\text{adj } A)^{T} \\Rightarrow |C| = |(\\text{adj } A)^{T}| = |\\text{adj } A| = |A|^{n-1} = 3^{3-1} = 3^{2} = 9$.\n$|C^{2}| = |C|\\cdot|C| = 9 \\times 9 = 81$.",
-    "difficulty": 1
+    "difficulty": 2
   },
   {
     "id": "m_sqp2025_1_xiii",
@@ -8145,7 +8145,7 @@
     "marks": 1,
     "question": "There are three machines and 2 of them are faulty. They are tested one by one in a random order till both the faulty machines are identified. What is the probability that only two tests are needed to identify the faulty machines?\n(Application)",
     "answer": "$\\frac{2}{3}$\nTwo tests will be required if the first machine is faulty and second is good OR both machines are faulty.\nProbability $= \\frac{2}{3}\\times\\frac{1}{2} + \\frac{2}{3}\\times\\frac{1}{2} = \\frac{2}{3}$.",
-    "difficulty": 1
+    "difficulty": 2
   },
   {
     "id": "m_sqp2025_2_i",
@@ -8213,7 +8213,7 @@
     "marks": 2,
     "question": "Find the equation to the tangent at $(0, 0)$ on the curve $y = 4x^{2} - 2x^{3}$.\n(Analysis)",
     "answer": "$y = 4x^{2} - 2x^{3} \\Rightarrow \\frac{dy}{dx} = 8x - 6x^{2}$.\nLet $P(x_{1}, y_{1})$ be the point of contact. Slope $= 8x_{1} - 6x_{1}^{2}$.\nTangent equation: $y - y_{1} = (8x_{1} - 6x_{1}^{2})(x - x_{1})$.\nSince the tangent passes through the origin: $y_{1} = (8x_{1} - 6x_{1}^{2})x_{1}$.\n$4x_{1}^{2} - 2x_{1}^{3} = 8x_{1}^{2} - 6x_{1}^{3} \\Rightarrow 4 - 2x_{1} = 8 - 6x_{1} \\Rightarrow x_{1} = 1, y_{1} = 2$.\nThe point on the curve is $(1, 2)$.",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_sqp2025_5_i",
@@ -8248,7 +8248,7 @@
     "marks": 2,
     "question": "Evaluate: $\\int e^{x}\\operatorname{cosec} x(1 - \\cot x)\\,dx$.\n(Evaluate)",
     "answer": "$= \\int e^{x}(\\operatorname{cosec} x + (-\\operatorname{cosec} x\\cot x))\\,dx$\nUsing $\\int e^{x}(f(x) + f'(x))\\,dx = e^{x}f(x) + c$:\n$= e^{x}\\operatorname{cosec} x + c$.",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_sqp2025_6",
@@ -8334,7 +8334,7 @@
     "marks": 4,
     "question": "If $y = \\left(x + \\sqrt{a^{2} + x^{2}}\\right)^{m}$, prove that $(a^{2} + x^{2})\\frac{d^{2}y}{dx^{2}} + x\\frac{dy}{dx} - m^{2}y = 0$.\n(Analysis)",
     "answer": "$\\frac{dy}{dx} = \\frac{my}{\\sqrt{a^{2}+x^{2}}} \\Rightarrow \\sqrt{a^{2}+x^{2}}\\frac{dy}{dx} = my$.\nSquaring both sides: $(a^{2}+x^{2})\\left(\\frac{dy}{dx}\\right)^{2} = m^{2}y^{2}$.\nDifferentiating w.r.t. $x$ and dividing by $2\\frac{dy}{dx}$:\n$(a^{2}+x^{2})\\frac{d^{2}y}{dx^{2}} + x\\frac{dy}{dx} - m^{2}y = 0$. Hence proved.",
-    "difficulty": 3
+    "difficulty": 2
   },
   {
     "id": "m_sqp2025_10_i",
@@ -8406,7 +8406,7 @@
     "marks": 6,
     "question": "Solve the differential equation:\n$$(x\\,dy - y\\,dx)y\\sin\\left(\\frac{y}{x}\\right) = (y\\,dx + x\\,dy)x\\cos\\left(\\frac{y}{x}\\right)$$\nFind the particular solution satisfying the condition that $y = \\pi$ when $x = 1$.\n(Application)",
     "answer": "Dividing by $x^{2}y\\cos(y/x)$: $\\tan\\left(\\frac{y}{x}\\right) d\\left(\\frac{y}{x}\\right) = \\frac{d(xy)}{xy}$.\nIntegrating: $\\log\\left|\\sec\\left(\\frac{y}{x}\\right)\\right| = \\log(xy) + \\log c \\Rightarrow \\sec\\left(\\frac{y}{x}\\right) = c(xy)$.\nAt $x = 1, y = \\pi$: $c = -\\frac{1}{\\pi}$.\nParticular solution: $\\sec\\left(\\frac{y}{x}\\right) = -\\frac{1}{\\pi}(xy)$.",
-    "difficulty": 2
+    "difficulty": 3
   },
   {
     "id": "m_sqp2025_12_ii",
@@ -8494,7 +8494,7 @@
     "marks": 1,
     "question": "Consider the following statements and choose the correct option:\nStatement 1: If $\\vec{a}$ and $\\vec{b}$ represent two adjacent sides of a parallelogram then the diagonals are represented by $\\vec{a}+\\vec{b}$ and $\\vec{a}-\\vec{b}$.\nStatement 2: If $\\vec{a}$ and $\\vec{b}$ represent two diagonals of a parallelogram then the adjacent sides are represented by $2(\\vec{a}+\\vec{b})$ and $2(\\vec{a}-\\vec{b})$.\nWhich of the following is correct?\n(a) Only Statement 1\n(b) Only Statement 2\n(c) Both Statements 1 and 2\n(d) Neither Statement 1 nor Statement 2\n(Recall)",
     "answer": "(a) Only Statement 1",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_sqp2025_15_ii",
@@ -8616,7 +8616,7 @@
     "marks": 4,
     "question": "Show that the line whose vector equation is $\\vec{r} = (2\\hat{i} - 2\\hat{j} + 3\\hat{k}) + \\lambda(\\hat{i} - \\hat{j} + 4\\hat{k})$ is parallel to the plane whose vector equation is $\\vec{r}\\cdot(\\hat{i} + 5\\hat{j} + \\hat{k}) = 5$. Also find the distance between them.\n(Application)",
     "answer": "Dot product of direction vector and normal vector: $(\\hat{i} - \\hat{j} + 4\\hat{k})\\cdot(\\hat{i} + 5\\hat{j} + \\hat{k}) = 1 - 5 + 4 = 0$. Hence the line is parallel to the plane.\nDistance $= \\frac{|(2\\hat{i}-2\\hat{j}+3\\hat{k})\\cdot(\\hat{i}+5\\hat{j}+\\hat{k}) - 5|}{\\sqrt{1+25+1}} = \\frac{10}{\\sqrt{27}} = \\frac{10}{3\\sqrt{3}}$ units.",
-    "difficulty": 3
+    "difficulty": 2
   },
   {
     "id": "m_sqp2025_17_ii",
@@ -8651,7 +8651,7 @@
     "marks": 4,
     "question": "(i) Sketch the region enclosed by the curve $y = x|x|$ and the ordinates $x = -1$ and $x = 1$.\n(ii) Evaluate: $\\int_{0}^{1} x^{2}\\,dx$.\n(iii) Hence find the area bounded by the curve $y = x|x|$ and the ordinates $x = -1$ and $x = 1$.\n(Application)",
     "answer": "(i) $y = \\begin{cases}-x^{2}, & x < 0 \\\\ x^{2}, & x \\ge 0\\end{cases}$.\n(ii) $\\int_{0}^{1} x^{2}\\,dx = \\left[\\frac{x^{3}}{3}\\right]_{0}^{1} = \\frac{1}{3}$.\n(iii) Area $= 2\\int_{0}^{1} x^{2}\\,dx = \\frac{2}{3}$ sq. units.",
-    "difficulty": 3
+    "difficulty": 1
   },
   {
     "id": "m_sqp2025_22",
@@ -8738,7 +8738,7 @@
     "marks": 1,
     "question": "For what value of $n$ is the given differential equation homogeneous?\n$$\\frac{dy}{dx} = \\frac{x^{3} - y^{3}}{x^{n}y + xy^{n}}$$\n(a) $1$\n(b) $3$\n(c) $0$\n(d) $2$",
     "answer": "(d) $2$",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_sqp2024_1_v",
@@ -8867,7 +8867,7 @@
     "question": "The function $f: X \\to Y$ shown in the arrow diagram (where $X = \\{a, b, c, d, e\\}$, $Y = \\{p, q, r, s\\}$, with $a \\to q$, $b \\to s$, $c \\to p$, $d \\to r$, $e \\to q$) is not invertible. State the reason.",
     "answer": "$f$ is not one-one (many-one) since $f(a) = f(e) = q$; hence it is not bijective/invertible.",
     "svg": "<svg viewBox=\"0 0 280 180\" width=\"260\" height=\"167\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"11\">\n  <ellipse cx=\"75\" cy=\"90\" rx=\"38\" ry=\"72\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/>\n  <ellipse cx=\"205\" cy=\"90\" rx=\"38\" ry=\"62\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/>\n  <text x=\"70\" y=\"14\" fill=\"currentColor\" font-weight=\"700\">X</text>\n  <text x=\"200\" y=\"22\" fill=\"currentColor\" font-weight=\"700\">Y</text>\n  <text x=\"68\" y=\"42\" fill=\"currentColor\">a</text><text x=\"68\" y=\"68\" fill=\"currentColor\">b</text>\n  <text x=\"68\" y=\"94\" fill=\"currentColor\">c</text><text x=\"68\" y=\"120\" fill=\"currentColor\">d</text>\n  <text x=\"68\" y=\"146\" fill=\"currentColor\">e</text>\n  <text x=\"202\" y=\"54\" fill=\"currentColor\">p</text><text x=\"202\" y=\"80\" fill=\"currentColor\">q</text>\n  <text x=\"202\" y=\"106\" fill=\"currentColor\">r</text><text x=\"202\" y=\"132\" fill=\"currentColor\">s</text>\n  <line x1=\"82\" y1=\"39\" x2=\"194\" y2=\"77\" stroke=\"#3b82f6\" stroke-width=\"1.5\"/>\n  <line x1=\"82\" y1=\"65\" x2=\"194\" y2=\"51\" stroke=\"#3b82f6\" stroke-width=\"1.5\"/>\n  <line x1=\"82\" y1=\"91\" x2=\"194\" y2=\"77\" stroke=\"#3b82f6\" stroke-width=\"1.5\"/>\n  <line x1=\"82\" y1=\"117\" x2=\"194\" y2=\"103\" stroke=\"#3b82f6\" stroke-width=\"1.5\"/>\n  <line x1=\"82\" y1=\"143\" x2=\"194\" y2=\"129\" stroke=\"#3b82f6\" stroke-width=\"1.5\"/>\n</svg>",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_sqp2024_1_xii",
@@ -8918,7 +8918,7 @@
     "marks": 1,
     "question": "A company has estimated that the probabilities of success for three products introduced in the market are $\\frac{1}{3}$, $\\frac{2}{5}$ and $\\frac{2}{3}$ respectively. Assuming independence, find the probability that at least one product is successful.",
     "answer": "$\\frac{13}{15}$",
-    "difficulty": 1
+    "difficulty": 2
   },
   {
     "id": "m_sqp2024_1_xv",
@@ -8971,7 +8971,7 @@
     "marks": 2,
     "question": "If $f(x) = x^{3} - 48x$, find the interval where $f: \\mathbb{R} \\to \\mathbb{R}$ is decreasing.",
     "answer": "$(-4, 4)$",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_sqp2024_3",
@@ -8988,7 +8988,7 @@
     "marks": 2,
     "question": "Evaluate: $\\int_{-\\pi/2}^{\\pi/2} |\\sin x|\\,dx$.",
     "answer": "$2$",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_sqp2024_4",
@@ -9005,7 +9005,7 @@
     "marks": 2,
     "question": "Find the point on the curve $y = x^{2} + 2x - 1$, where the tangent is parallel to the $x$-axis.",
     "answer": "$(-1, -2)$",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_sqp2024_5_i",
@@ -9022,7 +9022,7 @@
     "marks": 2,
     "question": "Evaluate: $\\int \\left(\\frac{5 - 3x^{2}}{6 - x^{3} + 5x}\\right)\\,dx$.",
     "answer": "$\\log|6 - x^{3} + 5x| + C$",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_sqp2024_5_ii",
@@ -9039,7 +9039,7 @@
     "marks": 2,
     "question": "Evaluate: $\\int x e^{x}\\,dx$.",
     "answer": "$e^{x}(x - 1) + C$",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_sqp2024_6",
@@ -9056,7 +9056,7 @@
     "marks": 2,
     "question": "Find the domain of the function $\\cos^{-1} x + \\sin x$.",
     "answer": "$[-1, 1]$",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_sqp2024_7",
@@ -9073,7 +9073,7 @@
     "marks": 4,
     "question": "Prove that $\\cos\\left[\\tan^{-1}\\{\\cot(\\sin^{-1} x)\\}\\right] = x$.",
     "answer": "Proof: Let $\\sin^{-1}x = \\theta \\Rightarrow \\cot\\theta = \\frac{\\sqrt{1-x^{2}}}{x}$; then $\\tan^{-1}(\\cot\\theta) = \\frac{\\pi}{2} - \\theta$, so $\\cos\\left(\\frac{\\pi}{2} - \\theta\\right) = \\sin\\theta = x$.",
-    "difficulty": 3
+    "difficulty": 2
   },
   {
     "id": "m_sqp2024_8",
@@ -9126,7 +9126,7 @@
     "marks": 4,
     "question": "If $x = a\\left(\\frac{1 - t^{2}}{1 + t^{2}}\\right)$ and $y = \\frac{2at}{1 + t^{2}}$, prove that $\\frac{dy}{dx} = -\\frac{x}{y}$. Hence, prove that $\\frac{d^{2}y}{dx^{2}} = -\\left(\\frac{x^{2} + y^{2}}{y^{3}}\\right)$.",
     "answer": "Proof: $x^{2} + y^{2} = a^{2} \\Rightarrow 2x + 2y\\frac{dy}{dx} = 0 \\Rightarrow \\frac{dy}{dx} = -\\frac{x}{y}$; differentiate again to get $\\frac{d^{2}y}{dx^{2}} = -\\frac{y - x(-x/y)}{y^{2}} = -\\frac{x^{2}+y^{2}}{y^{3}}$.",
-    "difficulty": 3
+    "difficulty": 2
   },
   {
     "id": "m_sqp2024_10_i",
@@ -9217,7 +9217,7 @@
     "marks": 6,
     "question": "Evaluate: $\\int \\frac{x^{2}}{x^{4} + 1}\\,dx$.",
     "answer": "$\\frac{1}{4\\sqrt{2}}\\log\\left|\\frac{x^{2} - \\sqrt{2}x + 1}{x^{2} + \\sqrt{2}x + 1}\\right| + \\frac{1}{2\\sqrt{2}}\\tan^{-1}\\left(\\frac{x^{2}-1}{\\sqrt{2}x}\\right) + C$",
-    "difficulty": 2
+    "difficulty": 3
   },
   {
     "id": "m_sqp2024_13_i",
@@ -9632,7 +9632,7 @@
     "source": "cfq",
     "year": 2024,
     "paper": "ISC CFQ 2024",
-    "difficulty": 1
+    "difficulty": 2
   },
   {
     "id": "m_cfq2024_9",
@@ -9722,7 +9722,7 @@
     "source": "cfq",
     "year": 2024,
     "paper": "ISC CFQ 2024",
-    "difficulty": 1
+    "difficulty": 2
   },
   {
     "id": "m_cfq2024_14",
@@ -9815,7 +9815,7 @@
     "source": "cfq",
     "year": 2024,
     "paper": "ISC CFQ 2024",
-    "difficulty": 1
+    "difficulty": 2
   },
   {
     "id": "m_cfq2024_22",
@@ -9834,7 +9834,7 @@
     "year": 2024,
     "paper": "ISC CFQ 2024",
     "svg": "<svg viewBox=\"0 0 300 185\" width=\"280\" height=\"173\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"11\">\n  <line x1=\"20\" y1=\"125\" x2=\"280\" y2=\"125\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <line x1=\"150\" y1=\"170\" x2=\"150\" y2=\"15\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <!-- Corner at x=-1, jump at x=0, corner at x=1 -->\n  <polyline points=\"45,45 100,100 150,50\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <circle cx=\"150\" cy=\"50\" r=\"3.5\" fill=\"var(--surface,#1b1e23)\" stroke=\"#3b82f6\" stroke-width=\"2\"/>\n  <polyline points=\"150,95 200,125 255,40\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <circle cx=\"150\" cy=\"95\" r=\"3.5\" fill=\"#3b82f6\"/>\n  <text x=\"91\" y=\"140\" fill=\"currentColor\">-1</text>\n  <text x=\"139\" y=\"140\" fill=\"currentColor\">0</text>\n  <text x=\"197\" y=\"140\" fill=\"currentColor\">1</text>\n</svg>",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_cfq2024_23",
@@ -9870,7 +9870,7 @@
     "source": "cfq",
     "year": 2024,
     "paper": "ISC CFQ 2024",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_cfq2024_26",
@@ -9888,7 +9888,7 @@
     "source": "cfq",
     "year": 2024,
     "paper": "ISC CFQ 2024",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_cfq2024_27",
@@ -9960,7 +9960,7 @@
     "source": "cfq",
     "year": 2024,
     "paper": "ISC CFQ 2024",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_cfq2024_31",
@@ -10124,7 +10124,7 @@
     "source": "cfq",
     "year": 2024,
     "paper": "ISC CFQ 2024",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_cfq2024_42",
@@ -10178,7 +10178,7 @@
     "source": "cfq",
     "year": 2024,
     "paper": "ISC CFQ 2024",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_cfq2024_45",
@@ -10197,7 +10197,7 @@
     "year": 2024,
     "paper": "ISC CFQ 2024",
     "svg": "<svg viewBox=\"0 0 280 180\" width=\"260\" height=\"167\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"11\">\n  <line x1=\"20\" y1=\"55\" x2=\"260\" y2=\"55\" stroke=\"currentColor\" stroke-width=\"1.4\"/>\n  <line x1=\"65\" y1=\"165\" x2=\"65\" y2=\"18\" stroke=\"currentColor\" stroke-width=\"1.4\"/>\n  <polyline points=\"35,155 145,55 255,155\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <circle cx=\"145\" cy=\"55\" r=\"3\" fill=\"#3b82f6\"/>\n  <text x=\"132\" y=\"45\" fill=\"currentColor\">(3, 0)</text>\n  <text x=\"195\" y=\"95\" fill=\"currentColor\" font-style=\"italic\">y = -2|x-3|</text>\n</svg>",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_cfq2024_46",
@@ -10397,7 +10397,7 @@
     "source": "cfq",
     "year": 2024,
     "paper": "ISC CFQ 2024",
-    "difficulty": 1
+    "difficulty": 2
   },
   {
     "id": "m_cfq2024_58",
@@ -10451,7 +10451,7 @@
     "source": "cfq",
     "year": 2024,
     "paper": "ISC CFQ 2024",
-    "difficulty": 1
+    "difficulty": 2
   },
   {
     "id": "m_cfq2024_61",
@@ -10524,7 +10524,7 @@
     "source": "cfq",
     "year": 2024,
     "paper": "ISC CFQ 2024",
-    "difficulty": 1
+    "difficulty": 2
   },
   {
     "id": "m_cfq2024_65",
@@ -10690,7 +10690,7 @@
     "source": "cfq",
     "year": 2024,
     "paper": "ISC CFQ 2024",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_cfq2024_79",
@@ -10708,7 +10708,7 @@
     "source": "cfq",
     "year": 2024,
     "paper": "ISC CFQ 2024",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_cfq2024_80",
@@ -10891,7 +10891,7 @@
     "source": "cfq",
     "year": 2024,
     "paper": "ISC CFQ 2024",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_cfq2024_93",
@@ -10927,7 +10927,7 @@
     "source": "cfq",
     "year": 2024,
     "paper": "ISC CFQ 2024",
-    "difficulty": 3
+    "difficulty": 2
   },
   {
     "id": "m_cfq2024_95",
@@ -11129,7 +11129,7 @@
     "source": "cfq",
     "year": 2024,
     "paper": "ISC CFQ 2024",
-    "difficulty": 2
+    "difficulty": 3
   },
   {
     "id": "m_cfq2024_106",
@@ -11147,7 +11147,7 @@
     "source": "cfq",
     "year": 2024,
     "paper": "ISC CFQ 2024",
-    "difficulty": 2
+    "difficulty": 3
   },
   {
     "id": "m_cfq2024_107",
@@ -11275,7 +11275,7 @@
     "source": "cfq",
     "year": 2024,
     "paper": "ISC CFQ 2024",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_cfq2024_114",
@@ -11513,7 +11513,7 @@
     "source": "cfq",
     "year": 2024,
     "paper": "ISC CFQ 2024",
-    "difficulty": 2
+    "difficulty": 3
   },
   {
     "id": "m_cfq2024_130",
@@ -11532,7 +11532,7 @@
     "source": "cfq",
     "year": 2024,
     "paper": "ISC CFQ 2024",
-    "difficulty": 2
+    "difficulty": 3
   },
   {
     "id": "m_cfq2024_131",
@@ -11590,7 +11590,7 @@
     "source": "cfq",
     "year": 2024,
     "paper": "ISC CFQ 2024",
-    "difficulty": 2
+    "difficulty": 3
   },
   {
     "id": "m_cfq2024_134",
@@ -11608,7 +11608,7 @@
     "source": "cfq",
     "year": 2024,
     "paper": "ISC CFQ 2024",
-    "difficulty": 2
+    "difficulty": 3
   },
   {
     "id": "m_pyq2026ie_1_i",
@@ -11660,7 +11660,7 @@
     "year": 2026,
     "paper": "ISC 2026 Improvement",
     "answer": "(b) Both Assertion and Reason are true but Reason is not the correct explanation for Assertion.",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_pyq2026ie_1_iv",
@@ -11802,7 +11802,7 @@
     "year": 2026,
     "paper": "ISC 2026 Improvement",
     "answer": "(a) Both Assertion and Reason are true and Reason is the correct explanation for Assertion.",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_pyq2026ie_1_xii",
@@ -11889,7 +11889,7 @@
     "year": 2026,
     "paper": "ISC 2026 Improvement",
     "answer": "Proof: $f(x_{1})=f(x_{2}) \\Rightarrow x_{1}-5=x_{2}-5 \\Rightarrow x_{1}=x_{2}$ (one-one); for any $y \\in \\mathbb{Z}$, $x = y + 5 \\in \\mathbb{Z}$ gives $f(x)=y$ (onto). Hence bijective.",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_pyq2026ie_2_ii",
@@ -11975,7 +11975,7 @@
     "year": 2026,
     "paper": "ISC 2026 Improvement",
     "answer": "Proof: $\\frac{dy}{dx} = -8x + 2 \\ge 0$ for all $x \\le \\frac{1}{4}$; hence $y$ is increasing on $\\left(-\\infty, \\frac{1}{4}\\right]$.",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_pyq2026ie_6",
@@ -12009,7 +12009,7 @@
     "year": 2026,
     "paper": "ISC 2026 Improvement",
     "answer": "(a) Proof via $\\tan^{-1}\\left(\\frac{5x}{1-6x^{2}}\\right) = \\frac{\\pi}{4} \\Rightarrow 6x^{2}+5x-1=0$; (b) $x = \\frac{1}{6}$ ($x=-1$ rejected)",
-    "difficulty": 3
+    "difficulty": 2
   },
   {
     "id": "m_pyq2026ie_7_ii",
@@ -12077,7 +12077,7 @@
     "year": 2026,
     "paper": "ISC 2026 Improvement",
     "answer": "Proof: $y_{1} = 1 + \\sec^{2} x$, $y_{2} = 2\\sec^{2} x \\tan x \\Rightarrow \\cos^{2} x\\,y_{2} = 2\\tan x = 2(y - x) \\Rightarrow \\cos^{2} x\\,y_{2} - 2y + 2x = 0$.",
-    "difficulty": 3
+    "difficulty": 2
   },
   {
     "id": "m_pyq2026ie_10",
@@ -12444,7 +12444,7 @@
     "year": 2026,
     "paper": "ISC 2026 Board",
     "answer": "(a) differentiable and continuous at $x = 1$.",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_pyq2026_1_iii",
@@ -12604,7 +12604,7 @@
     "year": 2026,
     "paper": "ISC 2026 Board",
     "answer": "(a) Both Assertion and Reason are true and Reason is the correct explanation for Assertion.",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_pyq2026_1_xii",
@@ -12621,7 +12621,7 @@
     "year": 2026,
     "paper": "ISC 2026 Board",
     "answer": "$\\frac{1}{x(1 - x)}$",
-    "difficulty": 1
+    "difficulty": 2
   },
   {
     "id": "m_pyq2026_1_xiii",
@@ -12706,7 +12706,7 @@
     "year": 2026,
     "paper": "ISC 2026 Board",
     "answer": "$f^{-1}(x) = 7 + (4 - x)^{1/3}$",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_pyq2026_3_ii",
@@ -12723,7 +12723,7 @@
     "year": 2026,
     "paper": "ISC 2026 Board",
     "answer": "$\\left[\\frac{1}{5}, 1\\right]$",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_pyq2026_4",
@@ -12740,7 +12740,7 @@
     "year": 2026,
     "paper": "ISC 2026 Board",
     "answer": "$\\tan^{-1}(e^{x}) + C$",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_pyq2026_5",
@@ -12757,7 +12757,7 @@
     "year": 2026,
     "paper": "ISC 2026 Board",
     "answer": "Proof: $P(A) = \\frac{1}{2}$, $P(B) = \\frac{1}{2}$, $P(A \\cap B) = P(\\{5\\}) = \\frac{1}{6} \\ne \\frac{1}{4} = P(A)P(B)$; hence $A$ and $B$ are not independent.",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_pyq2026_6_i",
@@ -12826,7 +12826,7 @@
     "year": 2026,
     "paper": "ISC 2026 Board",
     "answer": "Proof: Put $x^{2} = \\cos 2\\theta$ to get $\\tan^{-1}\\left(\\frac{\\cos\\theta - \\sin\\theta}{\\cos\\theta + \\sin\\theta}\\right) = \\frac{\\pi}{4} - \\theta = \\alpha \\Rightarrow 2\\alpha = \\frac{\\pi}{2} - 2\\theta \\Rightarrow \\sin 2\\alpha = \\cos 2\\theta = x^{2}$.",
-    "difficulty": 3
+    "difficulty": 2
   },
   {
     "id": "m_pyq2026_8_ii",
@@ -12843,7 +12843,7 @@
     "year": 2026,
     "paper": "ISC 2026 Board",
     "answer": "$x = 1$",
-    "difficulty": 3
+    "difficulty": 2
   },
   {
     "id": "m_pyq2026_9",
@@ -12860,7 +12860,7 @@
     "year": 2026,
     "paper": "ISC 2026 Board",
     "answer": "Proof: $y = -x^{3}\\log x \\Rightarrow y_{1} = -3x^{2}\\log x - x^{2}$, $y_{2} = -6x\\log x - 5x$; substitute to get $xy_{2} - 2y_{1} + 3x^{2} = 0$.",
-    "difficulty": 3
+    "difficulty": 2
   },
   {
     "id": "m_pyq2026_10_i",
@@ -12950,7 +12950,7 @@
     "year": 2026,
     "paper": "ISC 2026 Board",
     "answer": "$\\frac{\\pi}{3\\sqrt{3}} - \\frac{\\log 3}{\\dots}$ — standard King's rule result: $\\frac{1}{2}\\int_{0}^{\\pi/2} \\frac{dx}{1+\\sin x\\cos x} = \\frac{\\pi}{3\\sqrt{3}}$",
-    "difficulty": 2
+    "difficulty": 3
   },
   {
     "id": "m_pyq2026_13",
@@ -13003,7 +13003,7 @@
     "year": 2026,
     "paper": "ISC 2026 Board",
     "answer": "$x = \\sin^{-1} y - 1 + e^{-\\sin^{-1} y}$",
-    "difficulty": 2
+    "difficulty": 3
   },
   {
     "id": "m_pyq2026_15_i",
@@ -13249,7 +13249,7 @@
     "paper": "ISC 2025 Improvement",
     "answer": "(a) Both Assertion and Reason are true and Reason is the correct explanation of Assertion.",
     "svg": "<svg viewBox=\"0 0 260 175\" width=\"240\" height=\"162\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"11\">\n  <line x1=\"25\" y1=\"140\" x2=\"235\" y2=\"140\" stroke=\"currentColor\" stroke-width=\"1.4\"/>\n  <line x1=\"45\" y1=\"160\" x2=\"45\" y2=\"18\" stroke=\"currentColor\" stroke-width=\"1.4\"/>\n  <line x1=\"35\" y1=\"35\" x2=\"185\" y2=\"158\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <text x=\"112\" y=\"75\" fill=\"currentColor\" font-style=\"italic\">f'(x)</text>\n  <text x=\"32\" y=\"153\" fill=\"currentColor\">O</text>\n  <text x=\"228\" y=\"154\" fill=\"currentColor\">X</text>\n  <text x=\"32\" y=\"25\" fill=\"currentColor\">Y</text>\n</svg>",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_pyq2025ie_1_iv",
@@ -13284,7 +13284,7 @@
     "year": 2025,
     "paper": "ISC 2025 Improvement",
     "answer": "(b) Both Assertion and Reason are true but Reason is not the correct explanation of Assertion.",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_pyq2025ie_1_vi",
@@ -13318,7 +13318,7 @@
     "year": 2025,
     "paper": "ISC 2025 Improvement",
     "answer": "(a) Statement 1 is true and Statement 2 is false.",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_pyq2025ie_1_viii",
@@ -13371,7 +13371,7 @@
     "paper": "ISC 2025 Improvement",
     "answer": "(a) Statement 1 is true and Statement 2 is false.",
     "svg": "<svg viewBox=\"0 0 260 180\" width=\"240\" height=\"166\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"11\">\n  <line x1=\"20\" y1=\"90\" x2=\"240\" y2=\"90\" stroke=\"currentColor\" stroke-width=\"1.4\"/>\n  <line x1=\"130\" y1=\"165\" x2=\"130\" y2=\"15\" stroke=\"currentColor\" stroke-width=\"1.4\"/>\n  <path d=\"M 140,22 Q 146,78 230,82\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <path d=\"M 120,158 Q 114,102 30,98\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <text x=\"230\" y=\"104\" fill=\"currentColor\">X</text>\n  <text x=\"136\" y=\"24\" fill=\"currentColor\">Y</text>\n</svg>",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_pyq2025ie_1_xi",
@@ -13593,7 +13593,7 @@
     "year": 2025,
     "paper": "ISC 2025 Improvement",
     "answer": "Proof: Apply $C_{2} \\to C_{2} - C_{1}$, $C_{3} \\to C_{3} - C_{1}$, factor $(b-a)(c-a)$, and expand to get $(a-b)(b-c)(c-a)(a+b+c)$.",
-    "difficulty": 3
+    "difficulty": 2
   },
   {
     "id": "m_pyq2025ie_8_i",
@@ -13610,7 +13610,7 @@
     "year": 2025,
     "paper": "ISC 2025 Improvement",
     "answer": "Proof: $y = \\sin(p\\sin^{-1}x) \\Rightarrow \\sqrt{1-x^{2}}y_{1} = p\\cos(p\\sin^{-1}x)$; square and differentiate again to get $(1-x^{2})y_{2} - xy_{1} + p^{2}y = 0$.",
-    "difficulty": 3
+    "difficulty": 2
   },
   {
     "id": "m_pyq2025ie_8_ii",
@@ -13699,7 +13699,7 @@
     "year": 2025,
     "paper": "ISC 2025 Improvement",
     "answer": "$2\\pi^{2}$",
-    "difficulty": 2
+    "difficulty": 3
   },
   {
     "id": "m_pyq2025ie_11_ii",
@@ -13716,7 +13716,7 @@
     "year": 2025,
     "paper": "ISC 2025 Improvement",
     "answer": "$\\frac{1}{3}\\log|x+1| - \\frac{1}{6}\\log(x^{2}-x+1) + \\frac{1}{\\sqrt{3}}\\tan^{-1}\\left(\\frac{2x-1}{\\sqrt{3}}\\right) + C$",
-    "difficulty": 2
+    "difficulty": 3
   },
   {
     "id": "m_pyq2025ie_12_i",
@@ -13733,7 +13733,7 @@
     "year": 2025,
     "paper": "ISC 2025 Improvement",
     "answer": "$y = x(x-1)\\log|x|$ (or with $x=0$: trivial/general form $\\frac{y}{x-1} = \\frac{x^{2}}{2} + C$)",
-    "difficulty": 2
+    "difficulty": 3
   },
   {
     "id": "m_pyq2025ie_12_ii",
@@ -13750,7 +13750,7 @@
     "year": 2025,
     "paper": "ISC 2025 Improvement",
     "answer": "$\\tan^{-1}\\left(\\frac{y}{x}\\right) + \\frac{1}{2}\\log(x^{2}+y^{2}) = \\frac{\\pi}{4} + \\frac{1}{2}\\log 2$",
-    "difficulty": 2
+    "difficulty": 3
   },
   {
     "id": "m_pyq2025ie_13",
@@ -13965,7 +13965,7 @@
     "year": 2025,
     "paper": "ISC 2025 Board",
     "answer": "(d) $y^{2}\\,dx + (x^{2} - xy - y^{2})\\,dy = 0$",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_pyq2025_1_iii",
@@ -13984,7 +13984,7 @@
     "paper": "ISC 2025 Board",
     "answer": "(b) Statement 2 is true and Statement 1 is false.",
     "svg": "<svg viewBox=\"0 0 300 180\" width=\"280\" height=\"168\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"11\">\n  <line x1=\"20\" y1=\"145\" x2=\"280\" y2=\"145\" stroke=\"currentColor\" stroke-width=\"1.4\"/>\n  <line x1=\"75\" y1=\"165\" x2=\"75\" y2=\"20\" stroke=\"currentColor\" stroke-width=\"1.4\"/>\n  <line x1=\"20\" y1=\"65\" x2=\"75\" y2=\"65\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <path d=\"M 75,65 Q 115,145 155,65\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <line x1=\"155\" y1=\"65\" x2=\"240\" y2=\"65\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <line x1=\"240\" y1=\"58\" x2=\"240\" y2=\"72\" stroke=\"#3b82f6\" stroke-width=\"2\"/>\n  <line x1=\"155\" y1=\"65\" x2=\"155\" y2=\"145\" stroke=\"currentColor\" stroke-dasharray=\"4 3\" stroke-width=\"1\"/>\n  <text x=\"64\" y=\"61\" fill=\"currentColor\">1</text>\n  <text x=\"64\" y=\"160\" fill=\"currentColor\">0</text>\n  <text x=\"108\" y=\"162\" fill=\"currentColor\">1/2</text>\n  <text x=\"152\" y=\"160\" fill=\"currentColor\">1</text>\n  <text x=\"236\" y=\"160\" fill=\"currentColor\">2</text>\n</svg>",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_pyq2025_1_iv",
@@ -14019,7 +14019,7 @@
     "year": 2025,
     "paper": "ISC 2025 Board",
     "answer": "(c) Assertion is true and Reason is false.",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_pyq2025_1_vi",
@@ -14089,7 +14089,7 @@
     "year": 2025,
     "paper": "ISC 2025 Board",
     "answer": "(b) Both Assertion and Reason are true but Reason is not the correct explanation for Assertion.",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_pyq2025_1_x",
@@ -14124,7 +14124,7 @@
     "year": 2025,
     "paper": "ISC 2025 Board",
     "answer": "(c) Both the statements are true.",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_pyq2025_1_xii",
@@ -14141,7 +14141,7 @@
     "year": 2025,
     "paper": "ISC 2025 Board",
     "answer": "$R = \\{(1, 1), (2, 2), (3, 3)\\}$",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_pyq2025_1_xiii",
@@ -14209,7 +14209,7 @@
     "year": 2025,
     "paper": "ISC 2025 Board",
     "answer": "$\\left(\\frac{3}{2}, -\\frac{17}{2}\\right)$",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_pyq2025_3",
@@ -14313,7 +14313,7 @@
     "year": 2025,
     "paper": "ISC 2025 Board",
     "answer": "Proof: Differentiating $\\tan^{-1}x + \\tan^{-1}y = C$ gives $\\frac{dx}{1+x^{2}} + \\frac{dy}{1+y^{2}} = 0 \\Rightarrow (1+x^{2})\\,dy + (1+y^{2})\\,dx = 0$.",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_pyq2025_7",
@@ -14330,7 +14330,7 @@
     "year": 2025,
     "paper": "ISC 2025 Board",
     "answer": "Proof: Apply $C_{2} \\to C_{2} - C_{1}$, $C_{3} \\to C_{3} - C_{1}$, factor $(y-x)(z-x)$, expand to get $(x-y)(y-z)(z-x)(x+y+z) = 0$.",
-    "difficulty": 3
+    "difficulty": 2
   },
   {
     "id": "m_pyq2025_8_i",
@@ -14381,7 +14381,7 @@
     "year": 2025,
     "paper": "ISC 2025 Board",
     "answer": "Proof: $y = e^{a\\tan^{-1}x} \\Rightarrow y_{1} = \\frac{ay}{1+x^{2}} \\Rightarrow (1+x^{2})y_{1} = ay$; differentiate again to get $(1+x^{2})y_{2} + (2x-a)y_{1} = 0$.",
-    "difficulty": 3
+    "difficulty": 2
   },
   {
     "id": "m_pyq2025_9_ii",
@@ -14453,7 +14453,7 @@
     "year": 2025,
     "paper": "ISC 2025 Board",
     "answer": "$\\frac{1}{2}\\log|x-1| - \\frac{1}{2(x-1)} - \\frac{1}{4}\\log(x^{2}+1) + C$",
-    "difficulty": 2
+    "difficulty": 3
   },
   {
     "id": "m_pyq2025_12_i",
@@ -14487,7 +14487,7 @@
     "year": 2025,
     "paper": "ISC 2025 Board",
     "answer": "$y^{2} = x^{2}\\log\\left(\\frac{e}{x}\\right)$ (or $x^{2}\\log x + y^{2} = x^{2}$)",
-    "difficulty": 2
+    "difficulty": 3
   },
   {
     "id": "m_pyq2025_13",
@@ -14507,7 +14507,7 @@
     "paper": "ISC 2025 Board",
     "answer": "(i) Graph 2; (ii) Domain: $[-1, 1]$, Range: $\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$; (iii) Proof: $\\sin^{-1}\\frac{2}{\\sqrt{5}} = \\cos^{-1}\\frac{1}{\\sqrt{5}}$, and $\\sin^{-1}x + \\cos^{-1}x = \\frac{\\pi}{2}$; (iv) $\\frac{\\pi}{3}$",
     "svg": "<svg viewBox=\"0 0 320 160\" width=\"300\" height=\"150\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"11\">\n  <g transform=\"translate(10,5)\">\n    <line x1=\"15\" y1=\"70\" x2=\"135\" y2=\"70\" stroke=\"currentColor\" stroke-width=\"1.2\"/>\n    <line x1=\"75\" y1=\"125\" x2=\"75\" y2=\"15\" stroke=\"currentColor\" stroke-width=\"1.2\"/>\n    <path d=\"M 35,112 C 55,110 65,90 75,70 C 85,50 95,30 115,28\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n    <circle cx=\"35\" cy=\"112\" r=\"2.5\" fill=\"currentColor\"/><circle cx=\"115\" cy=\"28\" r=\"2.5\" fill=\"currentColor\"/>\n    <text x=\"52\" y=\"144\" fill=\"currentColor\">Graph 1</text>\n  </g>\n  <g transform=\"translate(170,5)\">\n    <line x1=\"15\" y1=\"70\" x2=\"135\" y2=\"70\" stroke=\"currentColor\" stroke-width=\"1.2\"/>\n    <line x1=\"75\" y1=\"125\" x2=\"75\" y2=\"15\" stroke=\"currentColor\" stroke-width=\"1.2\"/>\n    <path d=\"M 35,115 C 36,92 58,82 75,70 C 92,58 114,48 115,25\" fill=\"none\" stroke=\"#10b981\" stroke-width=\"2.2\"/>\n    <circle cx=\"35\" cy=\"115\" r=\"2.5\" fill=\"currentColor\"/><circle cx=\"115\" cy=\"25\" r=\"2.5\" fill=\"currentColor\"/>\n    <text x=\"52\" y=\"144\" fill=\"currentColor\">Graph 2</text>\n  </g>\n</svg>",
-    "difficulty": 3
+    "difficulty": 2
   },
   {
     "id": "m_pyq2025_14",
@@ -14543,7 +14543,7 @@
     "year": 2025,
     "paper": "ISC 2025 Board",
     "answer": "(a) Both Assertion and Reason are true and Reason is the correct explanation for Assertion.",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_pyq2025_15_ii",
@@ -14595,7 +14595,7 @@
     "year": 2025,
     "paper": "ISC 2025 Board",
     "answer": "(a) $\\frac{x-1}{2} = \\frac{y-2}{3} = \\frac{z-3}{4}$; (b) $\\vec{r} = (2\\hat{i}+4\\hat{j}+5\\hat{k}) + \\mu(2\\hat{i}+3\\hat{j}+4\\hat{k})$ (or $\\frac{x-2}{2} = \\frac{y-4}{3} = \\frac{z-5}{4}$)",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_pyq2025_16_i",
@@ -14754,7 +14754,7 @@
     "year": 2024,
     "paper": "ISC 2024 Board",
     "answer": "(c) Statement 1 is true and Statement 2 is false.",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_pyq2024_1_iv",
@@ -14773,7 +14773,7 @@
     "paper": "ISC 2024 Board",
     "answer": "(a) At $x = 0$ and $x = 2$",
     "svg": "<svg viewBox=\"0 0 300 175\" width=\"280\" height=\"163\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui,sans-serif\" font-size=\"11\">\n  <line x1=\"20\" y1=\"95\" x2=\"280\" y2=\"95\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <line x1=\"110\" y1=\"160\" x2=\"110\" y2=\"15\" stroke=\"currentColor\" stroke-width=\"1.3\"/>\n  <path d=\"M 40,65 Q 55,130 110,130\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <circle cx=\"110\" cy=\"130\" r=\"3.5\" fill=\"var(--surface,#1b1e23)\" stroke=\"#3b82f6\" stroke-width=\"2\"/>\n  <path d=\"M 110,95 A 35 35 0 0 0 180,95\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <path d=\"M 180,95 A 35 35 0 0 1 250,95\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\"/>\n  <text x=\"100\" y=\"110\" fill=\"currentColor\">0</text>\n  <text x=\"176\" y=\"112\" fill=\"currentColor\">2</text>\n  <text x=\"247\" y=\"112\" fill=\"currentColor\">4</text>\n</svg>",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_pyq2024_1_v",
@@ -14826,7 +14826,7 @@
     "year": 2024,
     "paper": "ISC 2024 Board",
     "answer": "(a) Both Assertion and Reason are true and Reason is the correct explanation for Assertion.",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_pyq2024_1_viii",
@@ -14981,7 +14981,7 @@
     "year": 2024,
     "paper": "ISC 2024 Board",
     "answer": "$f^{-1}(x) = \\frac{5 - x}{3x}$",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_pyq2024_2_ii",
@@ -14998,7 +14998,7 @@
     "year": 2024,
     "paper": "ISC 2024 Board",
     "answer": "Proof: $f(x_{1})=f(x_{2}) \\Rightarrow x_{1}=x_{2}$ (one-one); for any $y \\in \\mathbb{R}$, $x = \\frac{4y+7}{2} \\in \\mathbb{R}$ gives $f(x)=y$ (onto).",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_pyq2024_3",
@@ -15032,7 +15032,7 @@
     "year": 2024,
     "paper": "ISC 2024 Board",
     "answer": "$k = 12$",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_pyq2024_4_ii",
@@ -15083,7 +15083,7 @@
     "year": 2024,
     "paper": "ISC 2024 Board",
     "answer": "$\\frac{11}{26}$",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_pyq2024_7",
@@ -15100,7 +15100,7 @@
     "year": 2024,
     "paper": "ISC 2024 Board",
     "answer": "Proof: $y_{1} = \\frac{-3\\sin(\\log x)+4\\cos(\\log x)}{x} \\Rightarrow xy_{1} = -3\\sin(\\log x)+4\\cos(\\log x)$; differentiate again to get $x^{2}y_{2} + xy_{1} + y = 0$.",
-    "difficulty": 3
+    "difficulty": 2
   },
   {
     "id": "m_pyq2024_8_i",
@@ -15223,7 +15223,7 @@
     "year": 2024,
     "paper": "ISC 2024 Board",
     "answer": "Width (side of equilateral triangle) $= \\frac{36}{6 + \\sqrt{3}}\\text{ m} \\approx 4.66\\text{ m}$ (or $x = \\frac{12}{6 - \\sqrt{3}}$ depending on sign check: $P=3x+2h=12 \\Rightarrow h=6-\\frac{3}{2}x$, $A=6x-\\frac{6-\\sqrt{3}}{4}x^2 \\Rightarrow x = \\frac{12}{6-\\sqrt{3}} \\approx 2.81\\text{ m}$, $h = \\frac{18-3\\sqrt{3}}{6-\\sqrt{3}} \\approx 1.78\\text{ m}$)",
-    "difficulty": 2
+    "difficulty": 3
   },
   {
     "id": "m_pyq2024_12_ii",
@@ -15258,7 +15258,7 @@
     "year": 2024,
     "paper": "ISC 2024 Board",
     "answer": "$2e^{x/y} + \\log|y| = 2$",
-    "difficulty": 2
+    "difficulty": 3
   },
   {
     "id": "m_pyq2024_13_ii",
@@ -15397,7 +15397,7 @@
     "year": 2024,
     "paper": "ISC 2024 Board",
     "answer": "Proof: $\\vec{a}\\times(\\vec{b}-\\vec{c})=\\vec{0} \\Rightarrow \\vec{b}=\\vec{c}$ or $\\vec{a}\\parallel(\\vec{b}-\\vec{c})$.",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_pyq2024_16_ii",
@@ -15415,7 +15415,7 @@
     "year": 2024,
     "paper": "ISC 2024 Board",
     "answer": "$\\frac{\\pi}{4}$ ($45^{\\circ}$)",
-    "difficulty": 2
+    "difficulty": 1
   },
   {
     "id": "m_pyq2024_17",
