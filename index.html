@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <meta name="theme-color" content="#121417" />
-<meta name="app-version" content="2026.12.29.1" />
+<meta name="app-version" content="2026.12.29.2" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
@@ -1566,7 +1566,154 @@
   }
 
 
+
+  /* === VISUAL OVERHAUL v4 (2026.12.29.2) === */
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  h1, h2, h3, .launcher-hero h1, .brand h1, .bento-title, .rev-mode-title, .stat-value, .chapter-pct, .timer-clock, .chapter-name {
+    font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.025em;
+  }
+  html[data-theme="dark"] .card,
+  html[data-theme="dark"] .q-card,
+  html[data-theme="dark"] .chapter-card,
+  html[data-theme="dark"] .stat-box,
+  html[data-theme="dark"] .rev-mode-card,
+  html[data-theme="dark"] .launcher-dash {
+    background: rgba(255, 255, 255, 0.032);
+    border-color: rgba(255, 255, 255, 0.075);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  html[data-theme="dark"] .subtopic-item,
+  html[data-theme="dark"] .day-card,
+  html[data-theme="dark"] .order-item,
+  html[data-theme="dark"] .rev-topic-btn {
+    background: rgba(255, 255, 255, 0.028);
+    border-color: rgba(255, 255, 255, 0.065);
+  }
+  html[data-theme="light"] .card,
+  html[data-theme="light"] .q-card,
+  html[data-theme="light"] .chapter-card,
+  html[data-theme="light"] .stat-box,
+  html[data-theme="light"] .rev-mode-card,
+  html[data-theme="light"] .launcher-dash {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: rgba(15, 23, 42, 0.08);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  .card:hover, .rev-mode-card:hover, .bento-card:hover {
+    border-color: color-mix(in srgb, var(--user-accent) 55%, transparent);
+  }
+
+  /* Readiness Ring on Launcher */
+  .launcher-ring-wrap {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .ring-box {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+  }
+  .ring-svg {
+    width: 96px;
+    height: 96px;
+    transform: rotate(-90deg);
+  }
+  .ring-bg {
+    fill: none;
+    stroke: var(--surface-2);
+    stroke-width: 8;
+  }
+  .ring-fg {
+    fill: none;
+    stroke: var(--user-accent);
+    stroke-width: 8;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.05;
+  }
+  .ring-days {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .ring-label {
+    font-size: 9.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-subtle);
+    margin-top: 2px;
+  }
+
+  /* Compact single-line question metadata */
+  .q-meta-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.14);
+  }
+  .q-meta-dot { opacity: 0.45; }
+  .q-meta-diff {
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .q-meta-diff.d1 { color: var(--strong); }
+  .q-meta-diff.d2 { color: var(--okay); }
+  .q-meta-diff.d3 { color: var(--weak); }
+
+  /* Zebra-striped, cleaner Accountancy tables */
+  .q-body table {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .q-body th {
+    padding: 7px 10px;
+    font-size: 12px;
+    background: var(--surface-2);
+    border-color: rgba(128, 128, 128, 0.18);
+  }
+  .q-body td {
+    padding: 6px 10px;
+    font-size: 12.5px;
+    border-color: rgba(128, 128, 128, 0.14);
+  }
+  .q-body tr:nth-child(even) td {
+    background: rgba(128, 128, 128, 0.045);
+  }
+
+  /* Daily Revision button badge */
+  .daily-rev-card {
+    border: 1px solid color-mix(in srgb, var(--user-accent) 45%, transparent) !important;
+    background: linear-gradient(135deg, var(--user-accent-soft), rgba(255,255,255,0.02)) !important;
+  }
+
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
@@ -2265,7 +2412,7 @@ const BOARD_DATE = "2027-02-10";
 const MAX_COMBINED_DAILY_HRS = 16.0;
 const SCORE_MAP = { untouched: 0.0, weak: 0.25, okay: 0.65, strong: 1.0 };
 const EFFORT_MULT = { untouched: 1.0, weak: 1.0, okay: 0.5, strong: 0.0 };
-const APP_VERSION = "2026.12.29.1";
+const APP_VERSION = "2026.12.29.2";
 
 /* ==================== STATE ==================== */
 let authMode = "login";
@@ -2655,27 +2802,44 @@ function openLauncher() {
   const savedCnt = (userData.savedQuestions || []).length;
   const dashEl = document.getElementById("launcherDash");
   if (dashEl) {
+    const overallPct = userData.enabledSubjects.reduce((a, s) => a + getSubjectReadiness(s).pct, 0) / Math.max(1, userData.enabledSubjects.length);
+    const circ = 2 * Math.PI * 38;
+    const offset = circ * (1 - Math.max(0, Math.min(100, overallPct)) / 100);
     dashEl.innerHTML = `
-      <div class="launcher-dash-top">
-        <span style="font-size:13px; font-weight:700;">Board Readiness</span>
-        <span class="countdown-pill">${daysLeft} days left</span>
-      </div>
-      ${userData.enabledSubjects.map(s => {
-        const rd = getSubjectReadiness(s);
-        const col = s === "maths" ? "var(--maths-accent)" : "var(--accounts-accent)";
-        return `
-          <div style="margin-bottom:8px;">
-            <div style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:4px;">
-              <strong style="color:${col};">${SUBJECT_META[s].name}</strong>
-              <span class="muted">${rd.pct.toFixed(0)}% · ${rd.marksEq.toFixed(1)}/80m</span>
-            </div>
-            <div class="progress-track"><div class="progress-fill" style="width:${rd.pct}%; background:${col};"></div></div>
+      <div class="launcher-ring-wrap">
+        <div class="ring-box">
+          <svg class="ring-svg" viewBox="0 0 96 96">
+            <circle class="ring-bg" cx="48" cy="48" r="38" />
+            <circle class="ring-fg" cx="48" cy="48" r="38" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" />
+          </svg>
+          <div class="ring-center">
+            <span class="ring-days">${daysLeft}</span>
+            <span class="ring-label">days left</span>
           </div>
-        `;
-      }).join("")}
-      <div class="subtle" style="display:flex; justify-content:space-between; margin-top:6px;">
-        <span>${strongTotal} strong topic${strongTotal === 1 ? "" : "s"}</span>
-        <span>${savedCnt} in Retry Queue</span>
+        </div>
+        <div style="flex:1; min-width:0;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span style="font-size:13px; font-weight:700;">Board Readiness</span>
+            <span class="countdown-pill">${overallPct.toFixed(0)}%</span>
+          </div>
+          ${userData.enabledSubjects.map(s => {
+            const rd = getSubjectReadiness(s);
+            const col = s === "maths" ? "var(--maths-accent)" : "var(--accounts-accent)";
+            return `
+              <div style="margin-bottom:7px;">
+                <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:3px;">
+                  <strong style="color:${col};">${SUBJECT_META[s].short}</strong>
+                  <span class="muted">${rd.pct.toFixed(0)}% · ${rd.marksEq.toFixed(0)}/80m</span>
+                </div>
+                <div class="progress-track" style="height:6px;"><div class="progress-fill" style="width:${rd.pct}%; background:${col};"></div></div>
+              </div>
+            `;
+          }).join("")}
+          <div class="subtle" style="display:flex; justify-content:space-between; margin-top:4px;">
+            <span>${strongTotal} strong</span>
+            <span>${savedCnt} saved</span>
+          </div>
+        </div>
       </div>
     `;
   }
@@ -2745,6 +2909,61 @@ function matchesDiff(q, diffVal) {
   if (diffVal === "all") return true;
   if (q.difficulty === undefined || q.difficulty === null || q.difficulty === "") return false;
   return String(q.difficulty) === String(diffVal);
+}
+
+function buildDailyStrongSet(subj, bank, targetCount = 10) {
+  const strongSet = new Set(getSubtopicsByStatus(subj, "strong").flatMap(g => g.subs.map(s => s.id)));
+  const pool = bank.filter(q => q.subject === subj && qMatchesAnySubtopic(q, strongSet));
+  if (!pool.length) return [];
+  const byCh = {};
+  for (const q of pool) {
+    const cid = q.chapterId || "other";
+    if (!byCh[cid]) byCh[cid] = [];
+    byCh[cid].push(q);
+  }
+  const chIds = shuffleArr(Object.keys(byCh));
+  for (const cid of chIds) byCh[cid] = shuffleArr(byCh[cid]);
+  const picked = [];
+  let round = 0;
+  while (picked.length < targetCount) {
+    let addedInRound = false;
+    for (const cid of chIds) {
+      if (byCh[cid].length > round) {
+        picked.push(byCh[cid][round]);
+        addedInRound = true;
+        if (picked.length >= targetCount) break;
+      }
+    }
+    if (!addedInRound) break;
+    round++;
+  }
+  return shuffleArr(picked);
+}
+
+function autoLogSessionToPractice(subj, chMap) {
+  if (!userData || !chMap) return 0;
+  const st = getSubjState(subj);
+  const today = todayISO();
+  let totalLogged = 0;
+  Object.entries(chMap).forEach(([cid, d]) => {
+    const cnt = Number(d && d.count || 0);
+    if (cnt > 0) {
+      st.sumLogs.unshift({
+        id: "l_" + Date.now() + "_" + Math.random().toString(36).slice(2,6),
+        chapterId: cid, subtopicId: "", count: cnt, date: today, createdAt: Date.now()
+      });
+      totalLogged += cnt;
+    }
+  });
+  return totalLogged;
+}
+
+function diffTextHtml(q) {
+  if (!q || !q.difficulty) return "";
+  const map = { "1": ["Easy", "d1"], "2": ["Medium", "d2"], "3": ["Hard", "d3"] };
+  const info = map[String(q.difficulty)];
+  if (!info) return "";
+  return `<span class="q-meta-diff ${info[1]}">${info[0]}</span>`;
 }
 
 function diffBadgeHtml(q) {
@@ -3374,7 +3593,7 @@ function renderRevision() {
     const savedCount = (userData && Array.isArray(userData.savedQuestions)) ? userData.savedQuestions.length : 0;
     titleEl.textContent = "Revision";
     subEl.textContent = `${bank.length} questions loaded`;
-    countBadge.textContent = "4 Modes";
+    countBadge.textContent = "5 Modes";
 
     const buildHeatmapHtml = (subj) => {
       const chs = SYLLABUSES[subj] || [];
@@ -3403,6 +3622,17 @@ function renderRevision() {
 
     box.innerHTML = `
       <div class="rev-hub-grid">
+        <div class="rev-mode-card daily-rev-card" style="flex-direction:column; align-items:stretch; gap:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div>
+              <div class="rev-mode-title">Daily Revision · 10 Strong Qs</div>
+              <div class="rev-mode-desc">Spread evenly across your Strong chapters so you don't lose mastery.</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            ${userData.enabledSubjects.map(s => `<button class="btn btn-primary btn-sm" style="flex:1;" data-dailyrev="${s}">Start ${SUBJECT_META[s].short}</button>`).join("")}
+          </div>
+        </div>
         <button class="rev-mode-card" id="goRevPyq">
           <div>
             <div class="rev-mode-title">A · Chapter-wise PYQs</div>
@@ -3434,6 +3664,27 @@ function renderRevision() {
       </div>
       ${userData.enabledSubjects.map(s => buildHeatmapHtml(s)).join("")}
     `;
+    box.querySelectorAll("[data-dailyrev]").forEach(btn => {
+      btn.onclick = () => {
+        const subj = btn.dataset.dailyrev;
+        const set = buildDailyStrongSet(subj, bank, 10);
+        if (!set.length) { showToast(`Mark some ${SUBJECT_META[subj].short} topics Strong first`); return; }
+        testState = {
+          cfg: { subject: subj, scope: "daily", chapterId: "", diff: "all" },
+          queue: set,
+          idx: 0,
+          elapsedSec: 0,
+          qElapsedSec: 0,
+          paused: false,
+          showAns: false,
+          results: []
+        };
+        saveTestDraft();
+        revMode = "test_run";
+        startRevTimer();
+        renderRevision();
+      };
+    });
     box.querySelector("#goRevPyq").onclick = () => { revMode = "pyq"; revSelectedSub = null; renderRevision(); };
     box.querySelector("#goRevTest").onclick = () => { revMode = "test_setup"; testCfg.subject = revSubject; renderRevision(); };
     box.querySelector("#goRevMock").onclick = () => { revMode = "mock_setup"; mockCfg.subject = revSubject; renderRevision(); };
@@ -3561,11 +3812,10 @@ function renderRevision() {
         const open = revRevealed.has(q.id);
         return `
           <div class="q-card">
-            <div class="q-meta-row">
-              <span class="badge badge-neutral">${sourceLabel(q.source)}</span>
-              <span class="badge badge-neutral">${escapeHtml(q.paper || "")}${q.qNum ? " · Q" + escapeHtml(q.qNum) : ""}</span>
-              ${q.marks ? `<span class="badge badge-okay">${q.marks}m</span>` : ""}
-              ${diffBadgeHtml(q)}
+            <div class="q-meta-line">
+              <span>${escapeHtml(q.paper || sourceLabel(q.source))}${q.qNum ? " · Q" + escapeHtml(q.qNum) : ""}</span>
+              ${q.marks ? `<span class="q-meta-dot">•</span><span>${q.marks}m</span>` : ""}
+              ${q.difficulty ? `<span class="q-meta-dot">•</span>${diffTextHtml(q)}` : ""}
               <button class="save-q-btn ${isSavedQ(q.id) ? "saved" : ""}" data-saveq="${escapeHtml(q.id)}">${isSavedQ(q.id) ? "★ Saved" : "☆ Save"}</button>
             </div>
             <div class="q-body">${formatQuestionHtml(q.question)}</div>
@@ -3809,11 +4059,10 @@ function renderRevision() {
       </div>
 
       <div class="q-card">
-        <div class="q-meta-row">
-          <span class="badge badge-neutral">${sourceLabel(q.source)}</span>
-          <span class="badge badge-neutral">${escapeHtml(q.paper || "")}${q.qNum ? " · Q" + escapeHtml(q.qNum) : ""}</span>
-          <span class="badge badge-okay">${maxM}m</span>
-          ${diffBadgeHtml(q)}
+        <div class="q-meta-line">
+          <span>${escapeHtml(q.paper || sourceLabel(q.source))}${q.qNum ? " · Q" + escapeHtml(q.qNum) : ""}</span>
+          <span class="q-meta-dot">•</span><span>${maxM}m</span>
+          ${q.difficulty ? `<span class="q-meta-dot">•</span>${diffTextHtml(q)}` : ""}
           <button class="save-q-btn ${isSavedQ(q.id) ? "saved" : ""}" id="testSaveQBtn">${isSavedQ(q.id) ? "★ Saved" : "☆ Save"}</button>
         </div>
         <div class="q-body">${formatQuestionHtml(q.question)}</div>
@@ -3846,12 +4095,15 @@ function renderRevision() {
       testState.idx++;
       testState.qElapsedSec = 0;
       testState.showAns = false;
-      saveTestDraft();
       if (testState.idx >= testState.queue.length) {
+        testState.paused = true;
         stopRevTimer();
         clearTestDraft();
         revMode = "test_summary";
+      } else if (testState.paused) {
+        testState.paused = false;
       }
+      saveTestDraft();
       renderRevision();
     };
 
@@ -3938,6 +4190,13 @@ function renderRevision() {
       targetMin: m * 2.25
     }));
 
+    if (!testState._logged && res.length > 0) {
+      const nLog = autoLogSessionToPractice(subj, chMap);
+      testState._logged = true;
+      updateChapterStatsFromMap(subj, chMap);
+      scheduleSave(true);
+      if (nLog > 0) showToast(`Logged ${nLog} sum${nLog === 1 ? "" : "s"} to Track Syllabus`);
+    }
     const missed = res.filter(r => r.status === "wrong" || r.status === "partial" || r.status === "unattempted");
 
     box.innerHTML = `
@@ -4300,6 +4559,13 @@ function renderRevision() {
       secRows.push({ name: sec.name.split("—")[0].trim(), scored: sScored, max: sMax, pct: spct, key: spct >= 75 ? "strong" : spct >= 45 ? "okay" : "weak" });
     });
 
+    if (!mockState._logged && Object.keys(chMap).length > 0) {
+      const nLog = autoLogSessionToPractice(subj, chMap);
+      mockState._logged = true;
+      updateChapterStatsFromMap(subj, chMap);
+      scheduleSave(true);
+      if (nLog > 0) showToast(`Logged ${nLog} sum${nLog === 1 ? "" : "s"} to Track Syllabus`);
+    }
     const prep = renderPreparedness(scored, maxM, mockState.elapsedSec, 195);
     countBadge.textContent = `${prep.pct.toFixed(0)}%`;
     const chRows = Object.entries(chMap).map(([cid, d]) => {
