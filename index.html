@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <meta name="theme-color" content="#121417" />
-<meta name="app-version" content="2026.12.28.1" />
+<meta name="app-version" content="2026.12.29.1" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
@@ -805,6 +805,7 @@
 
   .q-svg { margin: 12px 0; text-align: center; }
   .q-svg svg { max-width: 100%; height: auto; border-radius: 10px; background: var(--surface-2); padding: 8px; }
+  .q-svg img { max-width: 100%; height: auto; border-radius: 10px; background: #ffffff; padding: 6px; display: block; margin: 0 auto; }
 
 
   /* Revision Hub & Modes */
@@ -1232,6 +1233,15 @@
     text-align: center !important;
     page-break-inside: avoid;
     break-inside: avoid;
+  }
+  #pdfExportTarget .q-svg img {
+    max-width: 100% !important;
+    max-height: 240px !important;
+    width: auto !important;
+    height: auto !important;
+    display: block !important;
+    margin: 0 auto !important;
+    background: #ffffff !important;
   }
   #pdfExportTarget .q-svg svg {
     background: #ffffff !important;
@@ -2255,7 +2265,7 @@ const BOARD_DATE = "2027-02-10";
 const MAX_COMBINED_DAILY_HRS = 16.0;
 const SCORE_MAP = { untouched: 0.0, weak: 0.25, okay: 0.65, strong: 1.0 };
 const EFFORT_MULT = { untouched: 1.0, weak: 1.0, okay: 0.5, strong: 0.0 };
-const APP_VERSION = "2026.12.28.1";
+const APP_VERSION = "2026.12.29.1";
 
 /* ==================== STATE ==================== */
 let authMode = "login";
@@ -2441,6 +2451,14 @@ function formatQuestionHtml(str) {
     if (idx % 2 === 1) return p; // safe structural tag
     return escapeHtml(p).replace(/\n/g, "<br>");
   }).join("");
+}
+
+function renderQuestionMedia(q) {
+  if (!q) return "";
+  if (q.image) {
+    return `<div class="q-svg"><img src="${escapeHtml(q.image)}" alt="Graph for ${escapeHtml(q.qNum || q.id)}" loading="lazy"></div>`;
+  }
+  return q.svg ? `<div class="q-svg">${q.svg}</div>` : "";
 }
 
 function applyPrefs() {
@@ -3175,7 +3193,7 @@ function printMockPaper(state) {
   const renderSlotQ = (q) => {
     if (!q) return `<em>(Question unavailable)</em>`;
     const tag = srcBadgeText(q);
-    return `${tag ? `<div class="pp-src-tag">${escapeHtml(tag)}</div>` : ""}<div>${formatQuestionHtml(q.question)}</div>${q.svg ? `<div class="q-svg">${q.svg}</div>` : ""}`;
+    return `${tag ? `<div class="pp-src-tag">${escapeHtml(tag)}</div>` : ""}<div>${formatQuestionHtml(q.question)}</div>${renderQuestionMedia(q)}`;
   };
 
   const renderSlotAns = (q) => {
@@ -3485,7 +3503,7 @@ function renderRevision() {
               <button class="save-q-btn saved" data-unsaveq="${escapeHtml(q.id)}">★ Saved</button>
             </div>
             <div class="q-body">${formatQuestionHtml(q.question)}</div>
-            ${q.svg ? `<div class="q-svg">${q.svg}</div>` : ""}
+            ${renderQuestionMedia(q)}
             ${q.answer ? `
               <div style="margin-top:11px;">
                 <button class="btn btn-secondary btn-sm" data-rqans="${escapeHtml(q.id)}">${open ? "Hide Answer" : "Show Answer"}</button>
@@ -3551,7 +3569,7 @@ function renderRevision() {
               <button class="save-q-btn ${isSavedQ(q.id) ? "saved" : ""}" data-saveq="${escapeHtml(q.id)}">${isSavedQ(q.id) ? "★ Saved" : "☆ Save"}</button>
             </div>
             <div class="q-body">${formatQuestionHtml(q.question)}</div>
-            ${q.svg ? `<div class="q-svg">${q.svg}</div>` : ""}
+            ${renderQuestionMedia(q)}
             ${q.answer ? `
               <div style="margin-top:11px;">
                 <button class="btn btn-secondary btn-sm" data-ans="${escapeHtml(q.id)}">${open ? "Hide Answer" : "Show Answer"}</button>
@@ -3799,7 +3817,7 @@ function renderRevision() {
           <button class="save-q-btn ${isSavedQ(q.id) ? "saved" : ""}" id="testSaveQBtn">${isSavedQ(q.id) ? "★ Saved" : "☆ Save"}</button>
         </div>
         <div class="q-body">${formatQuestionHtml(q.question)}</div>
-        ${q.svg ? `<div class="q-svg">${q.svg}</div>` : ""}
+        ${renderQuestionMedia(q)}
         ${q.answer ? `
           <div style="margin-top:11px;">
             <button class="btn btn-secondary btn-sm" id="testAnsBtn">${testState.showAns ? "Hide Answer" : "Pause & Check Answer"}</button>
@@ -4128,7 +4146,7 @@ function renderRevision() {
           <button class="save-q-btn ${isSavedQ(q.id) ? "saved" : ""}" data-msaveq="${escapeHtml(q.id)}">${isSavedQ(q.id) ? "★ Saved" : "☆ Save"}</button>
         </div>
         <div class="q-body">${formatQuestionHtml(q.question)}</div>
-        ${q.svg ? `<div class="q-svg">${q.svg}</div>` : ""}
+        ${renderQuestionMedia(q)}
         ${q.answer ? `
           <div style="margin-top:8px;">
             <button class="btn btn-secondary btn-sm" data-mans="${ansKey}">${open ? "Hide Answer" : "Check Answer"}</button>
