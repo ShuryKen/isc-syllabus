@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <meta name="theme-color" content="#121417" />
-<meta name="app-version" content="2026.12.29.2" />
+<meta name="app-version" content="2026.12.29.4" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
@@ -1710,6 +1710,325 @@
     background: linear-gradient(135deg, var(--user-accent-soft), rgba(255,255,255,0.02)) !important;
   }
 
+
+  /* === VISUAL OVERHAUL v5 — Warm Studio Aesthetic (2026.12.29.3) === */
+  html[data-theme="dark"] {
+    --bg: #0f1117;
+    --surface: #171b26;
+    --surface-2: #1f2433;
+    --border: rgba(255, 255, 255, 0.08);
+    --text: #f5f7ff;
+    --text-muted: #a3aec2;
+    --text-subtle: #78849e;
+  }
+  body {
+    background-image:
+      radial-gradient(750px circle at 12% -5%, color-mix(in srgb, var(--user-accent) 22%, transparent), transparent 52%),
+      radial-gradient(620px circle at 92% 8%, rgba(16, 185, 129, 0.14), transparent 48%),
+      radial-gradient(700px circle at 50% 105%, rgba(245, 158, 11, 0.09), transparent 50%) !important;
+    background-attachment: fixed;
+  }
+
+  /* Subtle ambient glow on primary hero card */
+  .launcher-dash {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px !important;
+    padding: 18px !important;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  }
+  .launcher-dash::before {
+    content: "";
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 140px; height: 140px;
+    border-radius: 999px;
+    background: radial-gradient(circle, color-mix(in srgb, var(--user-accent) 26%, transparent), transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Crisp gradient greeting */
+  .launcher-hero h1 {
+    font-size: 34px !important;
+    background: linear-gradient(120deg, var(--text) 30%, color-mix(in srgb, var(--user-accent) 85%, #ffffff));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .launcher-greeting-sub {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  /* More tactile, joyful Bento cards */
+  .bento-card {
+    border-radius: 20px !important;
+    padding: 17px 16px !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  }
+  .bento-card:active {
+    transform: scale(0.97) !important;
+  }
+  .bento-card.span-2 {
+    background: linear-gradient(135deg, var(--user-accent), color-mix(in srgb, var(--user-accent) 62%, #6366f1)) !important;
+    box-shadow: 0 14px 30px color-mix(in srgb, var(--user-accent) 32%, transparent), inset 0 1px 0 rgba(255,255,255,0.28) !important;
+  }
+
+  /* Soft elevation for all main cards & glowing Daily Revision card */
+  .card, .q-card, .chapter-card, .stat-box, .rev-mode-card {
+    border-radius: 18px !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  }
+  .daily-rev-card {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--user-accent) 18%, transparent), rgba(16, 185, 129, 0.08)) !important;
+    border-color: color-mix(in srgb, var(--user-accent) 42%, transparent) !important;
+    box-shadow: 0 10px 26px color-mix(in srgb, var(--user-accent) 16%, transparent) !important;
+  }
+
+  /* Clean single-row sticky mock timer bar */
+  .timer-bar {
+    flex-wrap: nowrap !important;
+    border-radius: 14px !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--surface) 88%, transparent) !important;
+  }
+
+
+  /* === VISUAL OVERHAUL v6 — Ergonomic Mobile GUI (2026.12.29.4) === */
+
+  /* Light-mode parity with warm ambient tints */
+  html[data-theme="light"] {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --surface-2: #edf1f7;
+    --border: rgba(15, 23, 42, 0.085);
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-subtle: #64748b;
+  }
+  html[data-theme="light"] body {
+    background-image:
+      radial-gradient(700px circle at 10% -5%, color-mix(in srgb, var(--user-accent) 11%, transparent), transparent 50%),
+      radial-gradient(600px circle at 92% 8%, rgba(16, 185, 129, 0.08), transparent 46%),
+      radial-gradient(650px circle at 50% 105%, rgba(245, 158, 11, 0.06), transparent 50%) !important;
+  }
+
+  /* Clean inline SVG icons inside buttons */
+  .ui-ico {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+  .ui-ico-sm {
+    width: 15px;
+    height: 15px;
+  }
+
+  /* Revision Hub 2x2 Bento Grid */
+  .rev-bento-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 2px;
+  }
+  .rev-bento-grid .rev-mode-card {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px 14px;
+    min-height: 118px;
+    margin: 0;
+  }
+  .rev-bento-grid .rev-mode-title {
+    font-size: 14px;
+    line-height: 1.2;
+    margin-bottom: 3px;
+  }
+  .rev-bento-grid .rev-mode-desc {
+    font-size: 11.5px;
+    line-height: 1.32;
+  }
+  .rev-bento-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--user-accent);
+  }
+
+  /* Collapsible Filter Toggle & Panel in PYQs */
+  .pyq-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .filter-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    box-shadow: var(--shadow);
+  }
+  .filter-toggle-btn.has-active {
+    border-color: var(--user-accent);
+    color: var(--user-accent);
+    background: var(--user-accent-soft);
+  }
+  .filter-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 12px 4px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    animation: riseIn 0.18s ease both;
+  }
+  .filter-panel-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-subtle);
+    margin: 0 0 5px;
+  }
+
+  /* Question-wise Test & Daily Revision Progress Bar */
+  .test-prog-track {
+    width: 100%;
+    height: 5px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .test-prog-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--user-accent), color-mix(in srgb, var(--user-accent) 70%, #10b981));
+    transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Floating Thumb-Zone Action Dock (Question-wise Test & Daily Revision) */
+  .test-dock-spacer { height: 118px; }
+  .test-action-dock {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    max-width: 660px;
+    margin: 0 auto;
+    z-index: 45;
+    background: color-mix(in srgb, var(--surface) 90%, transparent);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid color-mix(in srgb, var(--border) 85%, var(--user-accent) 15%);
+    border-radius: 18px;
+    padding: 10px 10px calc(10px + env(safe-area-inset-bottom));
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .dock-row-main {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 0.85fr;
+    gap: 6px;
+  }
+  .dock-row-sub {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* Cleaner Segmented Control inside Mock Paper grading */
+  .mock-grade-box {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(128, 128, 128, 0.22);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .mock-grade-seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .mock-grade-partial {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Fullscreen Tap-to-Zoom Lightbox for Graph Images */
+  .q-svg img {
+    cursor: zoom-in;
+    transition: transform 0.15s ease;
+  }
+  .q-svg img:active { transform: scale(0.98); }
+  .img-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: rgba(8, 10, 14, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    gap: 14px;
+    animation: fadeIn 0.15s ease;
+  }
+  .img-lightbox img {
+    max-width: 96vw;
+    max-height: 78vh;
+    width: auto;
+    height: auto;
+    border-radius: 12px;
+    background: #ffffff;
+    padding: 10px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  }
+  .img-lightbox-close {
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 13.5px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  .modal-sheet {
+    animation: riseIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  }
+
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1777,23 +2096,23 @@
   <div class="launcher-bento">
     <button class="bento-card span-2" id="goTrackerBtn">
       <div style="display:flex; align-items:center; gap:12px;">
-        <div class="bento-icon">◈</div>
+        <div class="bento-icon"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg></div>
         <div>
           <div class="bento-title">Track Syllabus</div>
           <div class="bento-sub">Daily plan, mastery, logs &amp; mistake notes</div>
         </div>
       </div>
-      <span class="launcher-arrow">→</span>
+      <svg class="ui-ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
     </button>
     <button class="bento-card" id="goRevisionBtn">
-      <div class="bento-icon">✎</div>
+      <div class="bento-icon"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
       <div>
         <div class="bento-title">Revision Hub</div>
         <div class="bento-sub" id="launcherStrongCount">PYQs, Tests &amp; Mock Papers</div>
       </div>
     </button>
     <button class="bento-card" id="goSettingsBtn">
-      <div class="bento-icon">⚙</div>
+      <div class="bento-icon"><svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg></div>
       <div>
         <div class="bento-title">Settings</div>
         <div class="bento-sub">Theme, accents, backups &amp; order</div>
@@ -1807,7 +2126,7 @@
   <div class="rev-shell">
     <header class="topbar">
       <div class="topbar-left">
-        <button class="icon-back-btn" id="revBackBtn" aria-label="Back">←</button>
+        <button class="icon-back-btn" id="revBackBtn" aria-label="Back"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button>
         <div class="brand">
           <h1 id="revTitle">Revision</h1>
           <span id="revSubtitle">Choose a practice mode</span>
@@ -1822,28 +2141,41 @@
     </div>
 
     <div id="revFiltersWrap" class="hidden">
-      <div class="chip-row" id="revSortRow" style="margin-bottom:8px;">
-        <button class="chip active" data-rsort="subtopic">By Sub-topic</button>
-        <button class="chip" data-rsort="marks">By Marks (Asc)</button>
+      <div class="pyq-toolbar">
+        <button class="filter-toggle-btn" id="revFilterToggleBtn" type="button">
+          <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>
+          <span>Filters</span>
+        </button>
+        <span class="subtle" id="revActiveFilterHint">All · All Sources</span>
       </div>
-      <div class="chip-row" id="revStatusRow" style="margin-bottom:8px;">
-        <button class="chip active" data-rstatus="all">All</button>
-        <button class="chip" data-rstatus="untouched">Untouched</button>
-        <button class="chip" data-rstatus="weak">Weak</button>
-        <button class="chip" data-rstatus="okay">Okay</button>
-        <button class="chip" data-rstatus="strong">Strong</button>
-      </div>
-      <div class="chip-row" id="revSourceRow" style="margin-bottom:8px;">
-        <button class="chip active" data-rsrc="all">All Sources</button>
-        <button class="chip" data-rsrc="pyq">PYQ</button>
-        <button class="chip" data-rsrc="specimen">Specimen</button>
-        <button class="chip" data-rsrc="cfq">CFQ</button>
-      </div>
-      <div class="chip-row" id="revDiffRow" style="margin-bottom:12px;">
-        <button class="chip active" data-rdiff="all">All Difficulty</button>
-        <button class="chip" data-rdiff="1">Easy</button>
-        <button class="chip" data-rdiff="2">Medium</button>
-        <button class="chip" data-rdiff="3">Hard</button>
+      <div id="revFilterPanel" class="filter-panel hidden">
+        <div class="filter-panel-label">Group By</div>
+        <div class="chip-row" id="revSortRow" style="margin-bottom:8px;">
+          <button class="chip active" data-rsort="subtopic">By Sub-topic</button>
+          <button class="chip" data-rsort="marks">By Marks (Asc)</button>
+        </div>
+        <div class="filter-panel-label">Topic Status</div>
+        <div class="chip-row" id="revStatusRow" style="margin-bottom:8px;">
+          <button class="chip active" data-rstatus="all">All</button>
+          <button class="chip" data-rstatus="untouched">Untouched</button>
+          <button class="chip" data-rstatus="weak">Weak</button>
+          <button class="chip" data-rstatus="okay">Okay</button>
+          <button class="chip" data-rstatus="strong">Strong</button>
+        </div>
+        <div class="filter-panel-label">Source</div>
+        <div class="chip-row" id="revSourceRow" style="margin-bottom:8px;">
+          <button class="chip active" data-rsrc="all">All Sources</button>
+          <button class="chip" data-rsrc="pyq">PYQ</button>
+          <button class="chip" data-rsrc="specimen">Specimen</button>
+          <button class="chip" data-rsrc="cfq">CFQ</button>
+        </div>
+        <div class="filter-panel-label">Difficulty</div>
+        <div class="chip-row" id="revDiffRow" style="margin-bottom:8px;">
+          <button class="chip active" data-rdiff="all">All Difficulty</button>
+          <button class="chip" data-rdiff="1">Easy</button>
+          <button class="chip" data-rdiff="2">Medium</button>
+          <button class="chip" data-rdiff="3">Hard</button>
+        </div>
       </div>
     </div>
 
@@ -1856,7 +2188,7 @@
   <div class="app-shell">
     <header class="topbar">
       <div class="topbar-left">
-        <button class="icon-back-btn" id="trackerHomeBtn" aria-label="Home">←</button>
+        <button class="icon-back-btn" id="trackerHomeBtn" aria-label="Home"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button>
         <div class="brand">
           <h1 id="appGreeting">ISC 2027 Tracker</h1>
           <span id="appSubtitle">Board Exam: 10 Feb 2027</span>
@@ -2132,6 +2464,10 @@
   </div>
 </div>
 
+<div id="imgLightbox" class="img-lightbox hidden" role="dialog" aria-modal="true" aria-label="Zoomed graph">
+  <img id="imgLightboxPic" src="" alt="Zoomed graph" />
+  <button class="img-lightbox-close" id="imgLightboxClose" type="button">Close</button>
+</div>
 <div id="printPaper"></div>
 <div id="pdfExportTarget"></div>
 <div id="toast" class="toast hidden"></div>
@@ -2412,7 +2748,7 @@ const BOARD_DATE = "2027-02-10";
 const MAX_COMBINED_DAILY_HRS = 16.0;
 const SCORE_MAP = { untouched: 0.0, weak: 0.25, okay: 0.65, strong: 1.0 };
 const EFFORT_MULT = { untouched: 1.0, weak: 1.0, okay: 0.5, strong: 0.0 };
-const APP_VERSION = "2026.12.29.2";
+const APP_VERSION = "2026.12.29.4";
 
 /* ==================== STATE ==================== */
 let authMode = "login";
@@ -2797,7 +3133,14 @@ function openLauncher() {
     titleEl.textContent = nm ? `Hi, ${nm}` : "Welcome back";
   }
   const names = userData.enabledSubjects.map(s => SUBJECT_META[s].name).join(" & ");
-  document.getElementById("launcherSubtitle").textContent = `${names} · ${Math.max(0, daysBetween(todayISO(), BOARD_DATE))} days to 10 Feb 2027`;
+  const vibes = [
+    "Small steady reps beat panic cramming.",
+    "One clean mock paper at a time.",
+    "Show up, solve a few, log it, move on.",
+    "Progress over perfection — you've got this."
+  ];
+  const dayPick = vibes[new Date().getDate() % vibes.length];
+  document.getElementById("launcherSubtitle").textContent = `${names} · ${dayPick}`;
   const daysLeft = Math.max(0, daysBetween(todayISO(), BOARD_DATE));
   const savedCnt = (userData.savedQuestions || []).length;
   const dashEl = document.getElementById("launcherDash");
@@ -3633,34 +3976,36 @@ function renderRevision() {
             ${userData.enabledSubjects.map(s => `<button class="btn btn-primary btn-sm" style="flex:1;" data-dailyrev="${s}">Start ${SUBJECT_META[s].short}</button>`).join("")}
           </div>
         </div>
-        <button class="rev-mode-card" id="goRevPyq">
-          <div>
-            <div class="rev-mode-title">A · Chapter-wise PYQs</div>
-            <div class="rev-mode-desc">PYQs, Specimen & CFQs sorted by sub-topic, marks, or difficulty.</div>
-          </div>
-          <span class="launcher-arrow">→</span>
-        </button>
-        <button class="rev-mode-card" id="goRevTest">
-          <div>
-            <div class="rev-mode-title">B · Question-wise Test</div>
-            <div class="rev-mode-desc">1 question at a time with count-up timer, passive target pace & self-grading.</div>
-          </div>
-          <span class="launcher-arrow">→</span>
-        </button>
-        <button class="rev-mode-card" id="goRevMock">
-          <div>
-            <div class="rev-mode-title">C · Mock Question Papers</div>
-            <div class="rev-mode-desc">Random 80-mark paper in ISC format with OR choices & board-style PDF export.</div>
-          </div>
-          <span class="launcher-arrow">→</span>
-        </button>
-        <button class="rev-mode-card" id="goRevRetry">
-          <div>
-            <div class="rev-mode-title">D · Retry Queue</div>
-            <div class="rev-mode-desc">Manually saved questions to re-solve later (${savedCount} saved).</div>
-          </div>
-          <span class="launcher-arrow">→</span>
-        </button>
+        <div class="rev-bento-grid">
+          <button class="rev-mode-card" id="goRevPyq">
+            <div class="rev-bento-icon"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></div>
+            <div>
+              <div class="rev-mode-title">Chapter PYQs</div>
+              <div class="rev-mode-desc">PYQ, Specimen & CFQ</div>
+            </div>
+          </button>
+          <button class="rev-mode-card" id="goRevTest">
+            <div class="rev-bento-icon"><svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <div>
+              <div class="rev-mode-title">Q-wise Test</div>
+              <div class="rev-mode-desc">Timed 1-by-1 drill</div>
+            </div>
+          </button>
+          <button class="rev-mode-card" id="goRevMock">
+            <div class="rev-bento-icon"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8"/></svg></div>
+            <div>
+              <div class="rev-mode-title">Mock Papers</div>
+              <div class="rev-mode-desc">80m ISC + Board PDF</div>
+            </div>
+          </button>
+          <button class="rev-mode-card" id="goRevRetry">
+            <div class="rev-bento-icon"><svg class="ui-ico" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></div>
+            <div>
+              <div class="rev-mode-title">Retry Queue</div>
+              <div class="rev-mode-desc">${savedCount} saved to retry</div>
+            </div>
+          </button>
+        </div>
       </div>
       ${userData.enabledSubjects.map(s => buildHeatmapHtml(s)).join("")}
     `;
@@ -3789,6 +4134,7 @@ function renderRevision() {
     sw.classList.toggle("hidden", !showSw);
     sw.querySelectorAll(".subj-btn").forEach(b => b.classList.toggle("active", b.dataset.rsubj === revSubject));
     filtersWrap.classList.toggle("hidden", !!revSelectedSub);
+    updateFilterHint();
 
     if (revSelectedSub) {
       const { chId, subId, chTitle, subTitle, markFilter } = revSelectedSub;
@@ -4043,7 +4389,9 @@ function renderRevision() {
     subEl.textContent = `${SUBJECT_META[testState.cfg.subject].short} · ${q.paper || ""}`;
     countBadge.textContent = `${maxM}m`;
 
+    const progPct = ((testState.idx + 1) / Math.max(1, testState.queue.length)) * 100;
     box.innerHTML = `
+      <div class="test-prog-track"><div class="test-prog-fill" style="width:${progPct.toFixed(1)}%;"></div></div>
       <div class="timer-bar">
         <div>
           <div class="subtle">Total · Question ${(userData.prefs?.showPace !== false) ? `<span class="pace-pill" style="margin-left:4px;">Pace ${fmtTargetPace(maxM)}</span>` : ""}</div>
@@ -4067,25 +4415,23 @@ function renderRevision() {
         </div>
         <div class="q-body">${formatQuestionHtml(q.question)}</div>
         ${renderQuestionMedia(q)}
-        ${q.answer ? `
-          <div style="margin-top:11px;">
-            <button class="btn btn-secondary btn-sm" id="testAnsBtn">${testState.showAns ? "Hide Answer" : "Pause & Check Answer"}</button>
-            ${testState.showAns ? `<div class="q-ans">${formatQuestionHtml(q.answer)}</div>` : ""}
-          </div>
-        ` : `<div class="subtle" style="margin-top:8px;">No answer key attached.</div>`}
+        ${q.answer && testState.showAns ? `<div class="q-ans">${formatQuestionHtml(q.answer)}</div>` : ""}
+        ${!q.answer ? `<div class="subtle" style="margin-top:8px;">No answer key attached.</div>` : ""}
       </div>
 
-      <div class="card">
-        <div class="card-title" style="margin-bottom:8px;"><span>Mark this question</span><span class="subtle">Max ${maxM}m</span></div>
-        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin-bottom:9px;">
-          <button class="btn btn-sm" style="background:var(--strong-bg); color:var(--strong); border:1px solid var(--strong);" id="markCorrectBtn">✓ Correct (${maxM})</button>
-          <button class="btn btn-sm btn-danger" id="markWrongBtn">✗ Wrong (0)</button>
-          <button class="btn btn-sm btn-secondary" id="markSkipBtn">Skip (0)</button>
+      <div class="test-dock-spacer"></div>
+      <div class="test-action-dock">
+        <div class="dock-row-main">
+          <button class="btn btn-sm" style="background:var(--strong-bg); color:var(--strong); border:1px solid var(--strong);" id="markCorrectBtn">✓ ${maxM}m</button>
+          <button class="btn btn-sm btn-danger" id="markWrongBtn">✗ 0</button>
+          <button class="btn btn-sm btn-secondary" id="markSkipBtn">Skip</button>
         </div>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <span class="subtle">Partial marks:</span>
-          <input type="number" id="partialVal" class="partial-input" min="0" max="${maxM}" step="0.5" value="${(maxM/2).toFixed(1)}" />
-          <button class="btn btn-secondary btn-sm" id="markPartialBtn">Save Partial</button>
+        <div class="dock-row-sub">
+          ${q.answer ? `<button class="btn btn-secondary btn-sm" id="testAnsBtn" style="flex:1;">${testState.showAns ? "Hide Answer" : "Check Answer"}</button>` : `<span class="subtle" style="flex:1;">No key</span>`}
+          <div style="display:flex; align-items:center; gap:5px;">
+            <input type="number" id="partialVal" class="partial-input" min="0" max="${maxM}" step="0.5" value="${(maxM/2).toFixed(1)}" aria-label="Partial marks" />
+            <button class="btn btn-secondary btn-sm" id="markPartialBtn">Save</button>
+          </div>
         </div>
       </div>
     `;
@@ -4417,15 +4763,17 @@ function renderRevision() {
 
     box.innerHTML = `
       <div class="timer-bar">
-        <div>
-          <div class="subtle">Elapsed Time (Board: 3:15:00)</div>
+        <div style="min-width:0;">
+          <div class="subtle" style="font-size:11px;">Board: 3:15:00</div>
           <div class="timer-clock ${mockState.paused ? "paused" : ""}" id="mockTotalClock">${fmtClock(mockState.elapsedSec)}</div>
         </div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
-          <button class="btn btn-secondary btn-sm" id="mockPrintBtn">Board PDF</button>
+        <div style="display:flex; gap:6px; flex-shrink:0;">
           <button class="btn btn-secondary btn-sm" id="mockPauseBtn">${mockState.paused ? "Resume" : "Pause"}</button>
-          <button class="btn btn-primary btn-sm" id="mockFinishBtn">Finish & Grade</button>
+          <button class="btn btn-primary btn-sm" id="mockFinishBtn">Finish</button>
         </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; margin:-4px 0 10px;">
+        <button class="btn btn-secondary btn-sm" id="mockPrintBtn" style="min-height:30px; font-size:11.5px; padding:4px 10px;">Export Board PDF</button>
       </div>
 
       ${mockState.sections.map(sec => `
@@ -4443,18 +4791,24 @@ function renderRevision() {
               </div>
               ${renderQBlock(sl.q, sl.key, false)}
               ${sl.orQ ? `<div class="or-divider">OR</div>${renderQBlock(sl.orQ, sl.key, true)}` : ""}
-              <div class="mark-chip-row">
-                ${sl.orQ ? `
-                  <div class="or-choice-row" title="Which choice did you attempt?">
-                    <button class="or-choice-btn ${(g.choice || "main") === "main" ? "active" : ""}" data-orpick="${sl.key}" data-orval="main">Main</button>
-                    <button class="or-choice-btn ${g.choice === "or" ? "active" : ""}" data-orpick="${sl.key}" data-orval="or">OR</button>
+              <div class="mock-grade-box">
+                <div class="mock-grade-seg">
+                  <button class="btn btn-sm ${g.status === "correct" ? "badge-strong" : "btn-secondary"}" data-mgrade="${sl.key}" data-mstat="correct" data-mmax="${sl.marks}">✓ Full (${sl.marks}m)</button>
+                  <button class="btn btn-sm ${g.status === "wrong" ? "badge-weak" : "btn-secondary"}" data-mgrade="${sl.key}" data-mstat="wrong" data-mmax="${sl.marks}">✗ Zero (0m)</button>
+                </div>
+                <div class="mock-grade-partial">
+                  ${sl.orQ ? `
+                    <div class="or-choice-row" title="Which choice did you attempt?">
+                      <button class="or-choice-btn ${(g.choice || "main") === "main" ? "active" : ""}" data-orpick="${sl.key}" data-orval="main">Main</button>
+                      <button class="or-choice-btn ${g.choice === "or" ? "active" : ""}" data-orpick="${sl.key}" data-orval="or">OR</button>
+                    </div>
+                  ` : `<span class="subtle">Partial:</span>`}
+                  <div style="display:flex; align-items:center; gap:6px; margin-left:auto;">
+                    <input type="number" class="partial-input" id="mpart_${sl.key}" min="0" max="${sl.marks}" step="0.5" placeholder="0–${sl.marks}" value="${g.status === "partial" ? g.scored : ""}" />
+                    <button class="btn btn-secondary btn-sm" data-msavepart="${sl.key}" data-mmax="${sl.marks}">Save</button>
                   </div>
-                ` : ""}
-                <button class="btn btn-sm ${g.status === "correct" ? "badge-strong" : "btn-secondary"}" data-mgrade="${sl.key}" data-mstat="correct" data-mmax="${sl.marks}">Full (${sl.marks})</button>
-                <button class="btn btn-sm ${g.status === "wrong" ? "badge-weak" : "btn-secondary"}" data-mgrade="${sl.key}" data-mstat="wrong" data-mmax="${sl.marks}">0</button>
-                <input type="number" class="partial-input" id="mpart_${sl.key}" min="0" max="${sl.marks}" step="0.5" placeholder="Marks" value="${g.status === "partial" ? g.scored : ""}" />
-                <button class="btn btn-secondary btn-sm" data-msavepart="${sl.key}" data-mmax="${sl.marks}">Save</button>
-                ${g.status === "partial" ? `<span class="badge badge-okay">Saved: ${g.scored}/${sl.marks}</span>` : ""}
+                </div>
+                ${g.status === "partial" ? `<span class="badge badge-okay" style="align-self:flex-start;">Saved: ${g.scored}/${sl.marks}m</span>` : ""}
               </div>
             </div>
           `;
@@ -4545,7 +4899,7 @@ function renderRevision() {
         else cSk++;
 
         const qRef = (g.choice === "or" && sl.orQ) ? sl.orQ : sl.q;
-        if (qRef && qRef.chapterId) {
+        if (qRef && qRef.chapterId && g.status !== "unattempted") {
           if (!chMap[qRef.chapterId]) chMap[qRef.chapterId] = { scored: 0, max: 0, count: 0 };
           chMap[qRef.chapterId].scored += sc;
           chMap[qRef.chapterId].max += sl.marks;
@@ -5930,6 +6284,44 @@ async function checkForAppUpdate() {
   } catch (e) {
     // Silent fail when offline
   }
+}
+
+
+/* ==================== LIGHTBOX & FILTER PANEL ==================== */
+(function initGuiEnhancements() {
+  const lb = document.getElementById("imgLightbox");
+  const lbPic = document.getElementById("imgLightboxPic");
+  const lbClose = document.getElementById("imgLightboxClose");
+  if (lb && lbPic && lbClose) {
+    const closeLb = () => { lb.classList.add("hidden"); lbPic.src = ""; };
+    lbClose.onclick = closeLb;
+    lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+    document.addEventListener("click", e => {
+      const img = e.target.closest(".q-svg img");
+      if (img && img.src) {
+        lbPic.src = img.src;
+        lb.classList.remove("hidden");
+      }
+    });
+  }
+  const fBtn = document.getElementById("revFilterToggleBtn");
+  const fPanel = document.getElementById("revFilterPanel");
+  if (fBtn && fPanel) {
+    fBtn.onclick = () => fPanel.classList.toggle("hidden");
+  }
+})();
+
+function updateFilterHint() {
+  const hint = document.getElementById("revActiveFilterHint");
+  const btn = document.getElementById("revFilterToggleBtn");
+  if (!hint || !btn) return;
+  const parts = [];
+  if (revSort === "marks") parts.push("By Marks");
+  if (revStatus !== "all") parts.push(revStatus.charAt(0).toUpperCase() + revStatus.slice(1));
+  if (revSource !== "all") parts.push(sourceLabel(revSource));
+  if (revDiff !== "all") parts.push(revDiff === "1" ? "Easy" : revDiff === "2" ? "Medium" : "Hard");
+  hint.textContent = parts.length ? parts.join(" · ") : "All · All Sources";
+  btn.classList.toggle("has-active", parts.length > 0);
 }
 
 checkForAppUpdate();
